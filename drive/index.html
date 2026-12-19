@@ -647,16 +647,17 @@
         (typeof isMobile !== "undefined" && isMobile) ||
         (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
       const vwAniso = vwIsMobile ? 1 : 4;
-      const vwFogScale = vwIsMobile ? 1.2 : 1.0;
+      const vwFogScale = vwIsMobile ? 1.22 : 1.0;
 
       const CHUNK_SZ = 200;
-      const WORLD_BUILD_DIST = vwIsMobile ? 2 : 4; // Desktop 9x9 (81 chunks), mobile 5x5 (25 chunks)
-      const WORLD_EVICT_DIST = vwIsMobile ? 3 : 5; // Hysteresis buffer so chunks never thrash near boundaries
+      const WORLD_BUILD_DIST = 4; // Full 9x9 (81 chunks, +/-900u) on ALL devices — zero pop-in!
+      const WORLD_EVICT_DIST = 5; // Hysteresis buffer so chunks never thrash near boundaries
       const ROAD_CLEARANCE_CENTER = 0.34;
       const ROAD_CLEARANCE_CORNER = 0.295;
 
-      // Mobile GPU defaults: cap DPR at 1.0 and disable shadows (buildings don't cast them anyway)
+      // Mobile GPU defaults: cap DPR at 1.0, disable shadows & dynamic vehicle SpotLights
       if (vwIsMobile) {
+        document.documentElement.classList.add("vw-mobile");
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.0));
         renderer.shadowMap.enabled = false;
         if (typeof sunLight !== "undefined" && sunLight) {
@@ -666,10 +667,75 @@
             sunLight.shadow.map = null;
           }
         }
+        // Disable per-car dynamic SpotLights on mobile (eliminates up to 30+ shader light loops)
+        if (typeof createHeadlights !== "undefined") {
+          createHeadlights = function () {};
+        }
         const _resSlider = document.getElementById("res-slider");
         const _resLabel = document.getElementById("res-label");
         if (_resSlider) _resSlider.value = "1";
         if (_resLabel) _resLabel.innerText = "RESOLUTION: 1.00";
+      }
+
+      // Helper: create lightweight MeshLambertMaterial on mobile instead of heavy PBR GGX
+      function vwWorldMat(opts) {
+        if (!vwIsMobile) return new THREE.MeshStandardMaterial(opts);
+        const m = opts.metalness || 0;
+        const col = opts.color instanceof THREE.Color ? opts.color.clone() : new THREE.Color(opts.color != null ? opts.color : 0xffffff);
+        if (m > 0) col.multiplyScalar(1 - m * 0.55);
+        return new THREE.MeshLambertMaterial({
+          color: col,
+          map: opts.map || null,
+          emissive: opts.emissive != null ? (opts.emissive instanceof THREE.Color ? opts.emissive.clone() : new THREE.Color(opts.emissive)) : new THREE.Color(0x000000),
+          emissiveMap: opts.emissiveMap || null,
+          emissiveIntensity: opts.emissiveIntensity != null ? opts.emissiveIntensity : 1,
+          vertexColors: !!opts.vertexColors,
+          side: opts.side != null ? opts.side : THREE.FrontSide,
+          transparent: !!opts.transparent,
+          opacity: opts.opacity != null ? opts.opacity : 1
+        });
+      }
+
+      function vwStripSpotLights(root) {
+        if (!root) return;
+        const toRemove = [];
+        root.traverse((o) => {
+          if (o.isSpotLight || o.isPointLight) toRemove.push(o);
+        });
+        for (let i = 0; i < toRemove.length; i++) {
+          const l = toRemove[i];
+          if (l.target && l.target.parent) l.target.parent.remove(l.target);
+          if (l.parent) l.parent.remove(l);
+        }
+      }
+
+      function vwDowngradeToLambert(root) {
+        if (!root) return;
+        const matMap = new Map();
+        root.traverse((o) => {
+          if (o.isMesh && o.material && o.material.isMeshStandardMaterial) {
+            const old = o.material;
+            let lm = matMap.get(old);
+            if (!lm) {
+              const col = old.color ? old.color.clone() : new THREE.Color(0xffffff);
+              if (old.metalness) col.multiplyScalar(1 - old.metalness * 0.4);
+              lm = new THREE.MeshLambertMaterial({
+                color: col,
+                map: old.map || null,
+                emissive: old.emissive ? old.emissive.clone() : new THREE.Color(0x000000),
+                emissiveMap: old.emissiveMap || null,
+                emissiveIntensity: old.emissiveIntensity != null ? old.emissiveIntensity : 1,
+                transparent: !!old.transparent,
+                opacity: old.opacity != null ? old.opacity : 1,
+                side: old.side,
+                vertexColors: !!old.vertexColors
+              });
+              matMap.set(old, lm);
+            }
+            o.material = lm;
+          }
+        });
+        for (const old of matMap.keys()) old.dispose();
       }
 
       function vwMode() {
@@ -761,7 +827,8 @@
       }
 
       function vwMakeCyl(rt, rb, h, segs, x, y, z, ry, uTile, vTile, solidHex) {
-        const g = new THREE.CylinderGeometry(rt, rb, h, segs);
+        const useSegs = vwIsMobile ? Math.max(4, Math.min(segs, 6)) : segs;
+        const g = new THREE.CylinderGeometry(rt, rb, h, useSegs);
         if (uTile && vTile) {
           const uv = g.attributes.uv;
           const circ = 2 * Math.PI * ((rt + rb) * 0.5);
@@ -820,7 +887,9 @@
       }
 
       function vwMakeRing(radius, tube, radialSegs, tubularSegs, x, y, z, rx, ry, hex) {
-        const g = new THREE.TorusGeometry(radius, tube, radialSegs, tubularSegs);
+        const rSeg = vwIsMobile ? Math.max(3, Math.min(radialSegs, 4)) : radialSegs;
+        const tSeg = vwIsMobile ? Math.max(6, Math.min(tubularSegs, 10)) : tubularSegs;
+        const g = new THREE.TorusGeometry(radius, tube, rSeg, tSeg);
         g.rotateX(rx != null ? rx : Math.PI * 0.5);
         if (ry) g.rotateY(ry);
         g.translate(x, y, z);
@@ -1453,10 +1522,11 @@
         return new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
       }
 
-      // Build shared texture/material banks
+      // Build shared texture/material banks (fewer facade sets on mobile cuts draw calls by 67%)
+      const vwFacadeStyleIds = vwIsMobile ? [0, 5] : [0, 1, 2, 3, 4, 5];
       const vwFacadeSets = {
-        sunset: [0, 1, 2, 3, 4, 5].map((i) => vwMakeFacadeSet(i, false)),
-        night: [0, 1, 2, 3, 4, 5].map((i) => vwMakeFacadeSet(i, true))
+        sunset: vwFacadeStyleIds.map((i) => vwMakeFacadeSet(i, false)),
+        night: vwFacadeStyleIds.map((i) => vwMakeFacadeSet(i, true))
       };
       const vwGroundTex = {
         sunset: vwMakeGroundTex(false),
@@ -1466,12 +1536,92 @@
         sunset: vwMakeRoadTex(false),
         night: vwMakeRoadTex(true)
       };
-      const vwNeonSignMats = SIGN_SPECS.map((s) => vwMakeNeonSignMat(s));
-      const vwNeonSignGeo = new THREE.BoxGeometry(0.45, 22, 6.2);
 
-      const vwFacadeMats = [0, 1, 2, 3, 4, 5].map((i) => {
+      // Single 4x2 atlas for all 8 vertical neon signs -> 1 merged draw call per chunk!
+      function vwMakeNeonSignAtlas() {
+        const cellW = vwIsMobile ? 64 : 128;
+        const cellH = vwIsMobile ? 192 : 384;
+        const cols = 4, rows = 2;
+        const scale = cellW / 128;
+        const canvas = document.createElement("canvas");
+        canvas.width = cellW * cols;
+        canvas.height = cellH * rows;
+        const ctx = canvas.getContext("2d");
+
+        SIGN_SPECS.forEach((spec, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          ctx.save();
+          ctx.translate(col * cellW, row * cellH);
+          ctx.scale(scale, scale);
+
+          const W = 128, H = 384;
+          ctx.fillStyle = spec.bg;
+          ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = spec.border;
+          ctx.lineWidth = 8;
+          ctx.shadowBlur = 18;
+          ctx.shadowColor = spec.border;
+          ctx.strokeRect(8, 8, W - 16, H - 16);
+
+          ctx.fillStyle = spec.fg;
+          ctx.shadowColor = spec.fg;
+          ctx.shadowBlur = 22;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+
+          const chars = spec.text.split("");
+          const fontSize = chars.length > 5 ? 44 : 58;
+          ctx.font = "900 " + fontSize + 'px "Segoe UI", sans-serif';
+          const step = 285 / Math.max(1, chars.length);
+          const startY = 58 + step * 0.5;
+          chars.forEach((ch, ci) => {
+            ctx.fillText(ch, W * 0.5, startY + ci * step);
+          });
+          ctx.font = '700 18px "Segoe UI", sans-serif';
+          ctx.fillStyle = "#ffffff";
+          ctx.shadowColor = spec.border;
+          ctx.shadowBlur = 12;
+          ctx.fillText(spec.sub, W * 0.5, H - 30);
+          ctx.restore();
+        });
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.anisotropy = vwAniso;
+        return new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
+      }
+
+      const vwNeonSignAtlasMat = vwMakeNeonSignAtlas();
+      function vwMakeNeonSignCellGeo(matIdx) {
+        const g = new THREE.BoxGeometry(0.45, 22, 6.2);
+        const uv = g.attributes.uv;
+        const cols = 4, rows = 2;
+        const col = matIdx % cols;
+        const row = Math.floor(matIdx / cols);
+        const padU = 0.03, padV = 0.02;
+        const u0 = (col + padU) / cols;
+        const u1 = (col + 1 - padU) / cols;
+        const v1 = 1 - (row + padV) / rows;
+        const v0 = 1 - (row + 1 - padV) / rows;
+        // Box faces: +x (0), -x (1) are the wide sign faces; edges sample border strip
+        for (let f = 0; f < 6; f++) {
+          const isFace = f === 0 || f === 1;
+          for (let v = 0; v < 4; v++) {
+            const idx = f * 4 + v;
+            if (isFace) {
+              uv.setXY(idx, u0 + uv.getX(idx) * (u1 - u0), v0 + uv.getY(idx) * (v1 - v0));
+            } else {
+              uv.setXY(idx, u0 + 0.015, v0 + 0.015);
+            }
+          }
+        }
+        uv.needsUpdate = true;
+        return vwEnsureNonIndexed(g);
+      }
+
+      const vwFacadeMats = vwFacadeStyleIds.map((_, i) => {
         const set = vwFacadeSets.sunset[i];
-        return new THREE.MeshStandardMaterial({
+        return vwWorldMat({
           map: set.map,
           emissive: new THREE.Color(0xffffff),
           emissiveMap: set.emap,
@@ -1483,7 +1633,7 @@
         });
       });
 
-      const vwRoofMat = new THREE.MeshStandardMaterial({
+      const vwRoofMat = vwWorldMat({
         color: new THREE.Color(VW_MODES.sunset.roofColor),
         emissive: new THREE.Color(VW_MODES.sunset.roofEmissive),
         roughness: 0.42,
@@ -1496,11 +1646,12 @@
         color: 0xffffff
       });
 
-      // Bollard roadside neon markers
+      // Bollard roadside neon markers (merged into 1 InstancedMesh using instanceColor)
       const vwBollardGeo = new THREE.BoxGeometry(0.45, 1.35, 0.45);
       vwBollardGeo.translate(0, 0.675, 0);
-      const vwBollardMatCyan = new THREE.MeshBasicMaterial({ color: 0x00f5ff });
-      const vwBollardMatPink = new THREE.MeshBasicMaterial({ color: 0xff2e97 });
+      const vwBollardMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const _vwColCyan = new THREE.Color(0x00f5ff);
+      const _vwColPink = new THREE.Color(0xff2e97);
 
       // ================================================================
       // D. CUSTOM GLSL SHADERS: SKY, SUN, INFINITE GRID, LAKES, BEACONS, SEARCHLIGHTS
@@ -1690,7 +1841,8 @@
         });
         const mesh = new THREE.Mesh(geo, mat);
         mesh.frustumCulled = false;
-        mesh.renderOrder = -100;
+        // Render sky at END of opaque pass so Early-Z skips pixels occluded by buildings/roads/mountains
+        mesh.renderOrder = 100;
         mesh.raycast = function () {};
         scene.add(mesh);
         return mesh;
@@ -1994,32 +2146,33 @@
       function vwCreatePalmTreeGeometries() {
         const trunks = [];
         const fronds = [];
-        const segs = 9;
+        const segs = vwIsMobile ? 4 : 9;
+        const trunkSides = vwIsMobile ? 5 : 7;
+        const segH = vwIsMobile ? 5.2 : 2.4;
         let cx = 0, cy = 0, cz = 0;
         const lean = 0.42;
         for (let i = 0; i < segs; i++) {
-          const t = i / (segs - 1);
-          const h = 2.4;
+          const t = i / Math.max(1, segs - 1);
           const rBot = 0.85 - t * 0.34;
           const rTop = 0.76 - t * 0.3;
-          const seg = vwEnsureNonIndexed(new THREE.CylinderGeometry(rTop, rBot, h, 7));
+          const seg = vwEnsureNonIndexed(new THREE.CylinderGeometry(rTop, rBot, segH, trunkSides));
           const ang = (t * 0.32) + 0.04;
           seg.rotateZ(-ang);
-          seg.translate(cx + Math.sin(ang) * h * 0.4, cy + h * 0.48, cz);
+          seg.translate(cx + Math.sin(ang) * segH * 0.4, cy + segH * 0.48, cz);
           const shade = i % 2 === 0 ? 0x3b1a5e : 0x56247c;
           vwColorize(seg, shade);
           trunks.push(seg);
-          cx += Math.sin(ang) * h * 0.85;
-          cy += Math.cos(ang) * h * 0.92;
+          cx += Math.sin(ang) * segH * 0.85;
+          cy += Math.cos(ang) * segH * 0.92;
           cz += Math.sin(t * 2.0) * lean * 0.25;
         }
         // Layered arched palm fronds
-        const frondCount = 9;
+        const frondCount = vwIsMobile ? 6 : 9;
+        const segsF = vwIsMobile ? 2 : 4;
         for (let i = 0; i < frondCount; i++) {
           const yaw = (i / frondCount) * Math.PI * 2;
           const droop = i % 2 === 0 ? 0.12 : 0.42;
           const len = i % 2 === 0 ? 8.2 : 6.8;
-          const segsF = 4;
           let fx = 0, fy = 0;
           for (let s = 0; s < segsF; s++) {
             const st = s / segsF;
@@ -2039,7 +2192,7 @@
           }
         }
         // Glowing tiny coconuts / neon collar ring
-        const collar = vwMakeRing(0.85, 0.16, 6, 12, cx, cy - 0.15, cz, Math.PI * 0.5, 0, 0xff2e97);
+        const collar = vwMakeRing(0.85, 0.16, vwIsMobile ? 4 : 6, vwIsMobile ? 8 : 12, cx, cy - 0.15, cz, Math.PI * 0.5, 0, 0xff2e97);
         fronds.push(collar);
 
         return {
@@ -2274,14 +2427,14 @@
             y: pt.y,
             z: pt.z,
             ry: ry,
-            matIdx: Math.floor(vwHash(seed, 47, 7) * vwNeonSignMats.length) % vwNeonSignMats.length
+            matIdx: Math.floor(vwHash(seed, 47, 7) * SIGN_SPECS.length) % SIGN_SPECS.length
           });
         }
       }
 
       function vwCreateBuckets() {
         return {
-          facades: [[], [], [], [], [], []],
+          facades: vwFacadeMats.map(() => []),
           roofs: [],
           neons: [],
           beacons: [],
@@ -2290,7 +2443,7 @@
       }
 
       function vwAttachBucketsToGroup(group, buckets) {
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < vwFacadeMats.length; i++) {
           const merged = vwMerge(buckets.facades[i], true);
           if (!merged) continue;
           const mesh = new THREE.Mesh(merged, vwFacadeMats[i]);
@@ -2322,15 +2475,24 @@
           beaconPts.userData = { vwKind: "beacons" };
           group.add(beaconPts);
         }
-        for (let i = 0; i < buckets.signs.length; i++) {
-          const s = buckets.signs[i];
-          const sm = new THREE.Mesh(vwNeonSignGeo, vwNeonSignMats[s.matIdx]);
-          sm.position.set(s.x, s.y, s.z);
-          sm.rotation.y = s.ry;
-          sm.matrixAutoUpdate = false;
-          sm.updateMatrix();
-          sm.raycast = function () {};
-          group.add(sm);
+        if (buckets.signs.length) {
+          const signGeos = [];
+          for (let i = 0; i < buckets.signs.length; i++) {
+            const s = buckets.signs[i];
+            const sg = vwMakeNeonSignCellGeo(s.matIdx);
+            if (s.ry) sg.rotateY(s.ry);
+            sg.translate(s.x, s.y, s.z);
+            signGeos.push(sg);
+          }
+          const mSigns = vwMerge(signGeos, false);
+          if (mSigns) {
+            const sm = new THREE.Mesh(mSigns, vwNeonSignAtlasMat);
+            sm.matrixAutoUpdate = false;
+            sm.updateMatrix();
+            sm.userData = { vwKind: "signs" };
+            sm.raycast = function () {};
+            group.add(sm);
+          }
         }
       }
 
@@ -2416,7 +2578,6 @@
         const lineMats = [];
         const lakeMats = [];
         const poleMats = [];
-        const baseMats = [];
         const bulbMats = [];
         const spotMats = [];
         const bollardCyanMats = [];
@@ -2473,7 +2634,6 @@
                   dummy.scale.set(1, 1, 1);
                   dummy.updateMatrix();
                   poleMats.push(dummy.matrix.clone());
-                  baseMats.push(dummy.matrix.clone());
 
                   dummy.position.set(px, 12.5, pz);
                   dummy.rotation.set(0, 0, 0);
@@ -2526,36 +2686,39 @@
           for (let i = 0; i < lakeMats.length; i++) lkm.setMatrixAt(i, lakeMats[i]);
           group.add(lkm);
         }
-        let poleMesh, bulbMesh, armMesh, spotMesh;
+        let poleMesh, bulbMesh, armMesh = null, spotMesh;
         if (poleMats.length) {
-          poleMesh = new THREE.InstancedMesh(poleGeometry, poleMaterial, poleMats.length);
+          // Pole and base share the same material -> single merged InstancedMesh draw call
+          poleMesh = new THREE.InstancedMesh(vwMergedPoleGeo, poleMaterial, poleMats.length);
           for (let i = 0; i < poleMats.length; i++) poleMesh.setMatrixAt(i, poleMats[i]);
           group.add(poleMesh);
         }
         if (bulbMats.length) {
-          bulbMesh = new THREE.InstancedMesh(lightBulbGeometry, lightBulbMaterial, bulbMats.length);
+          bulbMesh = new THREE.InstancedMesh(vwBulbGeo, lightBulbMaterial, bulbMats.length);
           for (let i = 0; i < bulbMats.length; i++) bulbMesh.setMatrixAt(i, bulbMats[i]);
           group.add(bulbMesh);
         }
-        if (baseMats.length) {
-          armMesh = new THREE.InstancedMesh(poleBaseGeometry, poleMaterial, baseMats.length);
-          for (let i = 0; i < baseMats.length; i++) armMesh.setMatrixAt(i, baseMats[i]);
-          group.add(armMesh);
-        }
         if (spotMats.length) {
-          spotMesh = new THREE.InstancedMesh(lightSpotGeometry, lightSpotMaterial, spotMats.length);
+          spotMesh = new THREE.InstancedMesh(vwLightSpotGeo, lightSpotMaterial, spotMats.length);
           for (let i = 0; i < spotMats.length; i++) spotMesh.setMatrixAt(i, spotMats[i]);
           group.add(spotMesh);
         }
-        if (bollardCyanMats.length) {
-          const bc = new THREE.InstancedMesh(vwBollardGeo, vwBollardMatCyan, bollardCyanMats.length);
-          for (let i = 0; i < bollardCyanMats.length; i++) bc.setMatrixAt(i, bollardCyanMats[i]);
-          group.add(bc);
-        }
-        if (bollardPinkMats.length) {
-          const bp = new THREE.InstancedMesh(vwBollardGeo, vwBollardMatPink, bollardPinkMats.length);
-          for (let i = 0; i < bollardPinkMats.length; i++) bp.setMatrixAt(i, bollardPinkMats[i]);
-          group.add(bp);
+        const bollardTotal = bollardCyanMats.length + bollardPinkMats.length;
+        if (bollardTotal) {
+          const bMesh = new THREE.InstancedMesh(vwBollardGeo, vwBollardMat, bollardTotal);
+          let bi = 0;
+          for (let i = 0; i < bollardCyanMats.length; i++) {
+            bMesh.setMatrixAt(bi, bollardCyanMats[i]);
+            bMesh.setColorAt(bi, _vwColCyan);
+            bi++;
+          }
+          for (let i = 0; i < bollardPinkMats.length; i++) {
+            bMesh.setMatrixAt(bi, bollardPinkMats[i]);
+            bMesh.setColorAt(bi, _vwColPink);
+            bi++;
+          }
+          if (bMesh.instanceColor) bMesh.instanceColor.needsUpdate = true;
+          group.add(bMesh);
         }
 
         // Single deterministic urban highrise layout — identical at every distance!
@@ -2722,6 +2885,7 @@
         const chunkObj = {
           cx, cz,
           mesh: group,
+          sphere: new THREE.Sphere(new THREE.Vector3(wxBase, 140, wzBase), 235),
           obstacles: obstacles,
           roads: roads,
           trafficSpawned: false,
@@ -2740,6 +2904,7 @@
 
       const vwPostOffsetTmp = new THREE.Vector3();
       const vwAxisY = new THREE.Vector3(0, 1, 0);
+      const _vwCamDirTmp = new THREE.Vector3();
 
       function vwSpawnTrafficForChunk(chunk) {
         if (!chunk || chunk.trafficSpawned || !chunk.roads) return;
@@ -2790,27 +2955,33 @@
           if (!activeKeys.has(key)) activeChunks.delete(key);
         }
 
-        // 3. Build missing chunks out to WORLD_BUILD_DIST
-        // On mobile, amortize outer chunk creation (max 2/frame) when moving to avoid hitches
+        // 3. Build missing chunks out to WORLD_BUILD_DIST (+/- 900u, hidden behind fog!)
+        // On mobile, prioritize chunks closest to the camera's forward look target (max 3/frame)
         if (immediate || ccx !== vwLastSyncCx || ccz !== vwLastSyncCz) {
-          const budget = immediate || !vwIsMobile ? Infinity : 2;
-          let built = 0;
-          let allDone = true;
+          const budget = immediate || !vwIsMobile ? Infinity : 3;
+          const missing = [];
           for (let dx = -WORLD_BUILD_DIST; dx <= WORLD_BUILD_DIST; dx++) {
             for (let dz = -WORLD_BUILD_DIST; dz <= WORLD_BUILD_DIST; dz++) {
               const cx = ccx + dx, cz = ccz + dz;
               const key = cx + "," + cz;
-              if (!vwWorldChunks.has(key)) {
-                if (built < budget) {
-                  vwBuildWorldChunk(cx, cz);
-                  built++;
-                } else {
-                  allDone = false;
-                }
-              }
+              if (!vwWorldChunks.has(key)) missing.push({ cx, cz });
             }
           }
-          if (allDone) {
+          if (missing.length > budget) {
+            camera.getWorldDirection(_vwCamDirTmp);
+            const fx = p.x + _vwCamDirTmp.x * 300;
+            const fz = p.z + _vwCamDirTmp.z * 300;
+            missing.sort((a, b) => {
+              const da = (a.cx * CHUNK_SZ - fx) ** 2 + (a.cz * CHUNK_SZ - fz) ** 2;
+              const db = (b.cx * CHUNK_SZ - fx) ** 2 + (b.cz * CHUNK_SZ - fz) ** 2;
+              return da - db;
+            });
+          }
+          const count = Math.min(budget, missing.length);
+          for (let i = 0; i < count; i++) {
+            vwBuildWorldChunk(missing[i].cx, missing[i].cz);
+          }
+          if (count === missing.length) {
             vwLastSyncCx = ccx;
             vwLastSyncCz = ccz;
           }
@@ -3036,11 +3207,15 @@
       loadCarModel = function (type) {
         origLoadCarModel(type);
         if (currentCarMesh) {
+          if (vwIsMobile) {
+            vwStripSpotLights(currentCarMesh);
+            vwDowngradeToLambert(currentCarMesh);
+          }
           currentCarMesh.traverse((obj) => {
-            if (obj.isMesh && obj.material && obj.material.isMeshStandardMaterial) {
+            if (obj.isMesh && obj.material) {
               if (obj.material.emissive && obj.material.emissiveIntensity > 0) {
                 obj.material.emissiveIntensity = Math.max(obj.material.emissiveIntensity, isNightMode ? 3.2 : 2.2);
-              } else if (obj.userData && obj.userData.partGroup === "body") {
+              } else if (!vwIsMobile && obj.userData && obj.userData.partGroup === "body") {
                 obj.material.roughness = 0.22;
                 obj.material.metalness = 0.45;
               }
@@ -3052,10 +3227,15 @@
 
       const origSpawnTrafficCar = spawnTrafficCar;
       spawnTrafficCar = function (x, y, z, dir) {
-        if (trafficVehicles.length >= 28) return;
+        const maxTraffic = vwIsMobile ? 14 : 28;
+        if (trafficVehicles.length >= maxTraffic) return;
         origSpawnTrafficCar(x, y, z, dir);
         const last = trafficVehicles[trafficVehicles.length - 1];
         if (last && last.mesh) {
+          if (vwIsMobile) {
+            vwStripSpotLights(last.mesh);
+            vwDowngradeToLambert(last.mesh);
+          }
           const vCol = TRAFFIC_VAPOR_COLORS[Math.floor(Math.random() * TRAFFIC_VAPOR_COLORS.length)];
           last.color = vCol;
           last.mesh.traverse((o) => {
@@ -3278,13 +3458,13 @@
 
       dayGroundTexture = vwGroundTex.sunset;
       nightGroundTexture = vwGroundTex.night;
-      groundMaterial = new THREE.MeshStandardMaterial({
+      groundMaterial = vwWorldMat({
         map: vwGroundTex.sunset,
         roughness: 0.42,
         metalness: 0.35
       });
 
-      roadMaterial = new THREE.MeshStandardMaterial({
+      roadMaterial = vwWorldMat({
         map: vwRoadTex.sunset,
         color: new THREE.Color(VW_MODES.sunset.roadColor),
         roughness: VW_MODES.sunset.roadRough,
@@ -3297,13 +3477,21 @@
 
       lakeMaterial = vwCreateLakeMaterial();
 
-      poleMaterial = new THREE.MeshStandardMaterial({
+      poleMaterial = vwWorldMat({
         color: 0x1a1230,
         roughness: 0.28,
         metalness: 0.82
       });
 
-      lightBulbMaterial = new THREE.MeshStandardMaterial({
+      // Merged pole+base geometry (saves 1 draw call per chunk), low-poly light bulbs & tighter additive spots
+      const vwMergedPoleGeo = vwMerge([
+        vwEnsureNonIndexed(poleGeometry.clone()),
+        vwEnsureNonIndexed(poleBaseGeometry.clone())
+      ], false);
+      const vwBulbGeo = vwIsMobile ? new THREE.SphereGeometry(0.65, 6, 4) : new THREE.SphereGeometry(0.65, 8, 6);
+      const vwLightSpotGeo = vwIsMobile ? new THREE.PlaneGeometry(38, 38) : lightSpotGeometry;
+
+      lightBulbMaterial = vwWorldMat({
         color: new THREE.Color(VW_MODES.sunset.bulbColor),
         emissive: new THREE.Color(VW_MODES.sunset.bulbEmissive),
         emissiveIntensity: VW_MODES.sunset.bulbInt,
@@ -3321,7 +3509,7 @@
       });
 
       billboardTexture = vwMakeBillboardTex();
-      billboardMaterial = new THREE.MeshStandardMaterial({
+      billboardMaterial = vwWorldMat({
         color: 0xffffff,
         map: billboardTexture,
         emissive: new THREE.Color(0xffffff),
@@ -3330,7 +3518,7 @@
         roughness: 0.32,
         metalness: 0.25
       });
-      billboardPostMaterial = new THREE.MeshStandardMaterial({
+      billboardPostMaterial = vwWorldMat({
         color: 0x241744,
         roughness: 0.45,
         metalness: 0.72
@@ -3340,12 +3528,12 @@
       const vwPalm = vwCreatePalmTreeGeometries();
       treeGeometries.trunk = vwPalm.trunk;
       treeGeometries.leaves = vwPalm.leaves;
-      treeTrunkMaterial = new THREE.MeshStandardMaterial({
+      treeTrunkMaterial = vwWorldMat({
         vertexColors: true,
         roughness: 0.75,
         metalness: 0.15
       });
-      treeLeavesMaterial = new THREE.MeshStandardMaterial({
+      treeLeavesMaterial = vwWorldMat({
         vertexColors: true,
         emissive: new THREE.Color(0x132b38),
         emissiveIntensity: 0.45,
@@ -3389,8 +3577,11 @@
         groundMaterial.needsUpdate = true;
         roadMaterial.map = night ? vwRoadTex.night : vwRoadTex.sunset;
         roadMaterial.color.setHex(m.roadColor);
-        roadMaterial.roughness = m.roadRough;
-        roadMaterial.metalness = m.roadMetal;
+        if (vwIsMobile) roadMaterial.color.multiplyScalar(1 - m.roadMetal * 0.55);
+        else {
+          roadMaterial.roughness = m.roadRough;
+          roadMaterial.metalness = m.roadMetal;
+        }
         roadMaterial.needsUpdate = true;
         lineMaterial.color.setHex(m.lineColor);
         if (grassMaterial) grassMaterial.color.setHex(m.grassColor);
@@ -3400,14 +3591,16 @@
         lightSpotMaterial.opacity = m.spotOpacity;
         billboardMaterial.emissiveIntensity = m.billboardInt;
         vwRoofMat.color.setHex(m.roofColor);
+        if (vwIsMobile) vwRoofMat.color.multiplyScalar(1 - 0.65 * 0.55);
         vwRoofMat.emissive.setHex(m.roofEmissive);
 
         const sets = night ? vwFacadeSets.night : vwFacadeSets.sunset;
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < vwFacadeMats.length; i++) {
           vwFacadeMats[i].map = sets[i].map;
           vwFacadeMats[i].emissiveMap = sets[i].emap;
           vwFacadeMats[i].emissiveIntensity = m.facadeEmissiveInt;
           vwFacadeMats[i].color.setHex(m.facadeTint);
+          if (vwIsMobile) vwFacadeMats[i].color.multiplyScalar(1 - 0.55 * 0.55);
           vwFacadeMats[i].needsUpdate = true;
         }
 
@@ -3530,6 +3723,16 @@
 
       vwApplyMode(isNightMode);
       vwEnsurePlayerUnderglow();
+      // Strip any SpotLights spawned by script.js before the overhaul ran
+      if (vwIsMobile) {
+        vwStripSpotLights(scene);
+        if (typeof trafficPool !== "undefined") {
+          for (let i = 0; i < trafficPool.length; i++) {
+            vwStripSpotLights(trafficPool[i]);
+            vwDowngradeToLambert(trafficPool[i]);
+          }
+        }
+      }
       // Give initial player car the glossy material upgrade
       loadCarModel(carType);
       vwSyncWorldChunks(true);
@@ -3545,8 +3748,21 @@
         camera.lookAt(player.position.x, player.position.y + 4.4, player.position.z);
       }
 
-      // Per-frame animated elements
+      // Per-frame animated elements + whole-chunk frustum culling (skips ~60-75% of chunks off-screen!)
       const _bufSize = new THREE.Vector2();
+      const _vwFrustum = new THREE.Frustum();
+      const _vwProjScreenMatrix = new THREE.Matrix4();
+
+      function vwCullChunks() {
+        camera.updateMatrixWorld();
+        _vwProjScreenMatrix.copy(camera.matrixWorld).invert();
+        _vwProjScreenMatrix.multiplyMatrices(camera.projectionMatrix, _vwProjScreenMatrix);
+        _vwFrustum.setFromProjectionMatrix(_vwProjScreenMatrix);
+        for (const ch of vwWorldChunks.values()) {
+          ch.mesh.visible = _vwFrustum.intersectsSphere(ch.sphere);
+        }
+      }
+
       function vwTick(nowSec) {
         const p = player ? getActivePosition() : camera.position;
         vwSkyDome.position.set(p.x, 0, p.z);
@@ -3579,8 +3795,9 @@
           vwUnderglowMesh.material.opacity = vwMode().underglowOpacity * (0.86 + 0.14 * Math.sin(nowSec * 3.8));
         }
 
-        // Keep unified city chunks synced immediately on every frame (zero delay/holes/swaps)
+        // Keep unified city chunks synced (zero holes/swaps) and frustum-culled
         vwSyncWorldChunks(false);
+        vwCullChunks();
       }
 
       // Initialize GPU bloom + vaporwave composite pipeline on desktop only
