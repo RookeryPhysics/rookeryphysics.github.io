@@ -920,3 +920,25 @@ body.hud-hidden #shoot-btn {
   pointer-events: none !important;
 }
 
+/* Disable expensive per-frame backdrop blurs over the WebGL canvas on mobile */
+@media (pointer: coarse), (max-width: 767px) {
+  #collapse-btn,
+  #settings-btn,
+  #share-btn,
+  #time-btn,
+  #music-btn,
+  #shoot-btn,
+  .instructions,
+  #chat-input,
+  .modal-reset-btn {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  #collapse-btn,
+  #settings-btn,
+  #share-btn {
+    background: rgba(20, 8, 44, 0.82) !important;
+  }
+}
+

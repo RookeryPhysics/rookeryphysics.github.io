@@ -388,8 +388,8 @@ function init() {
       powerPreference: "high-performance",
     })),
     renderer.setSize(window.innerWidth, window.innerHeight),
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)),
-    (renderer.shadowMap.enabled = !0),
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5)),
+    (renderer.shadowMap.enabled = !isMobile),
     (renderer.shadowMap.type = THREE.BasicShadowMap),
     (renderer.autoClear = !1),
     e.appendChild(renderer.domElement),
@@ -397,7 +397,7 @@ function init() {
     scene.add(ambientLight),
     (sunLight = new THREE.DirectionalLight(16777215, 0.8)),
     sunLight.position.set(50, 100, 50),
-    (sunLight.castShadow = !0),
+    (sunLight.castShadow = !isMobile),
     (sunLight.shadow.mapSize.width = 1024),
     (sunLight.shadow.mapSize.height = 1024),
     (sunLight.shadow.camera.near = 0.5),
@@ -423,7 +423,9 @@ function init() {
     antialias: !0,
   })),
     settingsMiniatureRendererSuper.setSize(120, 120),
-    settingsMiniatureRendererSuper.setPixelRatio(window.devicePixelRatio),
+    settingsMiniatureRendererSuper.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2),
+    ),
     settingsMiniatureRendererSuper.setClearColor(0, 0));
   const r = new THREE.AmbientLight(16777215, 0.8);
   settingsMiniatureSceneSuper.add(r);
@@ -447,7 +449,9 @@ function init() {
     antialias: !0,
   })),
     settingsMiniatureRendererHyper.setSize(120, 120),
-    settingsMiniatureRendererHyper.setPixelRatio(window.devicePixelRatio),
+    settingsMiniatureRendererHyper.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2),
+    ),
     settingsMiniatureRendererHyper.setClearColor(0, 0));
   const i = new THREE.AmbientLight(16777215, 0.8);
   settingsMiniatureSceneHyper.add(i);
@@ -495,7 +499,9 @@ function init() {
     antialias: !0,
   })),
     settingsMiniatureRendererHyper2.setSize(120, 120),
-    settingsMiniatureRendererHyper2.setPixelRatio(window.devicePixelRatio),
+    settingsMiniatureRendererHyper2.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2),
+    ),
     settingsMiniatureRendererHyper2.setClearColor(0, 0));
   const h = new THREE.AmbientLight(16777215, 0.8);
   settingsMiniatureSceneHyper2.add(h);
@@ -631,215 +637,218 @@ function init() {
     if (
       ((document.getElementById("res-label").innerText =
         "RESOLUTION: " + t.toFixed(2)),
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, t)),
-        modalRenderer && modalRenderer.setPixelRatio(t),
-        sunLight && sunLight.shadow)
-    ) {
-      const e = Math.round(1024 * t);
-      ((sunLight.shadow.mapSize.width = e),
-        (sunLight.shadow.mapSize.height = e),
-        sunLight.shadow.map &&
-        (sunLight.shadow.map.dispose(), (sunLight.shadow.map = null)));
-    }
-  }),
-    M.addEventListener("mousedown", (e) => e.stopPropagation()),
-    M.addEventListener("touchstart", (e) => e.stopPropagation(), {
-      passive: !1,
-    }));
-  const E = document.getElementById("toggle-fps-btn");
-  if (E) {
-    const e = () => {
-      const e = document.getElementById("fps-counter");
-      "none" === window.getComputedStyle(e).display
-        ? ((e.style.display = "block"),
-          (E.innerText = "Hide FPS"),
-          (E.style.background = "rgba(255,255,255,0.3)"))
-        : ((e.style.display = "none"),
-          (E.innerText = "Show FPS"),
-          (E.style.background = "rgba(255,255,255,0.1)"));
-    };
-    (E.addEventListener("click", (t) => {
-      (t.stopPropagation(), e());
-    }),
-      E.addEventListener(
-        "touchstart",
-        (t) => {
-          (t.preventDefault(), t.stopPropagation(), e());
-        },
-        { passive: !1 },
-      ));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, t)),
+        modalRenderer &&
+        modalRenderer.setPixelRatio(
+          Math.min(window.devicePixelRatio || 1, isMobile ? Math.min(t, 1) : t),
+        ),
+        sunLight && sunLight.shadow && sunLight.castShadow)
+  ) {
+    const e = Math.round(1024 * t);
+    ((sunLight.shadow.mapSize.width = e),
+      (sunLight.shadow.mapSize.height = e),
+      sunLight.shadow.map &&
+      (sunLight.shadow.map.dispose(), (sunLight.shadow.map = null)));
   }
-  (collapseBtn.addEventListener("mousedown", (e) => {
-    (e.stopPropagation(), toggleHUD());
+}),
+M.addEventListener("mousedown", (e) => e.stopPropagation()),
+  M.addEventListener("touchstart", (e) => e.stopPropagation(), {
+    passive: !1,
+  }));
+const E = document.getElementById("toggle-fps-btn");
+if (E) {
+  const e = () => {
+    const e = document.getElementById("fps-counter");
+    "none" === window.getComputedStyle(e).display
+      ? ((e.style.display = "block"),
+        (E.innerText = "Hide FPS"),
+        (E.style.background = "rgba(255,255,255,0.3)"))
+      : ((e.style.display = "none"),
+        (E.innerText = "Show FPS"),
+        (E.style.background = "rgba(255,255,255,0.1)"));
+  };
+  (E.addEventListener("click", (t) => {
+    (t.stopPropagation(), e());
   }),
-    collapseBtn.addEventListener(
+    E.addEventListener(
       "touchstart",
-      (e) => {
-        (e.preventDefault(), e.stopPropagation(), toggleHUD());
+      (t) => {
+        (t.preventDefault(), t.stopPropagation(), e());
       },
       { passive: !1 },
-    ),
-    settingsBtn.addEventListener("mousedown", (e) => {
-      (e.stopPropagation(), openSettingsModal());
-    }),
-    settingsBtn.addEventListener(
-      "touchstart",
-      (e) => {
-        (e.preventDefault(), e.stopPropagation(), openSettingsModal());
-      },
-      { passive: !1 },
-    ),
-    window.addEventListener("mouseup", () => {
-      isFiringMobile = !1;
-    }),
-    settingsModalClose.addEventListener("click", closeSettingsModal), settingsModal.addEventListener("click", (e) => {
-      e.target === settingsModal && closeSettingsModal();
-    }),
-    settingsModalClose.addEventListener(
-      "touchstart",
-      (e) => {
+    ));
+}
+(collapseBtn.addEventListener("mousedown", (e) => {
+  (e.stopPropagation(), toggleHUD());
+}),
+  collapseBtn.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation(), toggleHUD());
+    },
+    { passive: !1 },
+  ),
+  settingsBtn.addEventListener("mousedown", (e) => {
+    (e.stopPropagation(), openSettingsModal());
+  }),
+  settingsBtn.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation(), openSettingsModal());
+    },
+    { passive: !1 },
+  ),
+  window.addEventListener("mouseup", () => {
+    isFiringMobile = !1;
+  }),
+  settingsModalClose.addEventListener("click", closeSettingsModal), settingsModal.addEventListener("click", (e) => {
+    e.target === settingsModal && closeSettingsModal();
+  }),
+  settingsModalClose.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation(), closeSettingsModal());
+    },
+    { passive: !1 },
+  ),
+  settingsModal.addEventListener(
+    "touchstart",
+    (e) => {
+      e.target === settingsModal &&
         (e.preventDefault(), e.stopPropagation(), closeSettingsModal());
-      },
-      { passive: !1 },
-    ),
-    settingsModal.addEventListener(
-      "touchstart",
-      (e) => {
-        e.target === settingsModal &&
-          (e.preventDefault(), e.stopPropagation(), closeSettingsModal());
-      },
-      { passive: !1 },
-    ),
+    },
+    { passive: !1 },
+  ),
 
-    multiplayerModalClose.addEventListener("click", closeMultiplayerModal),
-    multiplayerModal.addEventListener("click", (e) => {
-      e.target === multiplayerModal && closeMultiplayerModal();
-    }),
-    multiplayerModalClose.addEventListener(
-      "touchstart",
-      (e) => {
+  multiplayerModalClose.addEventListener("click", closeMultiplayerModal),
+  multiplayerModal.addEventListener("click", (e) => {
+    e.target === multiplayerModal && closeMultiplayerModal();
+  }),
+  multiplayerModalClose.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation(), closeMultiplayerModal());
+    },
+    { passive: !1 },
+  ),
+  multiplayerModal.addEventListener(
+    "touchstart",
+    (e) => {
+      e.target === multiplayerModal &&
         (e.preventDefault(), e.stopPropagation(), closeMultiplayerModal());
-      },
-      { passive: !1 },
-    ),
-    multiplayerModal.addEventListener(
-      "touchstart",
-      (e) => {
-        e.target === multiplayerModal &&
-          (e.preventDefault(), e.stopPropagation(), closeMultiplayerModal());
-      },
-      { passive: !1 },
-    ),
-    connectBtn.addEventListener("click", () => {
-      window.location.href = "http://67.225.82.83:3000";
-    }),
-    connectBtn.addEventListener(
-      "touchstart",
-      (e) => {
-        (e.preventDefault(), e.stopPropagation(), window.location.href = "http://67.225.82.83:3000");
-      },
-      { passive: !1 },
-    ),
-    shareBtn.addEventListener("mousedown", (e) => {
-      (e.stopPropagation(), openShareModal());
-    }),
-    shareBtn.addEventListener(
-      "touchstart",
-      (e) => {
-        (e.preventDefault(), e.stopPropagation(), openShareModal());
-      },
-      { passive: !1 },
-    ),
-    shareModalClose.addEventListener("click", closeShareModal),
-    shareModal.addEventListener("click", (e) => {
-      e.target === shareModal && closeShareModal();
-    }),
-    copyLinkBtn.addEventListener("click", copyShareLink),
-    shareModalClose.addEventListener(
-      "touchstart",
-      (e) => {
+    },
+    { passive: !1 },
+  ),
+  connectBtn.addEventListener("click", () => {
+    window.location.href = "http://67.225.82.83:3000";
+  }),
+  connectBtn.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation(), window.location.href = "http://67.225.82.83:3000");
+    },
+    { passive: !1 },
+  ),
+  shareBtn.addEventListener("mousedown", (e) => {
+    (e.stopPropagation(), openShareModal());
+  }),
+  shareBtn.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation(), openShareModal());
+    },
+    { passive: !1 },
+  ),
+  shareModalClose.addEventListener("click", closeShareModal),
+  shareModal.addEventListener("click", (e) => {
+    e.target === shareModal && closeShareModal();
+  }),
+  copyLinkBtn.addEventListener("click", copyShareLink),
+  shareModalClose.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation(), closeShareModal());
+    },
+    { passive: !1 },
+  ),
+  shareModal.addEventListener(
+    "touchstart",
+    (e) => {
+      e.target === shareModal &&
         (e.preventDefault(), e.stopPropagation(), closeShareModal());
-      },
-      { passive: !1 },
-    ),
-    shareModal.addEventListener(
-      "touchstart",
-      (e) => {
-        e.target === shareModal &&
-          (e.preventDefault(), e.stopPropagation(), closeShareModal());
-      },
-      { passive: !1 },
-    ),
-    copyLinkBtn.addEventListener(
-      "touchstart",
-      (e) => {
-        (e.preventDefault(), e.stopPropagation(), copyShareLink());
-      },
-      { passive: !1 },
-    ));
-  const v = document.getElementById("modal-canvas");
-  (v.addEventListener("mousedown", onModalMouseDown, !1),
-    v.addEventListener("mousemove", onModalMouseMove, !1),
-    v.addEventListener("mouseup", onModalMouseUp, !1),
-    v.addEventListener("mouseleave", onModalMouseUp, !1),
-    v.addEventListener("touchstart", onModalTouchStart, { passive: !1 }),
-    v.addEventListener("touchmove", onModalTouchMove, { passive: !1 }),
-    v.addEventListener("touchend", onModalTouchEnd, { passive: !1 }),
-    vehicleModalClose.addEventListener("click", closeVehicleModal),
-    vehicleModalClose.addEventListener(
-      "touchstart",
-      (e) => {
-        (e.preventDefault(), e.stopPropagation(), closeVehicleModal());
-      },
-      { passive: !1 },
-    ));
-  const w = document.getElementById("vehicle-reset-btn");
-  (w.addEventListener("mousedown", (e) => {
-    (e.stopPropagation(), resetVehicleDefaults());
-  }),
-    w.addEventListener(
-      "touchstart",
-      (e) => {
-        (e.preventDefault(), e.stopPropagation(), resetVehicleDefaults());
-      },
-      { passive: !1 },
-    ));
-  const f = document.getElementById("pedestrian-reset-btn");
-  (f.addEventListener("mousedown", (e) => {
-    e.stopPropagation();
-    const t = document.getElementById("player-username");
-    (t && t.blur(), resetPedestrianDefaults());
-  }),
-    f.addEventListener(
-      "touchstart",
-      (e) => {
-        (e.preventDefault(), e.stopPropagation());
-        const t = document.getElementById("player-username");
-        (t && t.blur(), resetPedestrianDefaults());
-      },
-      { passive: !1 },
-    ));
-  const T = document.getElementById("player-username");
-  if (T) {
-    const e = localStorage.getItem("playerUsername");
-    (e && (T.value = e),
-      T.addEventListener("input", (e) => {
-        localStorage.setItem("playerUsername", e.target.value);
-      }),
-      T.addEventListener("mousedown", (e) => e.stopPropagation()),
-      T.addEventListener("touchstart", (e) => e.stopPropagation(), {
-        passive: !1,
-      }),
-      T.addEventListener("touchend", (e) => e.stopPropagation(), {
-        passive: !1,
-      }),
-      T.addEventListener("keydown", (e) => e.stopPropagation()));
-  }
-  (initVehicleModal(),
-    initColorPalette(),
-    initPedestrianModal(),
-    initPedestrianColorPalette(),
-    initSocket());
+    },
+    { passive: !1 },
+  ),
+  copyLinkBtn.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation(), copyShareLink());
+    },
+    { passive: !1 },
+  ));
+const v = document.getElementById("modal-canvas");
+(v.addEventListener("mousedown", onModalMouseDown, !1),
+  v.addEventListener("mousemove", onModalMouseMove, !1),
+  v.addEventListener("mouseup", onModalMouseUp, !1),
+  v.addEventListener("mouseleave", onModalMouseUp, !1),
+  v.addEventListener("touchstart", onModalTouchStart, { passive: !1 }),
+  v.addEventListener("touchmove", onModalTouchMove, { passive: !1 }),
+  v.addEventListener("touchend", onModalTouchEnd, { passive: !1 }),
+  vehicleModalClose.addEventListener("click", closeVehicleModal),
+  vehicleModalClose.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation(), closeVehicleModal());
+    },
+    { passive: !1 },
+  ));
+const w = document.getElementById("vehicle-reset-btn");
+(w.addEventListener("mousedown", (e) => {
+  (e.stopPropagation(), resetVehicleDefaults());
+}),
+  w.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation(), resetVehicleDefaults());
+    },
+    { passive: !1 },
+  ));
+const f = document.getElementById("pedestrian-reset-btn");
+(f.addEventListener("mousedown", (e) => {
+  e.stopPropagation();
+  const t = document.getElementById("player-username");
+  (t && t.blur(), resetPedestrianDefaults());
+}),
+  f.addEventListener(
+    "touchstart",
+    (e) => {
+      (e.preventDefault(), e.stopPropagation());
+      const t = document.getElementById("player-username");
+      (t && t.blur(), resetPedestrianDefaults());
+    },
+    { passive: !1 },
+  ));
+const T = document.getElementById("player-username");
+if (T) {
+  const e = localStorage.getItem("playerUsername");
+  (e && (T.value = e),
+    T.addEventListener("input", (e) => {
+      localStorage.setItem("playerUsername", e.target.value);
+    }),
+    T.addEventListener("mousedown", (e) => e.stopPropagation()),
+    T.addEventListener("touchstart", (e) => e.stopPropagation(), {
+      passive: !1,
+    }),
+    T.addEventListener("touchend", (e) => e.stopPropagation(), {
+      passive: !1,
+    }),
+    T.addEventListener("keydown", (e) => e.stopPropagation()));
+}
+(initVehicleModal(),
+  initColorPalette(),
+  initPedestrianModal(),
+  initPedestrianColorPalette(),
+  initSocket());
   // setTimeout(() => {
   //   if (socket && !socket.connected) {
   //     openMultiplayerModal();
@@ -994,6 +1003,10 @@ function initVehicleModal() {
   const t = document.getElementById("res-slider"),
     a = t ? parseFloat(t.value) : 1;
   (modalRenderer.setPixelRatio(a), modalRenderer.setClearColor(0, 0));
+  (modalRenderer.setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, isMobile ? Math.min(a, 1) : a),
+  ),
+    modalRenderer.setClearColor(0, 0));
   const o = new THREE.AmbientLight(16777215, 0.6);
   modalScene.add(o);
   const r = new THREE.DirectionalLight(16777215, 1);
@@ -1151,6 +1164,10 @@ function initPedestrianModal() {
   const t = document.getElementById("res-slider"),
     a = t ? parseFloat(t.value) : 1;
   (pedModalRenderer.setPixelRatio(a), pedModalRenderer.setClearColor(0, 0));
+  (pedModalRenderer.setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, isMobile ? Math.min(a, 1) : a),
+  ),
+    pedModalRenderer.setClearColor(0, 0));
   const o = new THREE.AmbientLight(16777215, 0.8);
   pedModalScene.add(o);
   const r = new THREE.DirectionalLight(16777215, 1);
@@ -2764,6 +2781,7 @@ function spawnTrafficCar(e, t, a, o) {
       color: n,
     }));
 }
+const _trafficTmpVec = new THREE.Vector3();
 function updateTraffic(e) {
   if (!player) return;
   const t = getActivePosition();
@@ -2792,1696 +2810,1702 @@ function updateTraffic(e) {
       .add(o.pushedVelocity || new THREE.Vector3());
     if (p.lengthSq() > 0.001) {
       const e = Math.atan2(p.x, p.z);
-      r.rotation.y = e;
-    }
-    const h = e || performance.now();
-    r.position.y = 0.05 + 0.03 * Math.sin(0.02 * h + a);
-    const u = r.position.x - t.x,
-      m = r.position.z - t.z;
-    u * u + m * m > 72600 &&
-      (scene.remove(r), trafficPool.push(r), trafficVehicles.splice(a, 1));
-  }
-}
-function createPlayer() {
-  player = new THREE.Group();
-  let e = 0,
-    t = 0;
-  for (let a = 0; a < 5e3; a += 10) {
-    if (getRoadValue(a, 0) < 0.1) {
-      e = a;
-      break;
-    }
-    if (getRoadValue(-a, 0) < 0.1) {
-      e = -a;
-      break;
-    }
-    if (getRoadValue(0, a) < 0.1) {
-      t = a;
-      break;
-    }
-    if (getRoadValue(0, -a) < 0.1) {
-      t = -a;
-      break;
+      _trafficTmpVec.copy(o.velocity);
+      if (o.pushedVelocity) _trafficTmpVec.add(o.pushedVelocity);
+      if (_trafficTmpVec.lengthSq() > 0.001) {
+        const e = Math.atan2(_trafficTmpVec.x, _trafficTmpVec.z);
+        r.rotation.y = e;
+      }
+      const h = e || performance.now();
+      r.position.y = 0.05 + 0.03 * Math.sin(0.02 * h + a);
+      const u = r.position.x - t.x,
+        m = r.position.z - t.z;
+      u * u + m * m > 72600 &&
+        (scene.remove(r), trafficPool.push(r), trafficVehicles.splice(a, 1));
     }
   }
-  (player.position.set(e, 0.05, t),
-    (initialSpawnX = e),
-    (initialSpawnZ = t),
-    scene.add(player),
-    loadCarModel("hypercar"),
-    centerCamera());
-}
-function loadCarModel(e) {
-  (currentCarMesh && player.remove(currentCarMesh),
-    (carType = e),
-    (currentCarMesh = createVehicle({
-      type: e,
-      color: vehicleColors[e],
-      addLights: !0,
-      scale: 1.8,
-    })),
-    "supercar" === e
-      ? ((ACCELERATION = 0.1), (MAX_SPEED = 3.2))
-      : "hypercar" === e && ((ACCELERATION = 0.14), (MAX_SPEED = 4.2)),
-    currentCarMesh.traverse((e) => {
-      e.isMesh && ((e.castShadow = !0), (e.receiveShadow = !0));
-    }),
-    player.add(currentCarMesh),
-    updatePlayerLabel());
-}
-function toggleCarModel() {
-  let e;
-  ((e =
-    "supercar" === carType
-      ? "hypercar"
-      : "hypercar" === carType
-        ? "hypercar2"
-        : "supercar"),
-    selectCarType(e));
-}
-function onMouseMoveCam(e) {
-  (updateCameraAngle(e.clientX - camLastPos.x, e.clientY - camLastPos.y),
-    (camLastPos = { x: e.clientX, y: e.clientY }));
-}
-function onMouseDown(e) {
-  if (settingsModal.classList.contains("active")) {
-    const t = settingsModal
-      .querySelector(".modal-content")
-      .getBoundingClientRect();
+  function createPlayer() {
+    player = new THREE.Group();
+    let e = 0,
+      t = 0;
+    for (let a = 0; a < 5e3; a += 10) {
+      if (getRoadValue(a, 0) < 0.1) {
+        e = a;
+        break;
+      }
+      if (getRoadValue(-a, 0) < 0.1) {
+        e = -a;
+        break;
+      }
+      if (getRoadValue(0, a) < 0.1) {
+        t = a;
+        break;
+      }
+      if (getRoadValue(0, -a) < 0.1) {
+        t = -a;
+        break;
+      }
+    }
+    (player.position.set(e, 0.05, t),
+      (initialSpawnX = e),
+      (initialSpawnZ = t),
+      scene.add(player),
+      loadCarModel("hypercar"),
+      centerCamera());
+  }
+  function loadCarModel(e) {
+    (currentCarMesh && player.remove(currentCarMesh),
+      (carType = e),
+      (currentCarMesh = createVehicle({
+        type: e,
+        color: vehicleColors[e],
+        addLights: !0,
+        scale: 1.8,
+      })),
+      "supercar" === e
+        ? ((ACCELERATION = 0.1), (MAX_SPEED = 3.2))
+        : "hypercar" === e && ((ACCELERATION = 0.14), (MAX_SPEED = 4.2)),
+      currentCarMesh.traverse((e) => {
+        e.isMesh && ((e.castShadow = !0), (e.receiveShadow = !0));
+      }),
+      player.add(currentCarMesh),
+      updatePlayerLabel());
+  }
+  function toggleCarModel() {
+    let e;
+    ((e =
+      "supercar" === carType
+        ? "hypercar"
+        : "hypercar" === carType
+          ? "hypercar2"
+          : "supercar"),
+      selectCarType(e));
+  }
+  function onMouseMoveCam(e) {
+    (updateCameraAngle(e.clientX - camLastPos.x, e.clientY - camLastPos.y),
+      (camLastPos = { x: e.clientX, y: e.clientY }));
+  }
+  function onMouseDown(e) {
+    if (settingsModal.classList.contains("active")) {
+      const t = settingsModal
+        .querySelector(".modal-content")
+        .getBoundingClientRect();
+      if (
+        e.clientX >= t.left &&
+        e.clientX <= t.right &&
+        e.clientY >= t.top &&
+        e.clientY <= t.bottom
+      )
+        return;
+    } else if (vehicleModalOpen || pedestrianModalOpen) return;
+    if (checkVehicleTap(e.clientX, e.clientY)) return void handleVehicleTap();
+    if (e.target === timeBtn || e.target === shareBtn) return;
+    const t = Date.now();
+    if (t - lastTapTime < 250) {
+      handleDoubleTap(e.clientX, e.clientY);
+    }
+    (lastTapTime = t);
+    if (e.clientX >= window.innerWidth / 2) {
+      (isManualCamera = !0),
+        (manualCamTimer = 120),
+        (camLastPos = { x: e.clientX, y: e.clientY }),
+        document.addEventListener("mousemove", onMouseMoveCam),
+        document.addEventListener("mouseup", function cleanup() {
+          document.removeEventListener("mousemove", onMouseMoveCam);
+          document.removeEventListener("mouseup", cleanup);
+        });
+    }
+  }
+  function onTouchStart(e) {
+    if (shareModal.classList.contains("active")) {
+      if (e.target === shareModal) return void closeShareModal();
+      if (e.target.closest && e.target.closest("#share-modal-content")) return;
+    }
     if (
-      e.clientX >= t.left &&
-      e.clientX <= t.right &&
-      e.clientY >= t.top &&
-      e.clientY <= t.bottom
+      "INPUT" === e.target.tagName ||
+      "TEXTAREA" === e.target.tagName ||
+      e.target.closest("#chat-input-container")
     )
       return;
-  } else if (vehicleModalOpen || pedestrianModalOpen) return;
-  if (checkVehicleTap(e.clientX, e.clientY)) return void handleVehicleTap();
-  if (e.target === timeBtn || e.target === shareBtn) return;
-  const t = Date.now();
-  if (t - lastTapTime < 250) {
-    handleDoubleTap(e.clientX, e.clientY);
+    e.preventDefault();
+    const t = e.changedTouches,
+      a = movementZone.getBoundingClientRect(),
+      o = { x: a.left + a.width / 2, y: a.top + a.height / 2 },
+      r = Date.now();
+    if (r - lastTapTime < 250) {
+      handleDoubleTap(t[0].clientX, t[0].clientY);
+    }
+    (lastTapTime = r);
+    for (let e = 0; e < t.length; e++) {
+      const a = t[e];
+      if (checkVehicleTap(a.clientX, a.clientY)) {
+        handleVehicleTap();
+        continue;
+      }
+      if (a.target === timeBtn) {
+        toggleDayNight();
+        continue;
+      }
+      if (a.target === shareBtn) {
+        openShareModal();
+        continue;
+      }
+      if (
+        settingsModal.classList.contains("active") ||
+        vehicleModalOpen ||
+        pedestrianModalOpen ||
+        shareModal.classList.contains("active")
+      )
+        continue;
+      const r = a.clientX - o.x,
+        n = a.clientY - o.y,
+        s = Math.sqrt(r * r + n * n);
+      null === moveTouchId && s < 135
+        ? ((moveTouchId = a.identifier), updateJoystick(a.clientX, a.clientY, o))
+        : null === camTouchId &&
+        ((camTouchId = a.identifier),
+          (isManualCamera = !0),
+          (manualCamTimer = 120),
+          (camLastPos = { x: a.clientX, y: a.clientY }));
+    }
   }
-  (lastTapTime = t);
-  if (e.clientX >= window.innerWidth / 2) {
-    (isManualCamera = !0),
-      (manualCamTimer = 120),
-      (camLastPos = { x: e.clientX, y: e.clientY }),
-      document.addEventListener("mousemove", onMouseMoveCam),
-      document.addEventListener("mouseup", function cleanup() {
-        document.removeEventListener("mousemove", onMouseMoveCam);
-        document.removeEventListener("mouseup", cleanup);
+  function onTouchMove(e) {
+    if (
+      "INPUT" === e.target.tagName ||
+      "TEXTAREA" === e.target.tagName ||
+      e.target.closest("#chat-input-container")
+    )
+      return;
+    e.preventDefault();
+    const t = e.changedTouches,
+      a = movementZone.getBoundingClientRect(),
+      o = { x: a.left + a.width / 2, y: a.top + a.height / 2 };
+    for (let e = 0; e < t.length; e++) {
+      const a = t[e];
+      if (a.identifier === moveTouchId) updateJoystick(a.clientX, a.clientY, o);
+      else if (a.identifier === camTouchId) {
+        (updateCameraAngle(a.clientX - camLastPos.x, a.clientY - camLastPos.y),
+          (camLastPos = { x: a.clientX, y: a.clientY }),
+          (isManualCamera = !0),
+          (manualCamTimer = 120));
+      }
+    }
+  }
+  function onTouchEnd(e) {
+    if (
+      "INPUT" === e.target.tagName ||
+      "TEXTAREA" === e.target.tagName ||
+      e.target.closest("#chat-input-container")
+    )
+      return;
+    (e.preventDefault(),
+      (isHolding || holdTimer) &&
+      (clearTimeout(holdTimer),
+        isHolding && (toggleCarModel(), (isHolding = !1))));
+    const t = e.changedTouches;
+    for (let e = 0; e < t.length; e++)
+      (t[e].identifier === moveTouchId &&
+        ((moveTouchId = null), updateMoveInputFromKeys()),
+        t[e].identifier === camTouchId && (camTouchId = null));
+  }
+  function updateJoystick(e, t, a) {
+    let o = e - a.x,
+      r = t - a.y;
+    const n = Math.sqrt(o * o + r * r);
+    if (n > 90) {
+      const e = 90 / n;
+      ((o *= e), (r *= e));
+    }
+    ((stickKnob.style.transform = `translate(calc(-50% + ${o}px), calc(-50% + ${r}px))`),
+      (moveInput.x = o / 90),
+      (moveInput.y = r / 90));
+  }
+  function updateCameraAngle(e, t) {
+    ((cameraAngle -= 0.005 * e),
+      (cameraVerticalAngle -= 0.005 * t),
+      (cameraVerticalAngle = Math.max(
+        0.1,
+        Math.min(Math.PI / 2 - 0.1, cameraVerticalAngle),
+      )));
+  }
+  function centerCamera() {
+    player &&
+      ((cameraAngle = player.rotation.y + Math.PI),
+        (cameraVerticalAngle = 0.5),
+        (isManualCamera = !1),
+        (manualCamTimer = 0));
+  }
+  function updateHeadingIndicator() {
+    if (!player) return;
+    const e = player.rotation.y - cameraAngle,
+      t = Math.sin(e),
+      a = -Math.cos(e),
+      o = Math.atan2(t, a) * (180 / Math.PI);
+    headingArrow.style.transform = `rotate(${o}deg)`;
+  }
+  function updatePlayerPointerIndicator() {
+    if (!player || !playerPointerArrow) return;
+    const e = socket && socket.connected,
+      t = Object.keys(otherPlayers);
+    if (e && t.length > 0) {
+      playerPointerArrow.style.display = "block";
+      let e = null,
+        a = Infinity;
+      const o = getActivePosition();
+      if (
+        (t.forEach((t) => {
+          const r = otherPlayers[t];
+          if (r && r.mesh) {
+            const t = o.distanceToSquared(r.mesh.position);
+            t < a && ((a = t), (e = r));
+          }
+        }),
+          e)
+      ) {
+        const t = e.mesh.position.x - o.x,
+          a = e.mesh.position.z - o.z,
+          r = Math.atan2(t, a) - cameraAngle,
+          n = Math.sin(r),
+          s = -Math.cos(r),
+          i = Math.atan2(n, s) * (180 / Math.PI);
+        playerPointerArrow.style.transform = `rotate(${i}deg)`;
+      }
+    } else playerPointerArrow.style.display = "none";
+  }
+  function shortestAngleDist(e, t) {
+    let a = t - e;
+    for (; a > Math.PI;) a -= 2 * Math.PI;
+    for (; a < -Math.PI;) a += 2 * Math.PI;
+    return a;
+  }
+  function updatePhysics() {
+    if (isGameOver) return;
+    if ("pedestrian" === controlMode && userPedestrian) {
+      const e = 0.25,
+        t = 0.15,
+        a = moveInput.x,
+        o = moveInput.y,
+        r = new THREE.Vector3();
+      (camera.getWorldDirection(r), (r.y = 0), r.normalize());
+      const n = new THREE.Vector3();
+      n.crossVectors(r, new THREE.Vector3(0, 1, 0));
+      const s = new THREE.Vector3();
+      if (
+        (s.addScaledVector(r, -o), s.addScaledVector(n, a), s.lengthSq() > 0.01)
+      ) {
+        if (
+          (s.normalize(), userPedestrian.position.addScaledVector(s, e), o <= 0.2)
+        ) {
+          const e = Math.atan2(s.x, s.z);
+          let a = shortestAngleDist(userPedestrian.rotation, e);
+          userPedestrian.rotation += a * t;
+        }
+        const a = o > 0.2 ? -0.4 : 0.4;
+        userPedestrian.animPhase += a;
+        const r = 0.6 * Math.sin(userPedestrian.animPhase);
+        ((userPedestrian.mesh.userData.limbs.legL.rotation.x = r),
+          (userPedestrian.mesh.userData.limbs.legR.rotation.x = -r),
+          (userPedestrian.mesh.userData.limbs.armL.rotation.x = -r),
+          (userPedestrian.mesh.userData.limbs.armR.rotation.x = r));
+      } else
+        ((userPedestrian.mesh.userData.limbs.legL.rotation.x = 0),
+          (userPedestrian.mesh.userData.limbs.legR.rotation.x = 0),
+          (userPedestrian.mesh.userData.limbs.armL.rotation.x = 0),
+          (userPedestrian.mesh.userData.limbs.armR.rotation.x = 0));
+      return (
+        userPedestrian.mesh.position.copy(userPedestrian.position),
+        (userPedestrian.mesh.rotation.y = userPedestrian.rotation),
+        void velocity.set(0, 0, 0)
+      );
+    }
+    ((smoothedInputX += 0.2 * (moveInput.x - smoothedInputX)),
+      (smoothedInputY += 0.2 * (moveInput.y - smoothedInputY)));
+    const e = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
+    let t = 0.97;
+    const a = isLake(player.position.x, player.position.z);
+    if ((a && (t = 0.999), Math.abs(smoothedInputX) > 0.001)) {
+      const t = "hypercar" === carType || "hypercar2" === carType ? 0.045 : 0.035,
+        a = Math.max(0.25, 1 - (e / MAX_SPEED) * 0.5),
+        o = 2,
+        r =
+          Math.pow(Math.abs(smoothedInputX), o) * Math.sign(smoothedInputX) * 1.1;
+      ((player.rotation.y -= r * t * a),
+        Math.abs(smoothedInputX) > 0.5 &&
+        e > 1 &&
+        Math.random() < 0.2 &&
+        emitWheelSmoke());
+    }
+    const o = player.rotation.y,
+      r = Math.sin(o),
+      n = Math.cos(o),
+      s = Math.cos(o),
+      i = -Math.sin(o);
+    let l = velocity.x * r + velocity.z * n,
+      d = velocity.x * s + velocity.z * i;
+    if (Math.abs(smoothedInputY) > 0.01) {
+      const e = -smoothedInputY;
+      (((l > 0.3 && e < -0.05) || (l < -0.3 && e > 0.05)) &&
+        ((t = 0.9), Math.random() < 0.15 && emitWheelSmoke()),
+        (l += e * ACCELERATION * (a ? 0.15 : 1)));
+    }
+    l *= t;
+    let c = 0.3;
+    if (a) c = 0.995;
+    else if (
+      Math.abs(smoothedInputX) > 0.6 &&
+      (e > 0.5 || Math.abs(moveInput.y) > 0.1 || Math.abs(smoothedInputX) > 0.7)
+    ) {
+      ((c = 0.3 + 0.66 * Math.min(1, (Math.abs(smoothedInputX) - 0.6) / 0.4)),
+        Math.abs(smoothedInputX) > 0.75 &&
+        Math.random() < 0.4 &&
+        emitWheelSmoke());
+    } else 0.9 === t && Math.abs(smoothedInputX) > 0.2 && (c = 0.85);
+    ((d *= c),
+      (velocity.x = r * l + s * d),
+      (velocity.z = n * l + i * d),
+      (velocity.y -= 0.02));
+    const p = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
+    if (p > MAX_SPEED) {
+      const e = MAX_SPEED / p;
+      ((velocity.x *= e), (velocity.z *= e), (l *= e));
+    }
+    if (currentCarMesh) {
+      ((carPitch += 0.1 * (-0.4 * (l - lastForwardVel) - carPitch)),
+        (carRoll += 0.1 * (0.11 * (d + smoothedInputX * e * 0.1) - carRoll)),
+        (currentCarMesh.rotation.x = carPitch),
+        (currentCarMesh.rotation.z = carRoll));
+    }
+    ((lastForwardVel = l),
+      player.position.add(velocity),
+      player.position.y < 0.05
+        ? ((player.position.y = 0.05), (velocity.y = 0), (isAirborne = !1))
+        : (isAirborne = !0));
+    const h =
+      "supercar" === carType
+        ? { hw: 1.45, hl: 2.3 }
+        : "hypercar" === carType
+          ? { hw: 1.8, hl: 2.2 }
+          : { hw: 1.9, hl: 2.4 },
+      u = player.rotation.y,
+      m = Math.cos(u),
+      g = Math.sin(u);
+    for (const e of activeChunks.values())
+      if (e.obstacles)
+        for (let t = 0; t < e.obstacles.length; t++) {
+          const a = e.obstacles[t];
+          if (a.isFallen) continue;
+          let o = !1;
+          const r = a.x - player.position.x,
+            n = a.z - player.position.z;
+          if (a.isLightpost || a.isTree) {
+            const e = r * m - n * g,
+              t = r * g + n * m,
+              s = (a.isTree, 1);
+            o =
+              (e - Math.max(-h.hw, Math.min(e, h.hw))) ** 2 +
+              (t - Math.max(-h.hl, Math.min(t, h.hl))) ** 2 <
+              s * s;
+          } else if (
+            (a.isBuilding || a.isBillboard) &&
+            ((o = intersectOBB(
+              player.position.x,
+              player.position.z,
+              h.hw,
+              h.hl,
+              u,
+              a.x,
+              a.z,
+              a.width / 2,
+              a.depth / 2,
+              a.rotation,
+            )),
+              !o && a.isBillboard)
+          ) {
+            const e = Math.cos(a.rotation),
+              t = Math.sin(a.rotation),
+              r = [3.5, -3.5];
+            for (let n of r) {
+              const r = a.x + e * n,
+                s = a.z - t * n,
+                i = r - player.position.x,
+                l = s - player.position.z,
+                d = i * m - l * g,
+                c = i * g + l * m,
+                p = 0.6;
+              if (
+                (d - Math.max(-h.hw, Math.min(d, h.hw))) ** 2 +
+                (c - Math.max(-h.hl, Math.min(c, h.hl))) ** 2 <
+                p * p
+              ) {
+                o = !0;
+                break;
+              }
+            }
+          }
+          if (o && player.position.y < a.height) {
+            if (a.isLightpost || a.isBillboard) {
+              toppleLightPost(a, e);
+              continue;
+            }
+            if (a.isTree) {
+              toppleTree(a, e);
+              continue;
+            }
+            return (
+              explode(player.position, 16729088),
+              explode(player.position, 16772608),
+              void triggerGameOver()
+            );
+          }
+        }
+    for (let e = 0; e < trafficVehicles.length; e++) {
+      const t = trafficVehicles[e];
+      if (!t.mesh.visible) continue;
+      const a = t.mesh.rotation.y,
+        o = 1.45,
+        r = 2.3;
+      if (
+        intersectOBB(
+          player.position.x,
+          player.position.z,
+          h.hw,
+          h.hl,
+          u,
+          t.mesh.position.x,
+          t.mesh.position.z,
+          o,
+          r,
+          a,
+        )
+      ) {
+        const e = velocity.length(),
+          a = new THREE.Vector3().subVectors(t.mesh.position, player.position);
+        if (((a.y = 0), a.normalize(), e > 0.1))
+          (t.pushedVelocity.addScaledVector(a, 0.8 * e),
+            velocity.multiplyScalar(0.95),
+            e > 1 && explode(t.mesh.position, t.color));
+        else {
+          const e =
+            t.velocity.length() +
+            (t.pushedVelocity ? t.pushedVelocity.length() : 0);
+          velocity.addScaledVector(a, 0.5 * -e);
+        }
+        const o = 0.2;
+        (t.mesh.position.addScaledVector(a, o),
+          player.position.addScaledVector(a, -o));
+      }
+    }
+  }
+  function triggerGameOver() {
+    const deathPos = { x: player.position.x, y: player.position.y, z: player.position.z };
+    const deathColor = vehicleColors[carType] ? vehicleColors[carType].body : 16711680;
+    socket && socket.emit("playerDeath", { position: deathPos, color: deathColor });
+
+    ((isGameOver = !0),
+      (player.visible = !1),
+      (isFiringMobile = !1),
+      (burstShotsRemaining = 0),
+      updateUIForControlMode(),
+      velocity.set(0, 0, 0),
+      score > highScore &&
+      ((highScore = score), localStorage.setItem("highScore", highScore)));
+    const e = document.getElementById("game-over-modal"),
+      t = document.getElementById("go-top-score");
+    e &&
+      t &&
+      ((t.innerText = "Top Score: " + highScore), e.classList.add("active"));
+    const a = document.querySelector(".instructions");
+    (a && (a.style.opacity = 0), setTimeout(() => resetGame(), 2e3));
+  }
+  function resetGame() {
+    ((isGameOver = !1),
+      "pedestrian" === controlMode &&
+      (userPedestrian &&
+        userPedestrian.mesh &&
+        scene.remove(userPedestrian.mesh),
+        (userPedestrian = null),
+        (controlMode = "vehicle")),
+      updateUIForControlMode(),
+      (player.visible = !0), player.position.set(initialSpawnX, 0.05, initialSpawnZ),
+      player.rotation.set(0, 0, 0),
+      velocity.set(0, 0, 0),
+      (moveInput = { x: 0, y: 0 }),
+      (score = 0),
+      (scoreElement.innerText = "Score: 0"),
+      centerCamera(),
+      lastChunkUpdatePos.set(99999, 99999, 99999));
+    const e = document.getElementById("game-over-modal");
+    (e && e.classList.remove("active"),
+      trafficVehicles.forEach((e) => {
+        (scene.remove(e.mesh), trafficPool.push(e.mesh));
+      }),
+      (trafficVehicles.length = 0));
+    const t = document.querySelector(".instructions");
+    t &&
+      ((t.innerHTML = isNightMode
+        ? "Night Run<br>Left Stick: Drive"
+        : "Day Run<br>Left Stick: Drive"),
+        (t.style.opacity = 1),
+        (t.style.animation = "none"),
+        t.offsetHeight,
+        (t.style.animation = "fadeOut 5s forwards"),
+        (t.style.animationDelay = "2s"));
+  }
+  function toppleLightPost(e, t) {
+    if (e.isFallen) return;
+    e.isFallen = !0;
+    const a = new THREE.Matrix4().makeScale(0, 0, 0);
+    if (e.isLightpost) {
+      (t.poleMesh &&
+        (t.poleMesh.setMatrixAt(e.instanceIndex, a),
+          (t.poleMesh.instanceMatrix.needsUpdate = !0)),
+        t.bulbMesh &&
+        (t.bulbMesh.setMatrixAt(e.instanceIndex, a),
+          (t.bulbMesh.instanceMatrix.needsUpdate = !0)),
+        t.armMesh &&
+        (t.armMesh.setMatrixAt(e.instanceIndex, a),
+          (t.armMesh.instanceMatrix.needsUpdate = !0)),
+        t.spotMesh &&
+        (t.spotMesh.setMatrixAt(e.instanceIndex, a),
+          (t.spotMesh.instanceMatrix.needsUpdate = !0)));
+      const o = new THREE.Group();
+      (o.position.set(e.x, 0, e.z),
+        (o.rotation.y = e.rotY || 0),
+        scene.add(o),
+        o.add(new THREE.Mesh(poleGeometry, poleMaterial)),
+        o.add(new THREE.Mesh(poleBaseGeometry, poleMaterial)));
+      const r = new THREE.Mesh(lightBulbGeometry, lightBulbMaterial);
+      (r.position.set(0, 12.5, 0), o.add(r), addFallingObject(o, 13));
+    } else if (e.isBillboard) {
+      (t.billboardMesh &&
+        (t.billboardMesh.setMatrixAt(e.instanceIndex, a),
+          (t.billboardMesh.instanceMatrix.needsUpdate = !0)),
+        t.billboardPostMesh &&
+        (t.billboardPostMesh.setMatrixAt(e.postInstanceIndex, a),
+          t.billboardPostMesh.setMatrixAt(e.postInstanceIndex + 1, a),
+          (t.billboardPostMesh.instanceMatrix.needsUpdate = !0)));
+      const o = new THREE.Group();
+      (o.position.set(e.x, 0, e.z),
+        (o.rotation.y = e.rotation || 0),
+        scene.add(o),
+        o.add(new THREE.Mesh(billboardGeometry, billboardMaterial)));
+      const r = new THREE.Mesh(billboardPostGeometry, billboardPostMaterial);
+      (r.position.set(-3.5, 0, 0), (r.castShadow = !0), o.add(r));
+      const n = new THREE.Mesh(billboardPostGeometry, billboardPostMaterial);
+      (n.position.set(3.5, 0, 0),
+        (n.castShadow = !0),
+        o.add(n),
+        addFallingObject(o, 11));
+    }
+  }
+  function toppleTree(e, t) {
+    e.isFallen ||
+      ((e.isFallen = !0),
+        e.mesh &&
+        t.mesh &&
+        (t.mesh.remove(e.mesh),
+          scene.add(e.mesh),
+          e.mesh.position.set(e.x, 0, e.z),
+          (e.mesh.matrixAutoUpdate = !0),
+          e.mesh.updateMatrix(),
+          addFallingObject(e.mesh, e.height)));
+  }
+  function addFallingObject(e, t) {
+    const a = new THREE.Vector3(velocity.z, 0, -velocity.x).normalize();
+    (fallingObjects.push({
+      mesh: e,
+      axis: a,
+      angle: 0,
+      speed: Math.max(0.02, 0.15 * velocity.length()),
+      life: 300,
+    }),
+      velocity.multiplyScalar(0.7),
+      explode(new THREE.Vector3(e.position.x, 2, e.position.z), 8947848),
+      (score += 1),
+      (scoreElement.innerText = "Score: " + score),
+      spawnVoxelScore(e.position));
+  }
+  function updateFallingObjects() {
+    for (let e = fallingObjects.length - 1; e >= 0; e--) {
+      const t = fallingObjects[e];
+      t.angle < Math.PI / 2 - 0.1
+        ? ((t.angle += t.speed),
+          (t.speed *= 0.98),
+          t.mesh.rotateOnWorldAxis(t.axis, t.speed))
+        : (t.life--,
+          t.life <= 0 && (scene.remove(t.mesh), fallingObjects.splice(e, 1)));
+    }
+  }
+  function updatePedestrians() {
+    if (isGameOver) return;
+    const e = 0.005 * Date.now(),
+      t = player.position,
+      a = 250;
+    let o, r, n, s, i, l;
+    activeObstacles.length = 0;
+    for (let d = 0; d < allPedestrians.length; d++)
+      ((o = allPedestrians[d]),
+        o.isStationary || o.position.add(o.velocity),
+        o.position.x > t.x + a && (o.position.x -= 500),
+        o.position.x < t.x - a && (o.position.x += 500),
+        o.position.z > t.z + a && (o.position.z -= 500),
+        o.position.z < t.z - a && (o.position.z += 500),
+        (r = o.position.x - t.x),
+        (n = o.position.z - t.z),
+        (s = r * r + n * n),
+        s < 48400
+          ? (o.mesh ||
+            (pedestrianPool.length > 0
+              ? ((o.mesh = pedestrianPool.pop()),
+                (o.mesh.visible = !0),
+                applyPedestrianColors(o.mesh, o.colors))
+              : (o.mesh = buildPedestrianMesh(o))),
+            o.isActive || (scene.add(o.mesh), (o.isActive = !0)),
+            o.mesh.position.copy(o.position),
+            (o.mesh.rotation.y = o.rotation),
+            o.isStationary
+              ? ((o.mesh.userData.limbs.legL.rotation.x = 0),
+                (o.mesh.userData.limbs.legR.rotation.x = 0),
+                (o.mesh.userData.limbs.armL.rotation.x = 0),
+                (o.mesh.userData.limbs.armR.rotation.x = 0))
+              : ((i = e + o.animPhase),
+                (l = 0.6 * Math.sin(i)),
+                (o.mesh.userData.limbs.legL.rotation.x = l),
+                (o.mesh.userData.limbs.legR.rotation.x = -l),
+                (o.mesh.userData.limbs.armL.rotation.x = -l),
+                (o.mesh.userData.limbs.armR.rotation.x = l)),
+            activeObstacles.push(o))
+          : o.isActive &&
+          (scene.remove(o.mesh),
+            (o.isActive = !1),
+            o.mesh && (pedestrianPool.push(o.mesh), (o.mesh = null))));
+  }
+  function checkCollisions() {
+    if (isGameOver) return;
+    const e =
+      "supercar" === carType
+        ? { hw: 1.45, hl: 2.3 }
+        : "hypercar" === carType
+          ? { hw: 1.8, hl: 2.2 }
+          : { hw: 1.9, hl: 2.4 },
+      t = player.rotation.y,
+      a = Math.cos(t),
+      o = Math.sin(t);
+    for (let t = activeObstacles.length - 1; t >= 0; t--) {
+      const r = activeObstacles[t],
+        n = 0.5,
+        s = r.position.x - player.position.x,
+        i = r.position.z - player.position.z,
+        l = s * a - i * o,
+        d = s * o + i * a;
+      (l - Math.max(-e.hw, Math.min(l, e.hw))) ** 2 +
+        (d - Math.max(-e.hl, Math.min(d, e.hl))) ** 2 <
+        n * n &&
+        (explode(r.position),
+          spawnVoxelScore(r.position),
+          (r.position.x = player.position.x + 300 * (Math.random() - 0.5)),
+          (r.position.z = player.position.z + 300 * (Math.random() - 0.5)),
+          r.isActive && (scene.remove(r.mesh), (r.isActive = !1)),
+          score++,
+          (scoreElement.innerText = "Score: " + score));
+    }
+  }
+  function emitWheelSmoke() {
+    if (!player) return;
+    let e = [];
+    e =
+      "supercar" === carType
+        ? [
+          { x: -1.2, z: 1.6 },
+          { x: 1.2, z: 1.6 },
+          { x: -1.25, z: -1.4 },
+          { x: 1.25, z: -1.4 },
+        ]
+        : "hypercar" === carType
+          ? [
+            { x: -1.32, z: 1.4 },
+            { x: 1.32, z: 1.4 },
+            { x: -1.38, z: -1.2 },
+            { x: 1.38, z: -1.2 },
+          ]
+          : [
+            { x: -1.35, z: 1.6 },
+            { x: 1.35, z: 1.6 },
+            { x: -1.45, z: -1.2 },
+            { x: 1.45, z: -1.2 },
+          ];
+    const t = player.rotation.y,
+      a = Math.cos(t),
+      o = Math.sin(t);
+    e.forEach((e) => {
+      const t = e.x * a + e.z * o,
+        r = -e.x * o + e.z * a;
+      spawnSmokeParticle(
+        new THREE.Vector3(
+          player.position.x + t,
+          player.position.y + 0.2,
+          player.position.z + r,
+        ),
+      );
+    });
+  }
+  function getDebrisMaterial(e) {
+    return (
+      debrisMaterialCache.has(e) ||
+      debrisMaterialCache.set(e, new THREE.MeshBasicMaterial({ color: e })),
+      debrisMaterialCache.get(e)
+    );
+  }
+  function getParticleFromPool() {
+    return particlePool.length > 0 ? particlePool.pop() : null;
+  }
+  function spawnSmokeParticle(e) {
+    let t = getParticleFromPool();
+    if (t)
+      ((t.geometry = smokeBaseGeometry),
+        t.userData &&
+          "smoke" === t.userData.type &&
+          t.material &&
+          t.material.isMeshBasicMaterial
+          ? ((t.material.opacity = 0.4), t.material.color.setHex(14540253))
+          : (t.material = new THREE.MeshBasicMaterial({
+            color: 14540253,
+            transparent: !0,
+            opacity: 0.4,
+          })));
+    else {
+      const e = new THREE.MeshBasicMaterial({
+        color: 14540253,
+        transparent: !0,
+        opacity: 0.4,
       });
-  }
-}
-function onTouchStart(e) {
-  if (shareModal.classList.contains("active")) {
-    if (e.target === shareModal) return void closeShareModal();
-    if (e.target.closest && e.target.closest("#share-modal-content")) return;
-  }
-  if (
-    "INPUT" === e.target.tagName ||
-    "TEXTAREA" === e.target.tagName ||
-    e.target.closest("#chat-input-container")
-  )
-    return;
-  e.preventDefault();
-  const t = e.changedTouches,
-    a = movementZone.getBoundingClientRect(),
-    o = { x: a.left + a.width / 2, y: a.top + a.height / 2 },
-    r = Date.now();
-  if (r - lastTapTime < 250) {
-    handleDoubleTap(t[0].clientX, t[0].clientY);
-  }
-  (lastTapTime = r);
-  for (let e = 0; e < t.length; e++) {
-    const a = t[e];
-    if (checkVehicleTap(a.clientX, a.clientY)) {
-      handleVehicleTap();
-      continue;
+      t = new THREE.Mesh(smokeBaseGeometry, e);
     }
-    if (a.target === timeBtn) {
-      toggleDayNight();
-      continue;
+    (t.scale.setScalar(0.4 * Math.random() + 0.2),
+      t.position.copy(e),
+      (t.position.x += 0.5 * (Math.random() - 0.5)),
+      (t.position.z += 0.5 * (Math.random() - 0.5)),
+      t.rotation.set(0, 0, 0),
+      (t.userData = {
+        type: "smoke",
+        life: 1,
+        velocity: new THREE.Vector3(
+          0.05 * (Math.random() - 0.5),
+          0.05 + 0.05 * Math.random(),
+          0.05 * (Math.random() - 0.5),
+        ),
+      }),
+      scene.add(t),
+      particles.push(t));
+  }
+  function explode(e, t = 16711680, count = 3) {
+    const a = getDebrisMaterial(t);
+    for (let t = 0; t < count; t++) {
+      let t = getParticleFromPool();
+      (t
+        ? ((t.geometry = debrisGeometry), (t.material = a))
+        : (t = new THREE.Mesh(debrisGeometry, a)),
+        t.scale.set(1, 1, 1),
+        t.position.copy(e),
+        (t.position.y += 1.5),
+        t.rotation.set(0, 0, 0),
+        (t.userData = {
+          type: "debris",
+          life: 1,
+          velocity: new THREE.Vector3(
+            1 * (Math.random() - 0.5),
+            1 * Math.random() + 0.2,
+            1 * (Math.random() - 0.5),
+          ),
+        }),
+        scene.add(t),
+        particles.push(t));
     }
-    if (a.target === shareBtn) {
-      openShareModal();
-      continue;
+  }
+  function createSnow() {
+    const e = [],
+      t = [];
+    for (let a = 0; a < 500; a++)
+      const _snowParticles = isMobile ? 200 : 500;
+    for (let a = 0; a < _snowParticles; a++)
+      (e.push(
+        320 * (Math.random() - 0.5),
+        60 * Math.random() - 20,
+        320 * (Math.random() - 0.5),
+      ),
+        t.push(
+          2 * (Math.random() - 0.5),
+          5 * -Math.random() - 2,
+          2 * (Math.random() - 0.5),
+        ));
+    ((snowGeo = new THREE.BufferGeometry()),
+      snowGeo.setAttribute("position", new THREE.Float32BufferAttribute(e, 3)),
+      snowGeo.setAttribute("velocity", new THREE.Float32BufferAttribute(t, 3)));
+    const a = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uPlayerPos: { value: new THREE.Vector3() },
+        uRange: { value: new THREE.Vector3(320, 80, 320) },
+      },
+      vertexShader:
+        "\n                uniform float uTime;\n                uniform vec3 uPlayerPos;\n                uniform vec3 uRange;\n                \n                attribute vec3 velocity;\n                \n                void main() {\n                    // 1. Simulate continuous movement based on time\n                    vec3 movedPos = position + velocity * uTime;\n                    \n                    // 2. Relative position to player\n                    vec3 relPos = movedPos - uPlayerPos;\n                    \n                    // 3. Wrap around (Infinite box)\n                    vec3 halfRange = uRange * 0.5;\n                    vec3 wrapped = mod(relPos + halfRange, uRange);\n                    vec3 localPos = wrapped - halfRange;\n                    \n                    // 4. Final world position\n                    vec3 finalPos = uPlayerPos + localPos;\n                    \n                    vec4 mvPosition = modelViewMatrix * vec4(finalPos, 1.0);\n                    \n                    // Size attenuation\n                    gl_PointSize = 120.0 / -mvPosition.z; \n                    gl_Position = projectionMatrix * mvPosition;\n                }\n            ",
+      fragmentShader:
+        "\n                void main() {\n                    // Simple circular particle\n                    vec2 coord = gl_PointCoord - vec2(0.5);\n                    if(length(coord) > 0.5) discard;\n                    gl_FragColor = vec4(1.0, 1.0, 1.0, 0.7);\n                }\n            ",
+      transparent: !0,
+      depthWrite: !1,
+      blending: THREE.AdditiveBlending,
+    });
+    ((snowSystem = new THREE.Points(snowGeo, a)),
+      (snowSystem.frustumCulled = !1),
+      scene.add(snowSystem));
+  }
+  function updateSnow() {
+    player &&
+      snowSystem &&
+      (snowSystem.material.uniforms.uPlayerPos.value.copy(getActivePosition()),
+        (snowSystem.material.uniforms.uTime.value = 0.001 * performance.now()));
+  }
+  function updateParticles() {
+    for (let e = particles.length - 1; e >= 0; e--) {
+      const t = particles[e];
+      (t.position.add(t.userData.velocity),
+        "smoke" === t.userData.type
+          ? ((t.rotation.x += 0.05),
+            (t.rotation.y += 0.05),
+            t.scale.addScalar(0.04),
+            (t.userData.life -= 0.025),
+            t.material.opacity > 0 &&
+            (t.material.opacity = 0.4 * t.userData.life))
+          : ((t.userData.velocity.y -= 0.03),
+            (t.rotation.x += 0.1),
+            (t.rotation.y += 0.1),
+            t.position.y < 0 &&
+            ((t.userData.velocity.y *= -0.5), (t.position.y = 0)),
+            (t.userData.life -= 0.05),
+            t.scale.setScalar(t.userData.life)),
+        t.userData.life <= 0 &&
+        (scene.remove(t),
+          particles.splice(e, 1),
+          particlePool.length < 100 && particlePool.push(t)));
     }
+  }
+  function spawnVoxelScore(e) {
+    const t = new THREE.Group();
+    ([
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: 0, y: -1 },
+      { x: 1, y: 0 },
+      { x: -1, y: 0 },
+      { x: 3, y: 1 },
+      { x: 3, y: 0 },
+      { x: 3, y: -1 },
+      { x: 2.2, y: 0.8 },
+    ].forEach((e) => {
+      const a = new THREE.Mesh(voxelScoreGeometry, voxelScoreMaterial);
+      (a.position.set(0.5 * e.x, 0.5 * e.y, 0), t.add(a));
+    }),
+      t.position.copy(e),
+      (t.position.y += 3),
+      t.lookAt(camera.position));
+    const a = new THREE.Vector3();
+    camera.getWorldPosition(a);
+    const o = Math.atan2(a.x - e.x, a.z - e.z);
+    (t.rotation.set(0, o, 0), scene.add(t));
+    const r = e.x - player.position.x,
+      n = e.z - player.position.z,
+      s = Math.sqrt(r * r + n * n) || 1,
+      i = new THREE.Vector3((r / s) * 0.3, 0.4, (n / s) * 0.3);
+    floatingTexts.push({ type: "voxel", mesh: t, velocity: i, life: 1 });
+  }
+  function updateFloatingTexts() {
+    for (let e = floatingTexts.length - 1; e >= 0; e--) {
+      const t = floatingTexts[e];
+      (t.mesh.position.add(t.velocity),
+        (t.velocity.y -= 0.015),
+        (t.life -= 0.015));
+      const a = Math.max(0, t.life);
+      (t.mesh.scale.setScalar(a),
+        t.life <= 0 && (scene.remove(t.mesh), floatingTexts.splice(e, 1)));
+    }
+  }
+  function updateCamera() {
+    let e = player;
+    if (
+      ("pedestrian" === controlMode && userPedestrian && (e = userPedestrian),
+        isManualCamera)
+    )
+      (manualCamTimer--, manualCamTimer <= 0 && (isManualCamera = !1));
+    else if ("vehicle" === controlMode && velocity.length() > 0.1) {
+      const e = player.rotation.y + Math.PI,
+        t = shortestAngleDist(cameraAngle, e);
+      cameraAngle += 0.05 * t;
+      cameraVerticalAngle += 0.02 * (0.5 - cameraVerticalAngle);
+    } else if ("pedestrian" === controlMode && userPedestrian) {
+      if (moveInput.y <= 0.2) {
+        const e = userPedestrian.rotation + Math.PI,
+          t = shortestAngleDist(cameraAngle, e);
+        cameraAngle += 0.1 * t;
+      }
+      cameraVerticalAngle += 0.02 * (0.4 - cameraVerticalAngle);
+    }
+    const t = 25 * Math.cos(cameraVerticalAngle),
+      a = 25 * Math.sin(cameraVerticalAngle),
+      o = t * Math.sin(cameraAngle),
+      r = t * Math.cos(cameraAngle),
+      n = new THREE.Vector3(e.position.x + o, e.position.y + a, e.position.z + r);
+    (camera.position.lerp(n, 0.1), camera.lookAt(e.position));
+  }
+  function updateFPS() {
+    frameCount++;
+    const e = performance.now();
+    e - lastTime >= 1e3 &&
+      ((fpsElement.innerText = "FPS: " + frameCount),
+        (frameCount = 0),
+        (lastTime = e));
+  }
+  function createCrosshair() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext("2d");
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(10, 32);
+    ctx.lineTo(54, 32);
+    ctx.moveTo(32, 10);
+    ctx.lineTo(32, 54);
+    ctx.stroke();
+
+    const texture = new THREE.CanvasTexture(canvas);
+    const material = new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthTest: false,
+      sizeAttenuation: false,
+    });
+    const sprite = new THREE.Sprite(material);
+    sprite.scale.set(0.04, 0.04, 1);
+    sprite.renderOrder = 1000;
+    sprite.visible = false;
+    scene.add(sprite);
+    return sprite;
+  }
+
+  function createRifle() {
+    const group = new THREE.Group();
+    const matDark = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.3, metalness: 0.7 });
+    const matMetal = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.2, metalness: 0.9 });
+    const matGlow = new THREE.MeshStandardMaterial({ color: 0x00ffff, emissive: 0x00ffff, emissiveIntensity: 2 });
+    const matCarbon = new THREE.MeshStandardMaterial({ color: 0x080808, roughness: 0.8, metalness: 0.1 });
+
+    const bodyGeo = new THREE.BoxGeometry(0.4, 0.08, 0.04);
+    const body = new THREE.Mesh(bodyGeo, matDark);
+    body.position.x = -0.05;
+    group.add(body);
+
+    const barrelGeo = new THREE.CylinderGeometry(0.008, 0.01, 0.3, 8);
+    barrelGeo.rotateZ(Math.PI / 2);
+    const barrel = new THREE.Mesh(barrelGeo, matMetal);
+    barrel.position.x = 0.25;
+    barrel.position.y = 0.01;
+    group.add(barrel);
+
+    const muzzleGeo = new THREE.BoxGeometry(0.04, 0.03, 0.03);
+    const muzzle = new THREE.Mesh(muzzleGeo, matDark);
+    muzzle.position.x = 0.4;
+    muzzle.position.y = 0.01;
+    group.add(muzzle);
+
+    const stockGeo = new THREE.BoxGeometry(0.12, 0.12, 0.045);
+    const stock = new THREE.Mesh(stockGeo, matDark);
+    stock.position.x = -0.28;
+    stock.position.y = -0.01;
+    group.add(stock);
+
+    const buttGeo = new THREE.BoxGeometry(0.02, 0.13, 0.05);
+    const butt = new THREE.Mesh(buttGeo, matCarbon);
+    butt.position.x = -0.34;
+    butt.position.y = -0.1;
+    group.add(butt);
+
+    const magGeo = new THREE.BoxGeometry(0.05, 0.12, 0.035);
+    magGeo.rotateZ(0.2);
+    const mag = new THREE.Mesh(magGeo, matDark);
+    mag.position.x = -0.18;
+    mag.position.y = -0.06;
+    group.add(mag);
+
+    const gripGeo = new THREE.BoxGeometry(0.04, 0.09, 0.035);
+    gripGeo.rotateZ(-0.4);
+    const grip = new THREE.Mesh(gripGeo, matCarbon);
+    grip.position.x = 0.05;
+    grip.position.y = -0.08;
+    group.add(grip);
+
+    const scopeGeo = new THREE.BoxGeometry(0.12, 0.04, 0.04);
+    const scope = new THREE.Mesh(scopeGeo, matDark);
+    scope.position.y = 0.08;
+    scope.position.x = -0.05;
+    group.add(scope);
+
+    const neon1 = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.005, 0.042), matGlow);
+    neon1.position.x = -0.05;
+    neon1.position.y = 0.02;
+    group.add(neon1);
+
+    group.scale.set(4, 4, 4); // Scaled for pedestrian model
+    return group;
+  }
+  const bulletGeo = new THREE.SphereGeometry(0.1, 8, 8);
+  const bulletMat = new THREE.MeshBasicMaterial({ color: 0x00ffff });
+
+  function createBullet(position, direction, ownerId, inheritedVelocity = null) {
+    const bullet = new THREE.Mesh(bulletGeo, bulletMat);
+    bullet.position.copy(position);
+
+    bullet.userData.velocity = direction.clone().multiplyScalar(2.0);
+    if (inheritedVelocity) {
+      bullet.userData.velocity.add(inheritedVelocity);
+    }
+    bullet.userData.life = 100;
+    bullet.userData.ownerId = ownerId;
+    scene.add(bullet);
+    bullets.push(bullet);
+  }
+
+  function handleDoubleTap(e, t) {
     if (
       settingsModal.classList.contains("active") ||
       vehicleModalOpen ||
       pedestrianModalOpen ||
       shareModal.classList.contains("active")
     )
-      continue;
-    const r = a.clientX - o.x,
-      n = a.clientY - o.y,
-      s = Math.sqrt(r * r + n * n);
-    null === moveTouchId && s < 135
-      ? ((moveTouchId = a.identifier), updateJoystick(a.clientX, a.clientY, o))
-      : null === camTouchId &&
-      ((camTouchId = a.identifier),
-        (isManualCamera = !0),
-        (manualCamTimer = 120),
-        (camLastPos = { x: a.clientX, y: a.clientY }));
-  }
-}
-function onTouchMove(e) {
-  if (
-    "INPUT" === e.target.tagName ||
-    "TEXTAREA" === e.target.tagName ||
-    e.target.closest("#chat-input-container")
-  )
-    return;
-  e.preventDefault();
-  const t = e.changedTouches,
-    a = movementZone.getBoundingClientRect(),
-    o = { x: a.left + a.width / 2, y: a.top + a.height / 2 };
-  for (let e = 0; e < t.length; e++) {
-    const a = t[e];
-    if (a.identifier === moveTouchId) updateJoystick(a.clientX, a.clientY, o);
-    else if (a.identifier === camTouchId) {
-      (updateCameraAngle(a.clientX - camLastPos.x, a.clientY - camLastPos.y),
-        (camLastPos = { x: a.clientX, y: a.clientY }),
-        (isManualCamera = !0),
-        (manualCamTimer = 120));
-    }
-  }
-}
-function onTouchEnd(e) {
-  if (
-    "INPUT" === e.target.tagName ||
-    "TEXTAREA" === e.target.tagName ||
-    e.target.closest("#chat-input-container")
-  )
-    return;
-  (e.preventDefault(),
-    (isHolding || holdTimer) &&
-    (clearTimeout(holdTimer),
-      isHolding && (toggleCarModel(), (isHolding = !1))));
-  const t = e.changedTouches;
-  for (let e = 0; e < t.length; e++)
-    (t[e].identifier === moveTouchId &&
-      ((moveTouchId = null), updateMoveInputFromKeys()),
-      t[e].identifier === camTouchId && (camTouchId = null));
-}
-function updateJoystick(e, t, a) {
-  let o = e - a.x,
-    r = t - a.y;
-  const n = Math.sqrt(o * o + r * r);
-  if (n > 90) {
-    const e = 90 / n;
-    ((o *= e), (r *= e));
-  }
-  ((stickKnob.style.transform = `translate(calc(-50% + ${o}px), calc(-50% + ${r}px))`),
-    (moveInput.x = o / 90),
-    (moveInput.y = r / 90));
-}
-function updateCameraAngle(e, t) {
-  ((cameraAngle -= 0.005 * e),
-    (cameraVerticalAngle -= 0.005 * t),
-    (cameraVerticalAngle = Math.max(
-      0.1,
-      Math.min(Math.PI / 2 - 0.1, cameraVerticalAngle),
-    )));
-}
-function centerCamera() {
-  player &&
-    ((cameraAngle = player.rotation.y + Math.PI),
-      (cameraVerticalAngle = 0.5),
-      (isManualCamera = !1),
-      (manualCamTimer = 0));
-}
-function updateHeadingIndicator() {
-  if (!player) return;
-  const e = player.rotation.y - cameraAngle,
-    t = Math.sin(e),
-    a = -Math.cos(e),
-    o = Math.atan2(t, a) * (180 / Math.PI);
-  headingArrow.style.transform = `rotate(${o}deg)`;
-}
-function updatePlayerPointerIndicator() {
-  if (!player || !playerPointerArrow) return;
-  const e = socket && socket.connected,
-    t = Object.keys(otherPlayers);
-  if (e && t.length > 0) {
-    playerPointerArrow.style.display = "block";
-    let e = null,
-      a = Infinity;
-    const o = getActivePosition();
-    if (
-      (t.forEach((t) => {
-        const r = otherPlayers[t];
-        if (r && r.mesh) {
-          const t = o.distanceToSquared(r.mesh.position);
-          t < a && ((a = t), (e = r));
-        }
-      }),
-        e)
-    ) {
-      const t = e.mesh.position.x - o.x,
-        a = e.mesh.position.z - o.z,
-        r = Math.atan2(t, a) - cameraAngle,
-        n = Math.sin(r),
-        s = -Math.cos(r),
-        i = Math.atan2(n, s) * (180 / Math.PI);
-      playerPointerArrow.style.transform = `rotate(${i}deg)`;
-    }
-  } else playerPointerArrow.style.display = "none";
-}
-function shortestAngleDist(e, t) {
-  let a = t - e;
-  for (; a > Math.PI;) a -= 2 * Math.PI;
-  for (; a < -Math.PI;) a += 2 * Math.PI;
-  return a;
-}
-function updatePhysics() {
-  if (isGameOver) return;
-  if ("pedestrian" === controlMode && userPedestrian) {
-    const e = 0.25,
-      t = 0.15,
-      a = moveInput.x,
-      o = moveInput.y,
-      r = new THREE.Vector3();
-    (camera.getWorldDirection(r), (r.y = 0), r.normalize());
-    const n = new THREE.Vector3();
-    n.crossVectors(r, new THREE.Vector3(0, 1, 0));
-    const s = new THREE.Vector3();
-    if (
-      (s.addScaledVector(r, -o), s.addScaledVector(n, a), s.lengthSq() > 0.01)
-    ) {
-      if (
-        (s.normalize(), userPedestrian.position.addScaledVector(s, e), o <= 0.2)
-      ) {
-        const e = Math.atan2(s.x, s.z);
-        let a = shortestAngleDist(userPedestrian.rotation, e);
-        userPedestrian.rotation += a * t;
+      return;
+    (mouse.x = (e / window.innerWidth) * 2 - 1),
+      (mouse.y = -(t / window.innerHeight) * 2 + 1),
+      raycaster.setFromCamera(mouse, camera);
+    const a = raycaster.intersectObjects(scene.children, !0);
+    if (a.length > 0) {
+      const e = a.find((e) => e.object !== targetCrosshair);
+      if (e) {
+        (targetPos = e.point.clone()),
+          targetCrosshair.position.copy(targetPos),
+          (targetCrosshair.visible = !0),
+          (lastTargetTime = performance.now()),
+          (burstShotsRemaining = 3);
       }
-      const a = o > 0.2 ? -0.4 : 0.4;
-      userPedestrian.animPhase += a;
-      const r = 0.6 * Math.sin(userPedestrian.animPhase);
-      ((userPedestrian.mesh.userData.limbs.legL.rotation.x = r),
-        (userPedestrian.mesh.userData.limbs.legR.rotation.x = -r),
-        (userPedestrian.mesh.userData.limbs.armL.rotation.x = -r),
-        (userPedestrian.mesh.userData.limbs.armR.rotation.x = r));
-    } else
-      ((userPedestrian.mesh.userData.limbs.legL.rotation.x = 0),
-        (userPedestrian.mesh.userData.limbs.legR.rotation.x = 0),
-        (userPedestrian.mesh.userData.limbs.armL.rotation.x = 0),
-        (userPedestrian.mesh.userData.limbs.armR.rotation.x = 0));
-    return (
-      userPedestrian.mesh.position.copy(userPedestrian.position),
-      (userPedestrian.mesh.rotation.y = userPedestrian.rotation),
-      void velocity.set(0, 0, 0)
-    );
+    }
   }
-  ((smoothedInputX += 0.2 * (moveInput.x - smoothedInputX)),
-    (smoothedInputY += 0.2 * (moveInput.y - smoothedInputY)));
-  const e = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
-  let t = 0.97;
-  const a = isLake(player.position.x, player.position.z);
-  if ((a && (t = 0.999), Math.abs(smoothedInputX) > 0.001)) {
-    const t = "hypercar" === carType || "hypercar2" === carType ? 0.045 : 0.035,
-      a = Math.max(0.25, 1 - (e / MAX_SPEED) * 0.5),
-      o = 2,
-      r =
-        Math.pow(Math.abs(smoothedInputX), o) * Math.sign(smoothedInputX) * 1.1;
-    ((player.rotation.y -= r * t * a),
-      Math.abs(smoothedInputX) > 0.5 &&
-      e > 1 &&
-      Math.random() < 0.2 &&
-      emitWheelSmoke());
+
+  function updateRecoil() {
+    if (userPedestrian && userPedestrian.mesh && userPedestrian.mesh.userData.rifle) {
+      const rifle = userPedestrian.mesh.userData.rifle;
+      rifle.userData.recoil = (rifle.userData.recoil || 0) * 0.8;
+      rifle.position.x = 0.2 - rifle.userData.recoil;
+    }
+    if (player && player.userData.carRifle) {
+      const rifle = player.userData.carRifle;
+      rifle.userData.recoil = (rifle.userData.recoil || 0) * 0.8;
+      rifle.position.set(0.5 - rifle.userData.recoil, 2.0, 0.5);
+    }
   }
-  const o = player.rotation.y,
-    r = Math.sin(o),
-    n = Math.cos(o),
-    s = Math.cos(o),
-    i = -Math.sin(o);
-  let l = velocity.x * r + velocity.z * n,
-    d = velocity.x * s + velocity.z * i;
-  if (Math.abs(smoothedInputY) > 0.01) {
-    const e = -smoothedInputY;
-    (((l > 0.3 && e < -0.05) || (l < -0.3 && e > 0.05)) &&
-      ((t = 0.9), Math.random() < 0.15 && emitWheelSmoke()),
-      (l += e * ACCELERATION * (a ? 0.15 : 1)));
-  }
-  l *= t;
-  let c = 0.3;
-  if (a) c = 0.995;
-  else if (
-    Math.abs(smoothedInputX) > 0.6 &&
-    (e > 0.5 || Math.abs(moveInput.y) > 0.1 || Math.abs(smoothedInputX) > 0.7)
-  ) {
-    ((c = 0.3 + 0.66 * Math.min(1, (Math.abs(smoothedInputX) - 0.6) / 0.4)),
-      Math.abs(smoothedInputX) > 0.75 &&
-      Math.random() < 0.4 &&
-      emitWheelSmoke());
-  } else 0.9 === t && Math.abs(smoothedInputX) > 0.2 && (c = 0.85);
-  ((d *= c),
-    (velocity.x = r * l + s * d),
-    (velocity.z = n * l + i * d),
-    (velocity.y -= 0.02));
-  const p = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
-  if (p > MAX_SPEED) {
-    const e = MAX_SPEED / p;
-    ((velocity.x *= e), (velocity.z *= e), (l *= e));
-  }
-  if (currentCarMesh) {
-    ((carPitch += 0.1 * (-0.4 * (l - lastForwardVel) - carPitch)),
-      (carRoll += 0.1 * (0.11 * (d + smoothedInputX * e * 0.1) - carRoll)),
-      (currentCarMesh.rotation.x = carPitch),
-      (currentCarMesh.rotation.z = carRoll));
-  }
-  ((lastForwardVel = l),
-    player.position.add(velocity),
-    player.position.y < 0.05
-      ? ((player.position.y = 0.05), (velocity.y = 0), (isAirborne = !1))
-      : (isAirborne = !0));
-  const h =
-    "supercar" === carType
-      ? { hw: 1.45, hl: 2.3 }
-      : "hypercar" === carType
-        ? { hw: 1.8, hl: 2.2 }
-        : { hw: 1.9, hl: 2.4 },
-    u = player.rotation.y,
-    m = Math.cos(u),
-    g = Math.sin(u);
-  for (const e of activeChunks.values())
-    if (e.obstacles)
-      for (let t = 0; t < e.obstacles.length; t++) {
-        const a = e.obstacles[t];
-        if (a.isFallen) continue;
-        let o = !1;
-        const r = a.x - player.position.x,
-          n = a.z - player.position.z;
-        if (a.isLightpost || a.isTree) {
-          const e = r * m - n * g,
-            t = r * g + n * m,
-            s = (a.isTree, 1);
-          o =
-            (e - Math.max(-h.hw, Math.min(e, h.hw))) ** 2 +
-            (t - Math.max(-h.hl, Math.min(t, h.hl))) ** 2 <
-            s * s;
-        } else if (
-          (a.isBuilding || a.isBillboard) &&
-          ((o = intersectOBB(
-            player.position.x,
-            player.position.z,
-            h.hw,
-            h.hl,
-            u,
-            a.x,
-            a.z,
-            a.width / 2,
-            a.depth / 2,
-            a.rotation,
-          )),
-            !o && a.isBillboard)
-        ) {
-          const e = Math.cos(a.rotation),
-            t = Math.sin(a.rotation),
-            r = [3.5, -3.5];
-          for (let n of r) {
-            const r = a.x + e * n,
-              s = a.z - t * n,
-              i = r - player.position.x,
-              l = s - player.position.z,
-              d = i * m - l * g,
-              c = i * g + l * m,
-              p = 0.6;
-            if (
-              (d - Math.max(-h.hw, Math.min(d, h.hw))) ** 2 +
-              (c - Math.max(-h.hl, Math.min(c, h.hl))) ** 2 <
-              p * p
-            ) {
-              o = !0;
-              break;
-            }
-          }
-        }
-        if (o && player.position.y < a.height) {
-          if (a.isLightpost || a.isBillboard) {
-            toppleLightPost(a, e);
-            continue;
-          }
-          if (a.isTree) {
-            toppleTree(a, e);
-            continue;
-          }
-          return (
-            explode(player.position, 16729088),
-            explode(player.position, 16772608),
-            void triggerGameOver()
-          );
-        }
+  function shoot() {
+    let worldMuzzlePos = new THREE.Vector3();
+    let direction = new THREE.Vector3(0, 0, 1);
+    let inheritedVel = null;
+
+    if ("pedestrian" === controlMode && userPedestrian && userPedestrian.mesh) {
+      const rifle = userPedestrian.mesh.userData.rifle;
+      if (!rifle) return;
+      rifle.userData.recoil = (rifle.userData.recoil || 0) + 0.3;
+      worldMuzzlePos.set(0.4, 0, 0);
+      rifle.localToWorld(worldMuzzlePos);
+      if (targetPos && burstShotsRemaining > 0) {
+        direction.subVectors(targetPos, worldMuzzlePos);
+        direction.x += (Math.random() - 0.5) * 2;
+        direction.z += (Math.random() - 0.5) * 2;
+      } else {
+        direction.applyQuaternion(userPedestrian.mesh.quaternion);
       }
-  for (let e = 0; e < trafficVehicles.length; e++) {
-    const t = trafficVehicles[e];
-    if (!t.mesh.visible) continue;
-    const a = t.mesh.rotation.y,
-      o = 1.45,
-      r = 2.3;
-    if (
-      intersectOBB(
-        player.position.x,
-        player.position.z,
-        h.hw,
-        h.hl,
-        u,
-        t.mesh.position.x,
-        t.mesh.position.z,
-        o,
-        r,
-        a,
-      )
-    ) {
-      const e = velocity.length(),
-        a = new THREE.Vector3().subVectors(t.mesh.position, player.position);
-      if (((a.y = 0), a.normalize(), e > 0.1))
-        (t.pushedVelocity.addScaledVector(a, 0.8 * e),
-          velocity.multiplyScalar(0.95),
-          e > 1 && explode(t.mesh.position, t.color));
-      else {
-        const e =
-          t.velocity.length() +
-          (t.pushedVelocity ? t.pushedVelocity.length() : 0);
-        velocity.addScaledVector(a, 0.5 * -e);
+    } else if ("vehicle" === controlMode && player) {
+      // Position muzzle beside the driver window (slightly left and forward)
+      worldMuzzlePos.set(-1.2, 1.2, 1.5);
+      player.localToWorld(worldMuzzlePos);
+      if (targetPos && burstShotsRemaining > 0) {
+        direction.subVectors(targetPos, worldMuzzlePos);
+        direction.x += (Math.random() - 0.5) * 4;
+        direction.z += (Math.random() - 0.5) * 4;
+      } else {
+        direction.applyQuaternion(player.quaternion);
       }
-      const o = 0.2;
-      (t.mesh.position.addScaledVector(a, o),
-        player.position.addScaledVector(a, -o));
-    }
-  }
-}
-function triggerGameOver() {
-  const deathPos = { x: player.position.x, y: player.position.y, z: player.position.z };
-  const deathColor = vehicleColors[carType] ? vehicleColors[carType].body : 16711680;
-  socket && socket.emit("playerDeath", { position: deathPos, color: deathColor });
+      inheritedVel = velocity.clone();
 
-  ((isGameOver = !0),
-    (player.visible = !1),
-    (isFiringMobile = !1),
-    (burstShotsRemaining = 0),
-    updateUIForControlMode(),
-    velocity.set(0, 0, 0),
-    score > highScore &&
-    ((highScore = score), localStorage.setItem("highScore", highScore)));
-  const e = document.getElementById("game-over-modal"),
-    t = document.getElementById("go-top-score");
-  e &&
-    t &&
-    ((t.innerText = "Top Score: " + highScore), e.classList.add("active"));
-  const a = document.querySelector(".instructions");
-  (a && (a.style.opacity = 0), setTimeout(() => resetGame(), 2e3));
-}
-function resetGame() {
-  ((isGameOver = !1),
-    "pedestrian" === controlMode &&
-    (userPedestrian &&
-      userPedestrian.mesh &&
-      scene.remove(userPedestrian.mesh),
-      (userPedestrian = null),
-      (controlMode = "vehicle")),
-    updateUIForControlMode(),
-    (player.visible = !0), player.position.set(initialSpawnX, 0.05, initialSpawnZ),
-    player.rotation.set(0, 0, 0),
-    velocity.set(0, 0, 0),
-    (moveInput = { x: 0, y: 0 }),
-    (score = 0),
-    (scoreElement.innerText = "Score: 0"),
-    centerCamera(),
-    lastChunkUpdatePos.set(99999, 99999, 99999));
-  const e = document.getElementById("game-over-modal");
-  (e && e.classList.remove("active"),
-    trafficVehicles.forEach((e) => {
-      (scene.remove(e.mesh), trafficPool.push(e.mesh));
-    }),
-    (trafficVehicles.length = 0));
-  const t = document.querySelector(".instructions");
-  t &&
-    ((t.innerHTML = isNightMode
-      ? "Night Run<br>Left Stick: Drive"
-      : "Day Run<br>Left Stick: Drive"),
-      (t.style.opacity = 1),
-      (t.style.animation = "none"),
-      t.offsetHeight,
-      (t.style.animation = "fadeOut 5s forwards"),
-      (t.style.animationDelay = "2s"));
-}
-function toppleLightPost(e, t) {
-  if (e.isFallen) return;
-  e.isFallen = !0;
-  const a = new THREE.Matrix4().makeScale(0, 0, 0);
-  if (e.isLightpost) {
-    (t.poleMesh &&
-      (t.poleMesh.setMatrixAt(e.instanceIndex, a),
-        (t.poleMesh.instanceMatrix.needsUpdate = !0)),
-      t.bulbMesh &&
-      (t.bulbMesh.setMatrixAt(e.instanceIndex, a),
-        (t.bulbMesh.instanceMatrix.needsUpdate = !0)),
-      t.armMesh &&
-      (t.armMesh.setMatrixAt(e.instanceIndex, a),
-        (t.armMesh.instanceMatrix.needsUpdate = !0)),
-      t.spotMesh &&
-      (t.spotMesh.setMatrixAt(e.instanceIndex, a),
-        (t.spotMesh.instanceMatrix.needsUpdate = !0)));
-    const o = new THREE.Group();
-    (o.position.set(e.x, 0, e.z),
-      (o.rotation.y = e.rotY || 0),
-      scene.add(o),
-      o.add(new THREE.Mesh(poleGeometry, poleMaterial)),
-      o.add(new THREE.Mesh(poleBaseGeometry, poleMaterial)));
-    const r = new THREE.Mesh(lightBulbGeometry, lightBulbMaterial);
-    (r.position.set(0, 12.5, 0), o.add(r), addFallingObject(o, 13));
-  } else if (e.isBillboard) {
-    (t.billboardMesh &&
-      (t.billboardMesh.setMatrixAt(e.instanceIndex, a),
-        (t.billboardMesh.instanceMatrix.needsUpdate = !0)),
-      t.billboardPostMesh &&
-      (t.billboardPostMesh.setMatrixAt(e.postInstanceIndex, a),
-        t.billboardPostMesh.setMatrixAt(e.postInstanceIndex + 1, a),
-        (t.billboardPostMesh.instanceMatrix.needsUpdate = !0)));
-    const o = new THREE.Group();
-    (o.position.set(e.x, 0, e.z),
-      (o.rotation.y = e.rotation || 0),
-      scene.add(o),
-      o.add(new THREE.Mesh(billboardGeometry, billboardMaterial)));
-    const r = new THREE.Mesh(billboardPostGeometry, billboardPostMaterial);
-    (r.position.set(-3.5, 0, 0), (r.castShadow = !0), o.add(r));
-    const n = new THREE.Mesh(billboardPostGeometry, billboardPostMaterial);
-    (n.position.set(3.5, 0, 0),
-      (n.castShadow = !0),
-      o.add(n),
-      addFallingObject(o, 11));
-  }
-}
-function toppleTree(e, t) {
-  e.isFallen ||
-    ((e.isFallen = !0),
-      e.mesh &&
-      t.mesh &&
-      (t.mesh.remove(e.mesh),
-        scene.add(e.mesh),
-        e.mesh.position.set(e.x, 0, e.z),
-        (e.mesh.matrixAutoUpdate = !0),
-        e.mesh.updateMatrix(),
-        addFallingObject(e.mesh, e.height)));
-}
-function addFallingObject(e, t) {
-  const a = new THREE.Vector3(velocity.z, 0, -velocity.x).normalize();
-  (fallingObjects.push({
-    mesh: e,
-    axis: a,
-    angle: 0,
-    speed: Math.max(0.02, 0.15 * velocity.length()),
-    life: 300,
-  }),
-    velocity.multiplyScalar(0.7),
-    explode(new THREE.Vector3(e.position.x, 2, e.position.z), 8947848),
-    (score += 1),
-    (scoreElement.innerText = "Score: " + score),
-    spawnVoxelScore(e.position));
-}
-function updateFallingObjects() {
-  for (let e = fallingObjects.length - 1; e >= 0; e--) {
-    const t = fallingObjects[e];
-    t.angle < Math.PI / 2 - 0.1
-      ? ((t.angle += t.speed),
-        (t.speed *= 0.98),
-        t.mesh.rotateOnWorldAxis(t.axis, t.speed))
-      : (t.life--,
-        t.life <= 0 && (scene.remove(t.mesh), fallingObjects.splice(e, 1)));
-  }
-}
-function updatePedestrians() {
-  if (isGameOver) return;
-  const e = 0.005 * Date.now(),
-    t = player.position,
-    a = 250;
-  let o, r, n, s, i, l;
-  activeObstacles.length = 0;
-  for (let d = 0; d < allPedestrians.length; d++)
-    ((o = allPedestrians[d]),
-      o.isStationary || o.position.add(o.velocity),
-      o.position.x > t.x + a && (o.position.x -= 500),
-      o.position.x < t.x - a && (o.position.x += 500),
-      o.position.z > t.z + a && (o.position.z -= 500),
-      o.position.z < t.z - a && (o.position.z += 500),
-      (r = o.position.x - t.x),
-      (n = o.position.z - t.z),
-      (s = r * r + n * n),
-      s < 48400
-        ? (o.mesh ||
-          (pedestrianPool.length > 0
-            ? ((o.mesh = pedestrianPool.pop()),
-              (o.mesh.visible = !0),
-              applyPedestrianColors(o.mesh, o.colors))
-            : (o.mesh = buildPedestrianMesh(o))),
-          o.isActive || (scene.add(o.mesh), (o.isActive = !0)),
-          o.mesh.position.copy(o.position),
-          (o.mesh.rotation.y = o.rotation),
-          o.isStationary
-            ? ((o.mesh.userData.limbs.legL.rotation.x = 0),
-              (o.mesh.userData.limbs.legR.rotation.x = 0),
-              (o.mesh.userData.limbs.armL.rotation.x = 0),
-              (o.mesh.userData.limbs.armR.rotation.x = 0))
-            : ((i = e + o.animPhase),
-              (l = 0.6 * Math.sin(i)),
-              (o.mesh.userData.limbs.legL.rotation.x = l),
-              (o.mesh.userData.limbs.legR.rotation.x = -l),
-              (o.mesh.userData.limbs.armL.rotation.x = -l),
-              (o.mesh.userData.limbs.armR.rotation.x = l)),
-          activeObstacles.push(o))
-        : o.isActive &&
-        (scene.remove(o.mesh),
-          (o.isActive = !1),
-          o.mesh && (pedestrianPool.push(o.mesh), (o.mesh = null))));
-}
-function checkCollisions() {
-  if (isGameOver) return;
-  const e =
-    "supercar" === carType
-      ? { hw: 1.45, hl: 2.3 }
-      : "hypercar" === carType
-        ? { hw: 1.8, hl: 2.2 }
-        : { hw: 1.9, hl: 2.4 },
-    t = player.rotation.y,
-    a = Math.cos(t),
-    o = Math.sin(t);
-  for (let t = activeObstacles.length - 1; t >= 0; t--) {
-    const r = activeObstacles[t],
-      n = 0.5,
-      s = r.position.x - player.position.x,
-      i = r.position.z - player.position.z,
-      l = s * a - i * o,
-      d = s * o + i * a;
-    (l - Math.max(-e.hw, Math.min(l, e.hw))) ** 2 +
-      (d - Math.max(-e.hl, Math.min(d, e.hl))) ** 2 <
-      n * n &&
-      (explode(r.position),
-        spawnVoxelScore(r.position),
-        (r.position.x = player.position.x + 300 * (Math.random() - 0.5)),
-        (r.position.z = player.position.z + 300 * (Math.random() - 0.5)),
-        r.isActive && (scene.remove(r.mesh), (r.isActive = !1)),
-        score++,
-        (scoreElement.innerText = "Score: " + score));
-  }
-}
-function emitWheelSmoke() {
-  if (!player) return;
-  let e = [];
-  e =
-    "supercar" === carType
-      ? [
-        { x: -1.2, z: 1.6 },
-        { x: 1.2, z: 1.6 },
-        { x: -1.25, z: -1.4 },
-        { x: 1.25, z: -1.4 },
-      ]
-      : "hypercar" === carType
-        ? [
-          { x: -1.32, z: 1.4 },
-          { x: 1.32, z: 1.4 },
-          { x: -1.38, z: -1.2 },
-          { x: 1.38, z: -1.2 },
-        ]
-        : [
-          { x: -1.35, z: 1.6 },
-          { x: 1.35, z: 1.6 },
-          { x: -1.45, z: -1.2 },
-          { x: 1.45, z: -1.2 },
-        ];
-  const t = player.rotation.y,
-    a = Math.cos(t),
-    o = Math.sin(t);
-  e.forEach((e) => {
-    const t = e.x * a + e.z * o,
-      r = -e.x * o + e.z * a;
-    spawnSmokeParticle(
-      new THREE.Vector3(
-        player.position.x + t,
-        player.position.y + 0.2,
-        player.position.z + r,
-      ),
-    );
-  });
-}
-function getDebrisMaterial(e) {
-  return (
-    debrisMaterialCache.has(e) ||
-    debrisMaterialCache.set(e, new THREE.MeshBasicMaterial({ color: e })),
-    debrisMaterialCache.get(e)
-  );
-}
-function getParticleFromPool() {
-  return particlePool.length > 0 ? particlePool.pop() : null;
-}
-function spawnSmokeParticle(e) {
-  let t = getParticleFromPool();
-  if (t)
-    ((t.geometry = smokeBaseGeometry),
-      t.userData &&
-        "smoke" === t.userData.type &&
-        t.material &&
-        t.material.isMeshBasicMaterial
-        ? ((t.material.opacity = 0.4), t.material.color.setHex(14540253))
-        : (t.material = new THREE.MeshBasicMaterial({
-          color: 14540253,
-          transparent: !0,
-          opacity: 0.4,
-        })));
-  else {
-    const e = new THREE.MeshBasicMaterial({
-      color: 14540253,
-      transparent: !0,
-      opacity: 0.4,
-    });
-    t = new THREE.Mesh(smokeBaseGeometry, e);
-  }
-  (t.scale.setScalar(0.4 * Math.random() + 0.2),
-    t.position.copy(e),
-    (t.position.x += 0.5 * (Math.random() - 0.5)),
-    (t.position.z += 0.5 * (Math.random() - 0.5)),
-    t.rotation.set(0, 0, 0),
-    (t.userData = {
-      type: "smoke",
-      life: 1,
-      velocity: new THREE.Vector3(
-        0.05 * (Math.random() - 0.5),
-        0.05 + 0.05 * Math.random(),
-        0.05 * (Math.random() - 0.5),
-      ),
-    }),
-    scene.add(t),
-    particles.push(t));
-}
-function explode(e, t = 16711680, count = 3) {
-  const a = getDebrisMaterial(t);
-  for (let t = 0; t < count; t++) {
-    let t = getParticleFromPool();
-    (t
-      ? ((t.geometry = debrisGeometry), (t.material = a))
-      : (t = new THREE.Mesh(debrisGeometry, a)),
-      t.scale.set(1, 1, 1),
-      t.position.copy(e),
-      (t.position.y += 1.5),
-      t.rotation.set(0, 0, 0),
-      (t.userData = {
-        type: "debris",
-        life: 1,
-        velocity: new THREE.Vector3(
-          1 * (Math.random() - 0.5),
-          1 * Math.random() + 0.2,
-          1 * (Math.random() - 0.5),
-        ),
-      }),
-      scene.add(t),
-      particles.push(t));
-  }
-}
-function createSnow() {
-  const e = [],
-    t = [];
-  for (let a = 0; a < 500; a++)
-    (e.push(
-      320 * (Math.random() - 0.5),
-      60 * Math.random() - 20,
-      320 * (Math.random() - 0.5),
-    ),
-      t.push(
-        2 * (Math.random() - 0.5),
-        5 * -Math.random() - 2,
-        2 * (Math.random() - 0.5),
-      ));
-  ((snowGeo = new THREE.BufferGeometry()),
-    snowGeo.setAttribute("position", new THREE.Float32BufferAttribute(e, 3)),
-    snowGeo.setAttribute("velocity", new THREE.Float32BufferAttribute(t, 3)));
-  const a = new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uPlayerPos: { value: new THREE.Vector3() },
-      uRange: { value: new THREE.Vector3(320, 80, 320) },
-    },
-    vertexShader:
-      "\n                uniform float uTime;\n                uniform vec3 uPlayerPos;\n                uniform vec3 uRange;\n                \n                attribute vec3 velocity;\n                \n                void main() {\n                    // 1. Simulate continuous movement based on time\n                    vec3 movedPos = position + velocity * uTime;\n                    \n                    // 2. Relative position to player\n                    vec3 relPos = movedPos - uPlayerPos;\n                    \n                    // 3. Wrap around (Infinite box)\n                    vec3 halfRange = uRange * 0.5;\n                    vec3 wrapped = mod(relPos + halfRange, uRange);\n                    vec3 localPos = wrapped - halfRange;\n                    \n                    // 4. Final world position\n                    vec3 finalPos = uPlayerPos + localPos;\n                    \n                    vec4 mvPosition = modelViewMatrix * vec4(finalPos, 1.0);\n                    \n                    // Size attenuation\n                    gl_PointSize = 120.0 / -mvPosition.z; \n                    gl_Position = projectionMatrix * mvPosition;\n                }\n            ",
-    fragmentShader:
-      "\n                void main() {\n                    // Simple circular particle\n                    vec2 coord = gl_PointCoord - vec2(0.5);\n                    if(length(coord) > 0.5) discard;\n                    gl_FragColor = vec4(1.0, 1.0, 1.0, 0.7);\n                }\n            ",
-    transparent: !0,
-    depthWrite: !1,
-    blending: THREE.AdditiveBlending,
-  });
-  ((snowSystem = new THREE.Points(snowGeo, a)),
-    (snowSystem.frustumCulled = !1),
-    scene.add(snowSystem));
-}
-function updateSnow() {
-  player &&
-    snowSystem &&
-    (snowSystem.material.uniforms.uPlayerPos.value.copy(getActivePosition()),
-      (snowSystem.material.uniforms.uTime.value = 0.001 * performance.now()));
-}
-function updateParticles() {
-  for (let e = particles.length - 1; e >= 0; e--) {
-    const t = particles[e];
-    (t.position.add(t.userData.velocity),
-      "smoke" === t.userData.type
-        ? ((t.rotation.x += 0.05),
-          (t.rotation.y += 0.05),
-          t.scale.addScalar(0.04),
-          (t.userData.life -= 0.025),
-          t.material.opacity > 0 &&
-          (t.material.opacity = 0.4 * t.userData.life))
-        : ((t.userData.velocity.y -= 0.03),
-          (t.rotation.x += 0.1),
-          (t.rotation.y += 0.1),
-          t.position.y < 0 &&
-          ((t.userData.velocity.y *= -0.5), (t.position.y = 0)),
-          (t.userData.life -= 0.05),
-          t.scale.setScalar(t.userData.life)),
-      t.userData.life <= 0 &&
-      (scene.remove(t),
-        particles.splice(e, 1),
-        particlePool.length < 100 && particlePool.push(t)));
-  }
-}
-function spawnVoxelScore(e) {
-  const t = new THREE.Group();
-  ([
-    { x: 0, y: 0 },
-    { x: 0, y: 1 },
-    { x: 0, y: -1 },
-    { x: 1, y: 0 },
-    { x: -1, y: 0 },
-    { x: 3, y: 1 },
-    { x: 3, y: 0 },
-    { x: 3, y: -1 },
-    { x: 2.2, y: 0.8 },
-  ].forEach((e) => {
-    const a = new THREE.Mesh(voxelScoreGeometry, voxelScoreMaterial);
-    (a.position.set(0.5 * e.x, 0.5 * e.y, 0), t.add(a));
-  }),
-    t.position.copy(e),
-    (t.position.y += 3),
-    t.lookAt(camera.position));
-  const a = new THREE.Vector3();
-  camera.getWorldPosition(a);
-  const o = Math.atan2(a.x - e.x, a.z - e.z);
-  (t.rotation.set(0, o, 0), scene.add(t));
-  const r = e.x - player.position.x,
-    n = e.z - player.position.z,
-    s = Math.sqrt(r * r + n * n) || 1,
-    i = new THREE.Vector3((r / s) * 0.3, 0.4, (n / s) * 0.3);
-  floatingTexts.push({ type: "voxel", mesh: t, velocity: i, life: 1 });
-}
-function updateFloatingTexts() {
-  for (let e = floatingTexts.length - 1; e >= 0; e--) {
-    const t = floatingTexts[e];
-    (t.mesh.position.add(t.velocity),
-      (t.velocity.y -= 0.015),
-      (t.life -= 0.015));
-    const a = Math.max(0, t.life);
-    (t.mesh.scale.setScalar(a),
-      t.life <= 0 && (scene.remove(t.mesh), floatingTexts.splice(e, 1)));
-  }
-}
-function updateCamera() {
-  let e = player;
-  if (
-    ("pedestrian" === controlMode && userPedestrian && (e = userPedestrian),
-      isManualCamera)
-  )
-    (manualCamTimer--, manualCamTimer <= 0 && (isManualCamera = !1));
-  else if ("vehicle" === controlMode && velocity.length() > 0.1) {
-    const e = player.rotation.y + Math.PI,
-      t = shortestAngleDist(cameraAngle, e);
-    cameraAngle += 0.05 * t;
-    cameraVerticalAngle += 0.02 * (0.5 - cameraVerticalAngle);
-  } else if ("pedestrian" === controlMode && userPedestrian) {
-    if (moveInput.y <= 0.2) {
-      const e = userPedestrian.rotation + Math.PI,
-        t = shortestAngleDist(cameraAngle, e);
-      cameraAngle += 0.1 * t;
-    }
-    cameraVerticalAngle += 0.02 * (0.4 - cameraVerticalAngle);
-  }
-  const t = 25 * Math.cos(cameraVerticalAngle),
-    a = 25 * Math.sin(cameraVerticalAngle),
-    o = t * Math.sin(cameraAngle),
-    r = t * Math.cos(cameraAngle),
-    n = new THREE.Vector3(e.position.x + o, e.position.y + a, e.position.z + r);
-  (camera.position.lerp(n, 0.1), camera.lookAt(e.position));
-}
-function updateFPS() {
-  frameCount++;
-  const e = performance.now();
-  e - lastTime >= 1e3 &&
-    ((fpsElement.innerText = "FPS: " + frameCount),
-      (frameCount = 0),
-      (lastTime = e));
-}
-function createCrosshair() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
-  const ctx = canvas.getContext("2d");
-  ctx.strokeStyle = "white";
-  ctx.lineWidth = 6;
-  ctx.beginPath();
-  ctx.moveTo(10, 32);
-  ctx.lineTo(54, 32);
-  ctx.moveTo(32, 10);
-  ctx.lineTo(32, 54);
-  ctx.stroke();
-
-  const texture = new THREE.CanvasTexture(canvas);
-  const material = new THREE.SpriteMaterial({
-    map: texture,
-    transparent: true,
-    depthTest: false,
-    sizeAttenuation: false,
-  });
-  const sprite = new THREE.Sprite(material);
-  sprite.scale.set(0.04, 0.04, 1);
-  sprite.renderOrder = 1000;
-  sprite.visible = false;
-  scene.add(sprite);
-  return sprite;
-}
-
-function createRifle() {
-  const group = new THREE.Group();
-  const matDark = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.3, metalness: 0.7 });
-  const matMetal = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.2, metalness: 0.9 });
-  const matGlow = new THREE.MeshStandardMaterial({ color: 0x00ffff, emissive: 0x00ffff, emissiveIntensity: 2 });
-  const matCarbon = new THREE.MeshStandardMaterial({ color: 0x080808, roughness: 0.8, metalness: 0.1 });
-
-  const bodyGeo = new THREE.BoxGeometry(0.4, 0.08, 0.04);
-  const body = new THREE.Mesh(bodyGeo, matDark);
-  body.position.x = -0.05;
-  group.add(body);
-
-  const barrelGeo = new THREE.CylinderGeometry(0.008, 0.01, 0.3, 8);
-  barrelGeo.rotateZ(Math.PI / 2);
-  const barrel = new THREE.Mesh(barrelGeo, matMetal);
-  barrel.position.x = 0.25;
-  barrel.position.y = 0.01;
-  group.add(barrel);
-
-  const muzzleGeo = new THREE.BoxGeometry(0.04, 0.03, 0.03);
-  const muzzle = new THREE.Mesh(muzzleGeo, matDark);
-  muzzle.position.x = 0.4;
-  muzzle.position.y = 0.01;
-  group.add(muzzle);
-
-  const stockGeo = new THREE.BoxGeometry(0.12, 0.12, 0.045);
-  const stock = new THREE.Mesh(stockGeo, matDark);
-  stock.position.x = -0.28;
-  stock.position.y = -0.01;
-  group.add(stock);
-
-  const buttGeo = new THREE.BoxGeometry(0.02, 0.13, 0.05);
-  const butt = new THREE.Mesh(buttGeo, matCarbon);
-  butt.position.x = -0.34;
-  butt.position.y = -0.1;
-  group.add(butt);
-
-  const magGeo = new THREE.BoxGeometry(0.05, 0.12, 0.035);
-  magGeo.rotateZ(0.2);
-  const mag = new THREE.Mesh(magGeo, matDark);
-  mag.position.x = -0.18;
-  mag.position.y = -0.06;
-  group.add(mag);
-
-  const gripGeo = new THREE.BoxGeometry(0.04, 0.09, 0.035);
-  gripGeo.rotateZ(-0.4);
-  const grip = new THREE.Mesh(gripGeo, matCarbon);
-  grip.position.x = 0.05;
-  grip.position.y = -0.08;
-  group.add(grip);
-
-  const scopeGeo = new THREE.BoxGeometry(0.12, 0.04, 0.04);
-  const scope = new THREE.Mesh(scopeGeo, matDark);
-  scope.position.y = 0.08;
-  scope.position.x = -0.05;
-  group.add(scope);
-
-  const neon1 = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.005, 0.042), matGlow);
-  neon1.position.x = -0.05;
-  neon1.position.y = 0.02;
-  group.add(neon1);
-
-  group.scale.set(4, 4, 4); // Scaled for pedestrian model
-  return group;
-}
-const bulletGeo = new THREE.SphereGeometry(0.1, 8, 8);
-const bulletMat = new THREE.MeshBasicMaterial({ color: 0x00ffff });
-
-function createBullet(position, direction, ownerId, inheritedVelocity = null) {
-  const bullet = new THREE.Mesh(bulletGeo, bulletMat);
-  bullet.position.copy(position);
-
-  bullet.userData.velocity = direction.clone().multiplyScalar(2.0);
-  if (inheritedVelocity) {
-    bullet.userData.velocity.add(inheritedVelocity);
-  }
-  bullet.userData.life = 100;
-  bullet.userData.ownerId = ownerId;
-  scene.add(bullet);
-  bullets.push(bullet);
-}
-
-function handleDoubleTap(e, t) {
-  if (
-    settingsModal.classList.contains("active") ||
-    vehicleModalOpen ||
-    pedestrianModalOpen ||
-    shareModal.classList.contains("active")
-  )
-    return;
-  (mouse.x = (e / window.innerWidth) * 2 - 1),
-    (mouse.y = -(t / window.innerHeight) * 2 + 1),
-    raycaster.setFromCamera(mouse, camera);
-  const a = raycaster.intersectObjects(scene.children, !0);
-  if (a.length > 0) {
-    const e = a.find((e) => e.object !== targetCrosshair);
-    if (e) {
-      (targetPos = e.point.clone()),
-        targetCrosshair.position.copy(targetPos),
-        (targetCrosshair.visible = !0),
-        (lastTargetTime = performance.now()),
-        (burstShotsRemaining = 3);
-    }
-  }
-}
-
-function updateRecoil() {
-  if (userPedestrian && userPedestrian.mesh && userPedestrian.mesh.userData.rifle) {
-    const rifle = userPedestrian.mesh.userData.rifle;
-    rifle.userData.recoil = (rifle.userData.recoil || 0) * 0.8;
-    rifle.position.x = 0.2 - rifle.userData.recoil;
-  }
-  if (player && player.userData.carRifle) {
-    const rifle = player.userData.carRifle;
-    rifle.userData.recoil = (rifle.userData.recoil || 0) * 0.8;
-    rifle.position.set(0.5 - rifle.userData.recoil, 2.0, 0.5);
-  }
-}
-function shoot() {
-  let worldMuzzlePos = new THREE.Vector3();
-  let direction = new THREE.Vector3(0, 0, 1);
-  let inheritedVel = null;
-
-  if ("pedestrian" === controlMode && userPedestrian && userPedestrian.mesh) {
-    const rifle = userPedestrian.mesh.userData.rifle;
-    if (!rifle) return;
-    rifle.userData.recoil = (rifle.userData.recoil || 0) + 0.3;
-    worldMuzzlePos.set(0.4, 0, 0);
-    rifle.localToWorld(worldMuzzlePos);
-    if (targetPos && burstShotsRemaining > 0) {
-      direction.subVectors(targetPos, worldMuzzlePos);
-      direction.x += (Math.random() - 0.5) * 2;
-      direction.z += (Math.random() - 0.5) * 2;
+      // Briefly show the rifle beside the car
+      if (!player.userData.carRifle) {
+        player.userData.carRifle = createRifle();
+        player.add(player.userData.carRifle);
+      }
+      const carRifle = player.userData.carRifle;
+      carRifle.userData.recoil = (carRifle.userData.recoil || 0) + 0.3;
+      carRifle.position.set(0.5 - carRifle.userData.recoil, 2.0, 0.5);
+      carRifle.rotation.set(0, -Math.PI / 2, 0);
+      carRifle.visible = true;
+      clearTimeout(player.userData.carRifleTimer);
+      player.userData.carRifleTimer = setTimeout(() => {
+        if (player.userData.carRifle) player.userData.carRifle.visible = false;
+      }, 100);
     } else {
-      direction.applyQuaternion(userPedestrian.mesh.quaternion);
+      return;
     }
-  } else if ("vehicle" === controlMode && player) {
-    // Position muzzle beside the driver window (slightly left and forward)
-    worldMuzzlePos.set(-1.2, 1.2, 1.5);
-    player.localToWorld(worldMuzzlePos);
-    if (targetPos && burstShotsRemaining > 0) {
-      direction.subVectors(targetPos, worldMuzzlePos);
-      direction.x += (Math.random() - 0.5) * 4;
-      direction.z += (Math.random() - 0.5) * 4;
-    } else {
-      direction.applyQuaternion(player.quaternion);
-    }
-    inheritedVel = velocity.clone();
 
-    // Briefly show the rifle beside the car
-    if (!player.userData.carRifle) {
-      player.userData.carRifle = createRifle();
-      player.add(player.userData.carRifle);
+    direction.y = 0;
+    direction.normalize();
+
+    createBullet(worldMuzzlePos, direction, socket ? socket.id : null, inheritedVel);
+
+    if (socket && socket.connected) {
+      socket.emit("playerShoot", {
+        position: { x: worldMuzzlePos.x, y: worldMuzzlePos.y, z: worldMuzzlePos.z },
+        direction: { x: direction.x, y: direction.y, z: direction.z },
+        velocity: inheritedVel ? { x: inheritedVel.x, y: inheritedVel.y, z: inheritedVel.z } : null,
+        isPedestrian: "pedestrian" === controlMode
+      });
     }
-    const carRifle = player.userData.carRifle;
-    carRifle.userData.recoil = (carRifle.userData.recoil || 0) + 0.3;
-    carRifle.position.set(0.5 - carRifle.userData.recoil, 2.0, 0.5);
-    carRifle.rotation.set(0, -Math.PI / 2, 0);
-    carRifle.visible = true;
-    clearTimeout(player.userData.carRifleTimer);
-    player.userData.carRifleTimer = setTimeout(() => {
-      if (player.userData.carRifle) player.userData.carRifle.visible = false;
-    }, 100);
-  } else {
-    return;
   }
+  function updateBullets() {
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      b.position.add(b.userData.velocity);
+      b.userData.life--;
 
-  direction.y = 0;
-  direction.normalize();
-
-  createBullet(worldMuzzlePos, direction, socket ? socket.id : null, inheritedVel);
-
-  if (socket && socket.connected) {
-    socket.emit("playerShoot", {
-      position: { x: worldMuzzlePos.x, y: worldMuzzlePos.y, z: worldMuzzlePos.z },
-      direction: { x: direction.x, y: direction.y, z: direction.z },
-      velocity: inheritedVel ? { x: inheritedVel.x, y: inheritedVel.y, z: inheritedVel.z } : null,
-      isPedestrian: "pedestrian" === controlMode
-    });
-  }
-}
-function updateBullets() {
-  for (let i = bullets.length - 1; i >= 0; i--) {
-    const b = bullets[i];
-    b.position.add(b.userData.velocity);
-    b.userData.life--;
-
-    // Collision check with pedestrians (activeObstacles)
-    for (let j = activeObstacles.length - 1; j >= 0; j--) {
-      const p = activeObstacles[j];
-      const dx = b.position.x - p.position.x;
-      const dz = b.position.z - p.position.z;
-      const distSq = dx * dx + dz * dz;
-      if (distSq < 4) { // Hit radius
-        explode(p.position);
-        spawnVoxelScore(p.position);
-        p.position.x = player.position.x + 300 * (Math.random() - 0.5);
-        p.position.z = player.position.z + 300 * (Math.random() - 0.5);
-        if (p.isActive) {
-          scene.remove(p.mesh);
-          p.isActive = false;
-        }
-        score++;
-        scoreElement.innerText = "Score: " + score;
-        b.userData.life = 0; // Destroy bullet
-        break;
-      }
-    }
-
-    if (b.userData.life <= 0) {
-      scene.remove(b);
-      bullets.splice(i, 1);
-      continue;
-    }
-
-    // Collision check with other players
-    for (const id in otherPlayers) {
-      if (id === b.userData.ownerId) continue;
-      const p = otherPlayers[id];
-      if (!p.mesh) continue;
-      const distSq = b.position.distanceToSquared(p.mesh.position);
-      if (distSq < 4) {
-        explode(p.mesh.position);
-        if (b.userData.ownerId === (socket ? socket.id : null)) {
-          spawnVoxelScore(p.mesh.position);
+      // Collision check with pedestrians (activeObstacles)
+      for (let j = activeObstacles.length - 1; j >= 0; j--) {
+        const p = activeObstacles[j];
+        const dx = b.position.x - p.position.x;
+        const dz = b.position.z - p.position.z;
+        const distSq = dx * dx + dz * dz;
+        if (distSq < 4) { // Hit radius
+          explode(p.position);
+          spawnVoxelScore(p.position);
+          p.position.x = player.position.x + 300 * (Math.random() - 0.5);
+          p.position.z = player.position.z + 300 * (Math.random() - 0.5);
+          if (p.isActive) {
+            scene.remove(p.mesh);
+            p.isActive = false;
+          }
           score++;
           scoreElement.innerText = "Score: " + score;
+          b.userData.life = 0; // Destroy bullet
+          break;
         }
-        b.userData.life = 0;
-        break;
       }
-    }
 
-    if (b.userData.life <= 0) {
-      scene.remove(b);
-      bullets.splice(i, 1);
-      continue;
-    }
-
-    // Collision check with local player
-    if (b.userData.ownerId !== (socket ? socket.id : null)) {
-      const myPos = ("pedestrian" === controlMode && userPedestrian && userPedestrian.mesh) ? userPedestrian.mesh.position : player.position;
-      const distSq = b.position.distanceToSquared(myPos);
-      if (distSq < 4) {
-        explode(myPos);
-        triggerGameOver();
-        b.userData.life = 0;
+      if (b.userData.life <= 0) {
+        scene.remove(b);
+        bullets.splice(i, 1);
+        continue;
       }
-    }
 
-    if (b.userData.life <= 0) {
-      scene.remove(b);
-      bullets.splice(i, 1);
+      // Collision check with other players
+      for (const id in otherPlayers) {
+        if (id === b.userData.ownerId) continue;
+        const p = otherPlayers[id];
+        if (!p.mesh) continue;
+        const distSq = b.position.distanceToSquared(p.mesh.position);
+        if (distSq < 4) {
+          explode(p.mesh.position);
+          if (b.userData.ownerId === (socket ? socket.id : null)) {
+            spawnVoxelScore(p.mesh.position);
+            score++;
+            scoreElement.innerText = "Score: " + score;
+          }
+          b.userData.life = 0;
+          break;
+        }
+      }
+
+      if (b.userData.life <= 0) {
+        scene.remove(b);
+        bullets.splice(i, 1);
+        continue;
+      }
+
+      // Collision check with local player
+      if (b.userData.ownerId !== (socket ? socket.id : null)) {
+        const myPos = ("pedestrian" === controlMode && userPedestrian && userPedestrian.mesh) ? userPedestrian.mesh.position : player.position;
+        const distSq = b.position.distanceToSquared(myPos);
+        if (distSq < 4) {
+          explode(myPos);
+          triggerGameOver();
+          b.userData.life = 0;
+        }
+      }
+
+      if (b.userData.life <= 0) {
+        scene.remove(b);
+        bullets.splice(i, 1);
+      }
     }
   }
-}
-function animate() {
-  (requestAnimationFrame(animate), updateFPS(), globalFrame++);
-  const e = performance.now();
-  if (player && !vehicleModalOpen && !pedestrianModalOpen) {
+  function animate() {
+    (requestAnimationFrame(animate), updateFPS(), globalFrame++);
+    const e = performance.now();
+    if (player && !vehicleModalOpen && !pedestrianModalOpen) {
+      if (
+        (updatePhysics(),
+          updateRecoil(),
+          globalFrame % 15 == 0 && updateChunks(),
+          globalFrame % 1 == 0 && updatePedestrians(),
+          globalFrame % 1 == 0 && updateBullets(),
+          globalFrame % 1 == 0 && checkCollisions(),
+          globalFrame % 1 == 0 && updateParticles(),
+          updateFallingObjects(),
+          updateFloatingTexts(),
+          updateSnow(),
+          updateCamera(),
+          updateHeadingIndicator(),
+          updatePlayerPointerIndicator(),
+          globalFrame % 1 == 0 && updateTraffic(e),
+          socket && player && globalFrame % 3 == 0)
+      ) {
+        const e = getActivePosition(),
+          t =
+            "pedestrian" === controlMode && userPedestrian
+              ? userPedestrian.rotation
+              : player.rotation.y;
+        let a = null;
+        ("pedestrian" === controlMode &&
+          (a = {
+            x: player.position.x,
+            y: player.position.y,
+            z: player.position.z,
+            rotation: player.rotation.y,
+            type: carType,
+          }),
+          socket.emit("playerMovement", {
+            x: e.x,
+            y: e.y,
+            z: e.z,
+            rotation: t,
+            vehicleType: carType,
+            isPedestrian: "pedestrian" === controlMode,
+            vehicleData: a,
+          }));
+      }
+      // Shooting logic (check every frame)
+      if (burstShotsRemaining > 0 && e - lastFireTime > 100) {
+        shoot();
+        burstShotsRemaining--;
+        lastFireTime = e;
+      }
+      if (targetCrosshair.visible && performance.now() - lastTargetTime > 1000) {
+        targetCrosshair.visible = false;
+      }
+      updateRemotePlayers();
+      const t = getActivePosition();
+      if (
+        (sunLight &&
+          t.distanceToSquared(lastLightUpdatePos) > 1600 &&
+          (lastLightUpdatePos.copy(t),
+            sunLight.position.set(t.x + 50, 100, t.z + 50),
+            sunLight.target.position.copy(t),
+            sunLight.target.updateMatrixWorld()),
+          !isAirborne)
+      ) {
+        if (Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z) > 0.01) {
+          const t =
+            "hypercar" === carType || "hypercar2" === carType ? 0.03 : 0.015,
+            a = "hypercar" === carType || "hypercar2" === carType ? 0.02 : 0.05;
+          player.position.y = 0.05 + Math.sin(e * t) * a;
+        }
+      }
+    }
+    (renderer.clear(),
+      renderer.render(scene, camera),
+      miniatureGroupSuper && (miniatureGroupSuper.rotation.y += 0.02),
+      miniatureGroupHyper && (miniatureGroupHyper.rotation.y += 0.02),
+      settingsModal.classList.contains("active") &&
+      (settingsMiniatureRendererSuper &&
+        settingsMiniatureRendererSuper.render(
+          settingsMiniatureSceneSuper,
+          settingsMiniatureCameraSuper,
+        ),
+        settingsMiniatureRendererHyper &&
+        settingsMiniatureRendererHyper.render(
+          settingsMiniatureSceneHyper,
+          settingsMiniatureCameraHyper,
+        ),
+        settingsMiniatureRendererHyper2 &&
+        settingsMiniatureRendererHyper2.render(
+          settingsMiniatureSceneHyper2,
+          settingsMiniatureCameraHyper2,
+        )),
+      miniatureGroupHyper2 && (miniatureGroupHyper2.rotation.y += 0.02),
+      vehicleModalOpen && modalRenderer.render(modalScene, modalCamera),
+      pedestrianModalOpen &&
+      pedModalRenderer.render(pedModalScene, pedModalCamera));
+  }
+  function updateMoveInputFromKeys() {
     if (
-      (updatePhysics(),
-        updateRecoil(),
-        globalFrame % 15 == 0 && updateChunks(),
-        globalFrame % 1 == 0 && updatePedestrians(),
-        globalFrame % 1 == 0 && updateBullets(),
-        globalFrame % 1 == 0 && checkCollisions(),
-        globalFrame % 1 == 0 && updateParticles(),
-        updateFallingObjects(),
-        updateFloatingTexts(),
-        updateSnow(),
-        updateCamera(),
-        updateHeadingIndicator(),
-        updatePlayerPointerIndicator(),
-        globalFrame % 1 == 0 && updateTraffic(e),
-        socket && player && globalFrame % 3 == 0)
-    ) {
-      const e = getActivePosition(),
-        t =
-          "pedestrian" === controlMode && userPedestrian
-            ? userPedestrian.rotation
-            : player.rotation.y;
-      let a = null;
-      ("pedestrian" === controlMode &&
-        (a = {
-          x: player.position.x,
-          y: player.position.y,
-          z: player.position.z,
-          rotation: player.rotation.y,
-          type: carType,
-        }),
-        socket.emit("playerMovement", {
-          x: e.x,
-          y: e.y,
-          z: e.z,
-          rotation: t,
-          vehicleType: carType,
-          isPedestrian: "pedestrian" === controlMode,
-          vehicleData: a,
-        }));
-    }
-    // Shooting logic (check every frame)
-    if (burstShotsRemaining > 0 && e - lastFireTime > 100) {
-      shoot();
-      burstShotsRemaining--;
-      lastFireTime = e;
-    }
-    if (targetCrosshair.visible && performance.now() - lastTargetTime > 1000) {
-      targetCrosshair.visible = false;
-    }
-    updateRemotePlayers();
-    const t = getActivePosition();
+      vehicleModalOpen ||
+      pedestrianModalOpen ||
+      settingsModal.classList.contains("active") ||
+      shareModal.classList.contains("active") ||
+      isChatting
+    )
+      return;
+    let e = 0,
+      t = 0;
     if (
-      (sunLight &&
-        t.distanceToSquared(lastLightUpdatePos) > 1600 &&
-        (lastLightUpdatePos.copy(t),
-          sunLight.position.set(t.x + 50, 100, t.z + 50),
-          sunLight.target.position.copy(t),
-          sunLight.target.updateMatrixWorld()),
-        !isAirborne)
+      ((keysPressed.w || keysPressed.ArrowUp) && (t -= 1),
+        (keysPressed.s || keysPressed.ArrowDown) && (t += 1),
+        (keysPressed.a || keysPressed.ArrowLeft) && (e -= 1),
+        (keysPressed.d || keysPressed.ArrowRight) && (e += 1),
+        0 !== e || 0 !== t)
     ) {
-      if (Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z) > 0.01) {
-        const t =
-          "hypercar" === carType || "hypercar2" === carType ? 0.03 : 0.015,
-          a = "hypercar" === carType || "hypercar2" === carType ? 0.02 : 0.05;
-        player.position.y = 0.05 + Math.sin(e * t) * a;
-      }
+      const a = Math.sqrt(e * e + t * t);
+      ((e /= a), (t /= a));
+    }
+    ((moveInput.x = e), (moveInput.y = t));
+    const a = 90 * e,
+      o = 90 * t;
+    stickKnob &&
+      (stickKnob.style.transform = `translate(calc(-50% + ${a}px), calc(-50% + ${o}px))`);
+  }
+  function onWindowResize() {
+    isMobile =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent,
+      ) || window.innerWidth < 768;
+    updateUIForControlMode();
+    if (
+      ((camera.aspect = window.innerWidth / window.innerHeight),
+        camera.updateProjectionMatrix(),
+        renderer.setSize(window.innerWidth, window.innerHeight),
+        vehicleModalOpen && modalRenderer)
+    ) {
+      const e = vehicleModal.clientWidth,
+        t = vehicleModal.clientHeight;
+      (modalRenderer.setSize(e, t, !1),
+        (modalCamera.aspect = e / t),
+        modalCamera.updateProjectionMatrix());
+    }
+    if (pedestrianModalOpen && pedModalRenderer) {
+      const e = pedestrianModal.clientWidth,
+        t = pedestrianModal.clientHeight;
+      (pedModalRenderer.setSize(e, t, !1),
+        (pedModalCamera.aspect = e / t),
+        pedModalCamera.updateProjectionMatrix());
     }
   }
-  (renderer.clear(),
-    renderer.render(scene, camera),
-    miniatureGroupSuper && (miniatureGroupSuper.rotation.y += 0.02),
-    miniatureGroupHyper && (miniatureGroupHyper.rotation.y += 0.02),
-    settingsModal.classList.contains("active") &&
-    (settingsMiniatureRendererSuper &&
-      settingsMiniatureRendererSuper.render(
-        settingsMiniatureSceneSuper,
-        settingsMiniatureCameraSuper,
-      ),
-      settingsMiniatureRendererHyper &&
-      settingsMiniatureRendererHyper.render(
-        settingsMiniatureSceneHyper,
-        settingsMiniatureCameraHyper,
-      ),
-      settingsMiniatureRendererHyper2 &&
-      settingsMiniatureRendererHyper2.render(
-        settingsMiniatureSceneHyper2,
-        settingsMiniatureCameraHyper2,
-      )),
-    miniatureGroupHyper2 && (miniatureGroupHyper2.rotation.y += 0.02),
-    vehicleModalOpen && modalRenderer.render(modalScene, modalCamera),
-    pedestrianModalOpen &&
-    pedModalRenderer.render(pedModalScene, pedModalCamera));
-}
-function updateMoveInputFromKeys() {
-  if (
-    vehicleModalOpen ||
-    pedestrianModalOpen ||
-    settingsModal.classList.contains("active") ||
-    shareModal.classList.contains("active") ||
-    isChatting
-  )
-    return;
-  let e = 0,
-    t = 0;
-  if (
-    ((keysPressed.w || keysPressed.ArrowUp) && (t -= 1),
-      (keysPressed.s || keysPressed.ArrowDown) && (t += 1),
-      (keysPressed.a || keysPressed.ArrowLeft) && (e -= 1),
-      (keysPressed.d || keysPressed.ArrowRight) && (e += 1),
-      0 !== e || 0 !== t)
-  ) {
-    const a = Math.sqrt(e * e + t * t);
-    ((e /= a), (t /= a));
-  }
-  ((moveInput.x = e), (moveInput.y = t));
-  const a = 90 * e,
-    o = 90 * t;
-  stickKnob &&
-    (stickKnob.style.transform = `translate(calc(-50% + ${a}px), calc(-50% + ${o}px))`);
-}
-function onWindowResize() {
-  isMobile =
-    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-      navigator.userAgent,
-    ) || window.innerWidth < 768;
-  updateUIForControlMode();
-  if (
-    ((camera.aspect = window.innerWidth / window.innerHeight),
-      camera.updateProjectionMatrix(),
-      renderer.setSize(window.innerWidth, window.innerHeight),
-      vehicleModalOpen && modalRenderer)
-  ) {
-    const e = vehicleModal.clientWidth,
-      t = vehicleModal.clientHeight;
-    (modalRenderer.setSize(e, t, !1),
-      (modalCamera.aspect = e / t),
-      modalCamera.updateProjectionMatrix());
-  }
-  if (pedestrianModalOpen && pedModalRenderer) {
-    const e = pedestrianModal.clientWidth,
-      t = pedestrianModal.clientHeight;
-    (pedModalRenderer.setSize(e, t, !1),
-      (pedModalCamera.aspect = e / t),
-      pedModalCamera.updateProjectionMatrix());
-  }
-}
-function initSocket() {
-  let e = localStorage.getItem("serverIP");
-  if (e || "3000" !== window.location.port) {
-    e || (e = "172.16.1.218");
-    let t = e;
-    (t.startsWith("http") || (t = "http://" + t),
-      /:\d+$/.test(t) || t.startsWith("https") || (t += ":3000"),
-      "https:" === location.protocol &&
-      t.startsWith("http:") &&
-      console.warn(
-        "Mixed Content Warning: Connecting to HTTP server from HTTPS page.",
-      ),
-      console.log("Attempting to connect to:", t),
-      (socket = io(t)));
-  } else
-    (console.log("Running on game server port, connecting to self."),
-      (socket = io()),
-      (e = window.location.hostname));
-  (socket.on("connect", () => {
-    console.log("Connected to server");
-    closeMultiplayerModal();
-    const e = document.getElementById("chat-container");
-    e && (e.style.display = "flex");
-    const t = localStorage.getItem("playerUsername") || "";
-    socket.emit("updatePlayerDetails", {
-      vehicleColors: vehicleColors,
-      username: t,
-      pedestrianColors: defaultPedestrianColors,
-    });
-  }),
-    socket.on("connect_error", (e) => {
-      console.error("Connection failed", e);
-      const t = document.getElementById("chat-container");
-      t && (t.style.display = "none");
-      let a = `Could not connect to ${connectionUrl}.\n`;
-      ("https:" === location.protocol && connectionUrl.startsWith("http:")
-        ? (a +=
-          '\nPOSSIBLE CAUSE: You are playing on HTTPS but the server is HTTP. Browsers block this ("Mixed Content").\nTry using ngrok to get an HTTPS url for your server, or play the game via HTTP (if possible).')
-        : (a +=
-          "\nCheck:\n1. Server is running (port 3000)\n2. Correct IP address (Public IP if over internet)\n3. Port Forwarding is set up correctly in your router.\n4. Windows Firewall is allowing Node.js connections."),
-        window.hasAlertedError || (alert(a), (window.hasAlertedError = !0)));
-    }),
-    socket.on("disconnect", () => {
+  function initSocket() {
+    let e = localStorage.getItem("serverIP");
+    if (e || "3000" !== window.location.port) {
+      e || (e = "172.16.1.218");
+      let t = e;
+      (t.startsWith("http") || (t = "http://" + t),
+        /:\d+$/.test(t) || t.startsWith("https") || (t += ":3000"),
+        "https:" === location.protocol &&
+        t.startsWith("http:") &&
+        console.warn(
+          "Mixed Content Warning: Connecting to HTTP server from HTTPS page.",
+        ),
+        console.log("Attempting to connect to:", t),
+        (socket = io(t)));
+    } else
+      (console.log("Running on game server port, connecting to self."),
+        (socket = io()),
+        (e = window.location.hostname));
+    (socket.on("connect", () => {
+      console.log("Connected to server");
+      closeMultiplayerModal();
       const e = document.getElementById("chat-container");
-      e && (e.style.display = "none");
-    }),
-    socket.on("currentPlayers", (e) => {
-      Object.keys(e).forEach((t) => {
-        t !== socket.id && addOtherPlayer(e[t]);
+      e && (e.style.display = "flex");
+      const t = localStorage.getItem("playerUsername") || "";
+      socket.emit("updatePlayerDetails", {
+        vehicleColors: vehicleColors,
+        username: t,
+        pedestrianColors: defaultPedestrianColors,
       });
     }),
-    socket.on("newPlayer", (e) => {
-      addOtherPlayer(e);
-    }),
-    socket.on("playerDisconnected", (e) => {
-      removeOtherPlayer(e);
-    }),
-    socket.on("playerMoved", (e) => {
-      if (otherPlayers[e.id]) {
-        otherPlayers[e.id].targetPos = {
-          x: e.x,
-          y: e.y,
-          z: e.z,
-          rotation: e.rotation,
-        };
-        const t = otherPlayers[e.id].isPedestrian,
-          a = e.isPedestrian;
-        if (t !== a) return (removeOtherPlayer(e.id), void addOtherPlayer(e));
-        !a &&
-          e.vehicleType &&
-          otherPlayers[e.id].vehicleType !== e.vehicleType &&
-          (removeOtherPlayer(e.id), addOtherPlayer(e));
-      } else addOtherPlayer(e);
-    }),
-    socket.on("playerDetailsUpdated", (e) => {
-      otherPlayers[e.id] &&
-        (e.vehicleColors &&
-          ((otherPlayers[e.id].vehicleColors = e.vehicleColors),
-            otherPlayers[e.id].isPedestrian || updateRemotePlayerVisuals(e.id)),
-          e.pedestrianColors &&
-          ((otherPlayers[e.id].pedestrianColors = e.pedestrianColors),
-            otherPlayers[e.id].isPedestrian &&
-            otherPlayers[e.id].mesh &&
-            applyPedestrianColors(otherPlayers[e.id].mesh, e.pedestrianColors)),
-          void 0 !== e.username &&
-          ((otherPlayers[e.id].username = e.username),
-            updateRemoteUsername(e.id, e.username)));
-    }),
-    socket.on("receiveChat", (e) => {
-      addChatMessage(e.username, e.message);
-    }),
-    socket.on("playerShot", (data) => {
-      const pos = new THREE.Vector3(data.position.x, data.position.y, data.position.z);
-      const dir = new THREE.Vector3(data.direction.x, data.direction.y, data.direction.z);
-      const vel = data.velocity ? new THREE.Vector3(data.velocity.x, data.velocity.y, data.velocity.z) : null;
-      createBullet(pos, dir, data.id, vel);
-    }),
-    socket.on("playerExploded", (data) => {
-      const pos = new THREE.Vector3(data.position.x, data.position.y, data.position.z);
-      explode(pos, data.color || 16711680, 15);
-      explode(pos, 16772608, 10); // Second orange explosion
-    }));
-}
-function addOtherPlayer(e) {
-  if (otherPlayers[e.id]) return;
-  let t,
-    a = null;
-  if (e.isPedestrian) {
-    if (
-      ((t = buildPedestrianMesh({
-        isUser: !0,
-        colors: e.pedestrianColors || {
-          shirt: 1118481,
-          pants: 1118481,
-          skin: 16764074,
-          robe: 0,
-          hat: 5592405,
-        },
-      })),
-        e.vehicleData)
-    ) {
-      const t = e.vehicleData,
-        o = t.type || "hypercar";
-      let r = 16711680,
-        n = 0,
-        s = 2241348;
-      (e.vehicleColors &&
-        e.vehicleColors[o] &&
-        ((r = e.vehicleColors[o].body),
-          (n = e.vehicleColors[o].spoiler),
-          (s = e.vehicleColors[o].windshield || 2241348)),
-        (a = createVehicle({
-          type: o,
-          bodyColor: r,
-          spoilerColor: n,
-          windshieldColor: s,
-          addLights: !1,
-          scale: 1.8,
-        })),
-        a.traverse((e) => {
-          e.isMesh && ((e.castShadow = !0), (e.receiveShadow = !0));
-        }),
-        a.position.set(t.x, t.y, t.z),
-        (a.rotation.y = t.rotation),
-        scene.add(a));
-    }
-  } else {
-    const a = e.vehicleType || "hypercar";
-    let o = 16711680,
-      r = 0,
-      n = 2241348;
-    e.vehicleColors &&
-      e.vehicleColors[a] &&
-      ((o = e.vehicleColors[a].body),
-        (r = e.vehicleColors[a].spoiler),
-        (n = e.vehicleColors[a].windshield || 2241348));
-    const s = createVehicle({
-      type: a,
-      bodyColor: o,
-      spoilerColor: r,
-      windshieldColor: n,
-      addLights: !1,
-      scale: 1.8,
-    });
-    (s.traverse((e) => {
-      e.isMesh && ((e.castShadow = !0), (e.receiveShadow = !0));
-    }),
-      (t = new THREE.Group()),
-      t.add(s));
-  }
-  (t.position.set(e.x, e.y, e.z),
-    (t.rotation.y = e.rotation),
-    (otherPlayers[e.id] = {
-      mesh: t,
-      parkedCar: a,
-      targetPos: { x: e.x, y: e.y, z: e.z, rotation: e.rotation },
-      vehicleType: e.vehicleType,
-      vehicleColors: e.vehicleColors,
-      username: e.username,
-      isPedestrian: e.isPedestrian,
-      pedestrianColors: e.pedestrianColors,
-    }),
-    e.username && updateRemoteUsername(e.id, e.username),
-    scene.add(t));
-}
-function removeOtherPlayer(e) {
-  otherPlayers[e] &&
-    (scene.remove(otherPlayers[e].mesh),
-      otherPlayers[e].parkedCar && scene.remove(otherPlayers[e].parkedCar),
-      delete otherPlayers[e]);
-}
-function updateRemotePlayerVisuals(e) {
-  const t = otherPlayers[e];
-  if (!(t && t.mesh && t.vehicleColors && t.vehicleType)) return;
-  const a = t.vehicleColors[t.vehicleType];
-  if (!a) return;
-  const o = t.mesh.children[0];
-  o &&
-    o.traverse((e) => {
-      e.isMesh &&
-        e.userData.partGroup &&
-        ("body" === e.userData.partGroup
-          ? e.material.color.setHex(a.body)
-          : "spoiler" === e.userData.partGroup
-            ? e.material.color.setHex(a.spoiler)
-            : "glass" === e.userData.partGroup &&
-            e.material.color &&
-            e.material.color.setHex(a.windshield || 2241348));
-    });
-}
-function updateRemotePlayers() {
-  Object.keys(otherPlayers).forEach((e) => {
-    const t = otherPlayers[e];
-    t.targetPos &&
-      (t.mesh.position.lerp(
-        new THREE.Vector3(t.targetPos.x, t.targetPos.y, t.targetPos.z),
-        0.2,
-      ),
-        (t.mesh.rotation.y += 0.2 * (t.targetPos.rotation - t.mesh.rotation.y)));
-  });
-}
-function updateRemoteUsername(e, t) {
-  const a = otherPlayers[e];
-  if (!a || !a.mesh) return;
-  const o = a.mesh.getObjectByName("usernameLabel");
-  if ((o && a.mesh.remove(o), t && "" !== t.trim())) {
-    const e = createUsernameLabel(t);
-    ((e.name = "usernameLabel"), e.position.set(0, 3.5, 0), a.mesh.add(e));
-  }
-}
-function initChat() {
-  const e = document.getElementById("chat-input"),
-    t = document.getElementById("chat-input-container");
-  e &&
-    (window.addEventListener("keydown", (a) => {
-      if ("Enter" === a.key) {
-        const a = document.getElementById("chat-container");
-        if (!a || "none" === getComputedStyle(a).display) return;
-        document.activeElement === e
-          ? sendChat()
-          : (e.focus(), (isChatting = !0), t && (t.style.opacity = "1"));
-      }
-    }),
-      e.addEventListener("focus", () => {
-        ((isChatting = !0), t && (t.style.opacity = "1"));
+      socket.on("connect_error", (e) => {
+        console.error("Connection failed", e);
+        const t = document.getElementById("chat-container");
+        t && (t.style.display = "none");
+        let a = `Could not connect to ${connectionUrl}.\n`;
+        ("https:" === location.protocol && connectionUrl.startsWith("http:")
+          ? (a +=
+            '\nPOSSIBLE CAUSE: You are playing on HTTPS but the server is HTTP. Browsers block this ("Mixed Content").\nTry using ngrok to get an HTTPS url for your server, or play the game via HTTP (if possible).')
+          : (a +=
+            "\nCheck:\n1. Server is running (port 3000)\n2. Correct IP address (Public IP if over internet)\n3. Port Forwarding is set up correctly in your router.\n4. Windows Firewall is allowing Node.js connections."),
+          window.hasAlertedError || (alert(a), (window.hasAlertedError = !0)));
       }),
-      e.addEventListener("blur", () => {
-        ((isChatting = !1), t && (t.style.opacity = "0.5"));
+      socket.on("disconnect", () => {
+        const e = document.getElementById("chat-container");
+        e && (e.style.display = "none");
+      }),
+      socket.on("currentPlayers", (e) => {
+        Object.keys(e).forEach((t) => {
+          t !== socket.id && addOtherPlayer(e[t]);
+        });
+      }),
+      socket.on("newPlayer", (e) => {
+        addOtherPlayer(e);
+      }),
+      socket.on("playerDisconnected", (e) => {
+        removeOtherPlayer(e);
+      }),
+      socket.on("playerMoved", (e) => {
+        if (otherPlayers[e.id]) {
+          otherPlayers[e.id].targetPos = {
+            x: e.x,
+            y: e.y,
+            z: e.z,
+            rotation: e.rotation,
+          };
+          const t = otherPlayers[e.id].isPedestrian,
+            a = e.isPedestrian;
+          if (t !== a) return (removeOtherPlayer(e.id), void addOtherPlayer(e));
+          !a &&
+            e.vehicleType &&
+            otherPlayers[e.id].vehicleType !== e.vehicleType &&
+            (removeOtherPlayer(e.id), addOtherPlayer(e));
+        } else addOtherPlayer(e);
+      }),
+      socket.on("playerDetailsUpdated", (e) => {
+        otherPlayers[e.id] &&
+          (e.vehicleColors &&
+            ((otherPlayers[e.id].vehicleColors = e.vehicleColors),
+              otherPlayers[e.id].isPedestrian || updateRemotePlayerVisuals(e.id)),
+            e.pedestrianColors &&
+            ((otherPlayers[e.id].pedestrianColors = e.pedestrianColors),
+              otherPlayers[e.id].isPedestrian &&
+              otherPlayers[e.id].mesh &&
+              applyPedestrianColors(otherPlayers[e.id].mesh, e.pedestrianColors)),
+            void 0 !== e.username &&
+            ((otherPlayers[e.id].username = e.username),
+              updateRemoteUsername(e.id, e.username)));
+      }),
+      socket.on("receiveChat", (e) => {
+        addChatMessage(e.username, e.message);
+      }),
+      socket.on("playerShot", (data) => {
+        const pos = new THREE.Vector3(data.position.x, data.position.y, data.position.z);
+        const dir = new THREE.Vector3(data.direction.x, data.direction.y, data.direction.z);
+        const vel = data.velocity ? new THREE.Vector3(data.velocity.x, data.velocity.y, data.velocity.z) : null;
+        createBullet(pos, dir, data.id, vel);
+      }),
+      socket.on("playerExploded", (data) => {
+        const pos = new THREE.Vector3(data.position.x, data.position.y, data.position.z);
+        explode(pos, data.color || 16711680, 15);
+        explode(pos, 16772608, 10); // Second orange explosion
       }));
-}
-function sendChat() {
-  const e = document.getElementById("chat-input"),
-    t = e.value.trim();
-  (t && socket && (socket.emit("sendChat", t), (e.value = "")),
-    e.blur(),
-    (isChatting = !1));
-}
-function addChatMessage(e, t) {
-  const a = document.getElementById("chat-messages");
-  if (!a) return;
-  const o = document.createElement("div");
-  o.className = "chat-message";
-  const r = e.replace(/</g, "&lt;").replace(/>/g, "&gt;"),
-    n = t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  ((o.innerHTML = `<strong>${r}:</strong> ${n}`),
-    a.appendChild(o),
-    (a.scrollTop = a.scrollHeight),
-    setTimeout(() => {
-      ((o.style.opacity = "0"),
-        setTimeout(() => {
-          o.parentNode && o.parentNode.removeChild(o);
-        }, 1e3));
-    }, 8e3));
-}
-(init(),
-  animate(),
-  initChat(),
-  (function (e, t, a) {
-    var o,
-      r = e.getElementsByTagName(t)[0];
-    e.getElementById(a) ||
-      (((o = e.createElement(t)).id = a),
-        (o.src = "https://sdk.snapkit.com/js/v1/create.js"),
-        r.parentNode.insertBefore(o, r),
-        (o.onload = function () {
-          setTimeout(function () {
-            const e = document.querySelector(".snapchat-creative-kit-share");
-            e &&
-              ((e.style.touchAction = "auto"),
-                (e.style.webkitTouchCallout = "default"),
-                e.addEventListener(
-                  "touchstart",
-                  function (e) {
-                    e.stopPropagation();
-                  },
-                  { passive: !0 },
-                ),
-                e.addEventListener(
-                  "touchend",
-                  function (t) {
-                    (t.preventDefault(), t.stopPropagation());
-                    const a = e.querySelector('button, a, [role="button"]');
-                    a ? a.click() : e.click();
-                  },
-                  { passive: !1 },
-                ));
-          }, 500);
+  }
+  function addOtherPlayer(e) {
+    if (otherPlayers[e.id]) return;
+    let t,
+      a = null;
+    if (e.isPedestrian) {
+      if (
+        ((t = buildPedestrianMesh({
+          isUser: !0,
+          colors: e.pedestrianColors || {
+            shirt: 1118481,
+            pants: 1118481,
+            skin: 16764074,
+            robe: 0,
+            hat: 5592405,
+          },
+        })),
+          e.vehicleData)
+      ) {
+        const t = e.vehicleData,
+          o = t.type || "hypercar";
+        let r = 16711680,
+          n = 0,
+          s = 2241348;
+        (e.vehicleColors &&
+          e.vehicleColors[o] &&
+          ((r = e.vehicleColors[o].body),
+            (n = e.vehicleColors[o].spoiler),
+            (s = e.vehicleColors[o].windshield || 2241348)),
+          (a = createVehicle({
+            type: o,
+            bodyColor: r,
+            spoilerColor: n,
+            windshieldColor: s,
+            addLights: !1,
+            scale: 1.8,
+          })),
+          a.traverse((e) => {
+            e.isMesh && ((e.castShadow = !0), (e.receiveShadow = !0));
+          }),
+          a.position.set(t.x, t.y, t.z),
+          (a.rotation.y = t.rotation),
+          scene.add(a));
+      }
+    } else {
+      const a = e.vehicleType || "hypercar";
+      let o = 16711680,
+        r = 0,
+        n = 2241348;
+      e.vehicleColors &&
+        e.vehicleColors[a] &&
+        ((o = e.vehicleColors[a].body),
+          (r = e.vehicleColors[a].spoiler),
+          (n = e.vehicleColors[a].windshield || 2241348));
+      const s = createVehicle({
+        type: a,
+        bodyColor: o,
+        spoilerColor: r,
+        windshieldColor: n,
+        addLights: !1,
+        scale: 1.8,
+      });
+      (s.traverse((e) => {
+        e.isMesh && ((e.castShadow = !0), (e.receiveShadow = !0));
+      }),
+        (t = new THREE.Group()),
+        t.add(s));
+    }
+    (t.position.set(e.x, e.y, e.z),
+      (t.rotation.y = e.rotation),
+      (otherPlayers[e.id] = {
+        mesh: t,
+        parkedCar: a,
+        targetPos: { x: e.x, y: e.y, z: e.z, rotation: e.rotation },
+        vehicleType: e.vehicleType,
+        vehicleColors: e.vehicleColors,
+        username: e.username,
+        isPedestrian: e.isPedestrian,
+        pedestrianColors: e.pedestrianColors,
+      }),
+      e.username && updateRemoteUsername(e.id, e.username),
+      scene.add(t));
+  }
+  function removeOtherPlayer(e) {
+    otherPlayers[e] &&
+      (scene.remove(otherPlayers[e].mesh),
+        otherPlayers[e].parkedCar && scene.remove(otherPlayers[e].parkedCar),
+        delete otherPlayers[e]);
+  }
+  function updateRemotePlayerVisuals(e) {
+    const t = otherPlayers[e];
+    if (!(t && t.mesh && t.vehicleColors && t.vehicleType)) return;
+    const a = t.vehicleColors[t.vehicleType];
+    if (!a) return;
+    const o = t.mesh.children[0];
+    o &&
+      o.traverse((e) => {
+        e.isMesh &&
+          e.userData.partGroup &&
+          ("body" === e.userData.partGroup
+            ? e.material.color.setHex(a.body)
+            : "spoiler" === e.userData.partGroup
+              ? e.material.color.setHex(a.spoiler)
+              : "glass" === e.userData.partGroup &&
+              e.material.color &&
+              e.material.color.setHex(a.windshield || 2241348));
+      });
+  }
+  function updateRemotePlayers() {
+    Object.keys(otherPlayers).forEach((e) => {
+      const t = otherPlayers[e];
+      t.targetPos &&
+        (t.mesh.position.lerp(
+          new THREE.Vector3(t.targetPos.x, t.targetPos.y, t.targetPos.z),
+          0.2,
+        ),
+          (t.mesh.rotation.y += 0.2 * (t.targetPos.rotation - t.mesh.rotation.y)));
+    });
+  }
+  function updateRemoteUsername(e, t) {
+    const a = otherPlayers[e];
+    if (!a || !a.mesh) return;
+    const o = a.mesh.getObjectByName("usernameLabel");
+    if ((o && a.mesh.remove(o), t && "" !== t.trim())) {
+      const e = createUsernameLabel(t);
+      ((e.name = "usernameLabel"), e.position.set(0, 3.5, 0), a.mesh.add(e));
+    }
+  }
+  function initChat() {
+    const e = document.getElementById("chat-input"),
+      t = document.getElementById("chat-input-container");
+    e &&
+      (window.addEventListener("keydown", (a) => {
+        if ("Enter" === a.key) {
+          const a = document.getElementById("chat-container");
+          if (!a || "none" === getComputedStyle(a).display) return;
+          document.activeElement === e
+            ? sendChat()
+            : (e.focus(), (isChatting = !0), t && (t.style.opacity = "1"));
+        }
+      }),
+        e.addEventListener("focus", () => {
+          ((isChatting = !0), t && (t.style.opacity = "1"));
+        }),
+        e.addEventListener("blur", () => {
+          ((isChatting = !1), t && (t.style.opacity = "0.5"));
         }));
-  })(document, "script", "snapkit-creative-kit-sdk"));
+  }
+  function sendChat() {
+    const e = document.getElementById("chat-input"),
+      t = e.value.trim();
+    (t && socket && (socket.emit("sendChat", t), (e.value = "")),
+      e.blur(),
+      (isChatting = !1));
+  }
+  function addChatMessage(e, t) {
+    const a = document.getElementById("chat-messages");
+    if (!a) return;
+    const o = document.createElement("div");
+    o.className = "chat-message";
+    const r = e.replace(/</g, "&lt;").replace(/>/g, "&gt;"),
+      n = t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    ((o.innerHTML = `<strong>${r}:</strong> ${n}`),
+      a.appendChild(o),
+      (a.scrollTop = a.scrollHeight),
+      setTimeout(() => {
+        ((o.style.opacity = "0"),
+          setTimeout(() => {
+            o.parentNode && o.parentNode.removeChild(o);
+          }, 1e3));
+      }, 8e3));
+  }
+  (init(),
+    animate(),
+    initChat(),
+    (function (e, t, a) {
+      var o,
+        r = e.getElementsByTagName(t)[0];
+      e.getElementById(a) ||
+        (((o = e.createElement(t)).id = a),
+          (o.src = "https://sdk.snapkit.com/js/v1/create.js"),
+          r.parentNode.insertBefore(o, r),
+          (o.onload = function () {
+            setTimeout(function () {
+              const e = document.querySelector(".snapchat-creative-kit-share");
+              e &&
+                ((e.style.touchAction = "auto"),
+                  (e.style.webkitTouchCallout = "default"),
+                  e.addEventListener(
+                    "touchstart",
+                    function (e) {
+                      e.stopPropagation();
+                    },
+                    { passive: !0 },
+                  ),
+                  e.addEventListener(
+                    "touchend",
+                    function (t) {
+                      (t.preventDefault(), t.stopPropagation());
+                      const a = e.querySelector('button, a, [role="button"]');
+                      a ? a.click() : e.click();
+                    },
+                    { passive: !1 },
+                  ));
+            }, 500);
+          }));
+    })(document, "script", "snapkit-creative-kit-sdk"));
