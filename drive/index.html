@@ -14,8 +14,213 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <link rel="canonical" href="https://rookeryphysics.github.io/drive" />
-  <title>Roadst3r</title>
+  <title>Roadst3r // Vaporwave Drive</title>
   <link rel="stylesheet" href="style.css" />
+  <style id="vaporwave-theme">
+    :root {
+      --vw-pink: #ff2e97;
+      --vw-magenta: #ff48c4;
+      --vw-cyan: #00f0ff;
+      --vw-violet: #9d4edd;
+      --vw-gold: #ffd166;
+      --vw-bg: #12062a;
+      --vw-panel: rgba(20, 8, 44, 0.84);
+    }
+
+    html,
+    body {
+      background-color: var(--vw-bg) !important;
+      color: #f8e8ff;
+    }
+
+    #score-board {
+      color: #fff3b0 !important;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: 22px !important;
+      text-shadow:
+        0 0 8px rgba(255, 46, 151, 0.95),
+        0 0 18px rgba(0, 240, 255, 0.6),
+        2px 2px 4px rgba(0, 0, 0, 0.85) !important;
+    }
+
+    #fps-counter {
+      color: var(--vw-cyan) !important;
+      background: rgba(16, 6, 36, 0.82) !important;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+    }
+
+    #collapse-btn,
+    #settings-btn,
+    #share-btn {
+      background: rgba(22, 8, 48, 0.58) !important;
+      border: 2px solid rgba(0, 240, 255, 0.55) !important;
+      color: #fff !important;
+      box-shadow:
+        0 0 14px rgba(255, 46, 151, 0.35),
+        inset 0 0 10px rgba(0, 240, 255, 0.16) !important;
+    }
+
+    #collapse-btn:hover,
+    #settings-btn:hover,
+    #share-btn:hover {
+      border-color: var(--vw-magenta) !important;
+      box-shadow:
+        0 0 18px rgba(255, 72, 196, 0.55),
+        inset 0 0 12px rgba(0, 240, 255, 0.28) !important;
+    }
+
+    #movement-zone {
+      background: radial-gradient(circle, rgba(255, 46, 151, 0.12), rgba(0, 240, 255, 0.05) 68%, rgba(255, 46, 151, 0.08)) !important;
+      border: 2px solid rgba(0, 240, 255, 0.38) !important;
+      box-shadow:
+        0 0 22px rgba(255, 46, 151, 0.22),
+        inset 0 0 18px rgba(0, 240, 255, 0.12) !important;
+    }
+
+    #stick-knob {
+      background: radial-gradient(circle at 35% 30%, #ffffff, #f2c6ff 65%, #ff77c8 100%) !important;
+      box-shadow:
+        0 0 16px rgba(0, 240, 255, 0.65),
+        0 0 28px rgba(255, 46, 151, 0.35),
+        0 4px 10px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    #heading-arrow::before {
+      background-color: var(--vw-pink) !important;
+      box-shadow: 0 0 8px rgba(255, 46, 151, 0.85) !important;
+    }
+
+    #heading-arrow::after {
+      border-bottom-color: var(--vw-pink) !important;
+      filter: drop-shadow(0 0 6px rgba(255, 46, 151, 0.85)) !important;
+    }
+
+    #player-pointer-arrow::before {
+      background-color: var(--vw-cyan) !important;
+    }
+
+    #player-pointer-arrow::after {
+      border-bottom-color: var(--vw-cyan) !important;
+    }
+
+    #settings-modal-content,
+    #share-modal-content,
+    #multiplayer-modal-content,
+    #vehicle-modal,
+    #pedestrian-modal,
+    #game-over-modal {
+      background: linear-gradient(160deg, rgba(28, 10, 58, 0.92), rgba(14, 6, 34, 0.95)) !important;
+      border: 2px solid rgba(0, 240, 255, 0.45) !important;
+      box-shadow:
+        0 0 28px rgba(255, 46, 151, 0.32),
+        inset 0 0 24px rgba(157, 78, 221, 0.16) !important;
+    }
+
+    #settings-modal-content h2,
+    #share-modal-title,
+    #multiplayer-modal-content h2 {
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 10px rgba(0, 240, 255, 0.7),
+        0 0 18px rgba(255, 46, 151, 0.45);
+    }
+
+    #game-over-modal h2 {
+      color: var(--vw-pink) !important;
+      text-shadow: 0 0 14px rgba(255, 46, 151, 0.95) !important;
+    }
+
+    #game-over-modal p {
+      color: var(--vw-cyan) !important;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.8) !important;
+    }
+
+    #settings-pimp-btn,
+    #settings-pimp-ped-btn {
+      background: linear-gradient(135deg, rgba(157, 78, 221, 0.55), rgba(255, 46, 151, 0.48)) !important;
+      border: 1px solid rgba(0, 240, 255, 0.6) !important;
+      box-shadow: 0 0 14px rgba(255, 46, 151, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease !important;
+    }
+
+    #settings-pimp-btn:hover,
+    #settings-pimp-ped-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.55);
+    }
+
+    #res-control {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border-color: rgba(255, 72, 196, 0.35) !important;
+    }
+
+    #res-slider {
+      accent-color: var(--vw-pink);
+    }
+
+    #time-btn {
+      border-color: rgba(255, 209, 102, 0.65) !important;
+      background: linear-gradient(135deg, rgba(255, 46, 151, 0.28), rgba(0, 240, 255, 0.22)) !important;
+      box-shadow: 0 0 16px rgba(255, 72, 196, 0.38);
+    }
+
+    #chat-input {
+      background: rgba(20, 8, 44, 0.86) !important;
+      border-color: rgba(0, 240, 255, 0.45) !important;
+    }
+
+    #chat-input:focus {
+      border-color: var(--vw-magenta) !important;
+      box-shadow: 0 0 12px rgba(255, 72, 196, 0.55) !important;
+    }
+
+    .chat-message {
+      background: rgba(20, 8, 44, 0.72) !important;
+      border-left-color: var(--vw-cyan) !important;
+    }
+
+    /* Subtle synthwave horizon badge on load that fades gently */
+    #vw-title-flash {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      pointer-events: none;
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      font-size: clamp(14px, 2.2vw, 22px);
+      background: linear-gradient(180deg, #fff6b7 0%, #ff9a52 38%, #ff2e97 72%, #8c2bff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(255, 46, 151, 0.75)) drop-shadow(0 2px 6px rgba(10, 0, 28, 0.9));
+      animation: vwBannerFade 7s ease forwards;
+    }
+
+    #vw-title-flash span {
+      display: block;
+      font-size: 0.46em;
+      letter-spacing: 8px;
+      color: #7bf4ff;
+      background: none;
+      -webkit-text-fill-color: #7bf4ff;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    @keyframes vwBannerFade {
+      0% { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+      10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      72% { opacity: 0.92; transform: translateX(-50%) translateY(0); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+    }
+  </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MCV5P2FEE7"></script>
   <script>
     function gtag() {
@@ -311,10 +516,3139 @@
       <p id="go-top-score">Top Score: 0</p>
     </div>
   </div>
+  <div id="vw-title-flash">ROADST3R<span>NEO-SUNSET 1986</span></div>
   <div id="game-container"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
   <script src="script.js"></script>
+  <script id="vaporwave-overhaul">
+    (function () {
+      "use strict";
+      if (typeof THREE === "undefined" || typeof scene === "undefined" || !scene || !renderer || !camera) {
+        return;
+      }
+
+      // ================================================================
+      // A. VAPORWAVE PALETTES & CONFIG
+      // ================================================================
+      const VW_SUN_DIR = new THREE.Vector3(0.055, 0.132, -1.0).normalize();
+      const VW_PLANET_DIR = new THREE.Vector3(-0.22, 0.24, 1.0).normalize();
+
+      const VW_MODES = {
+        sunset: {
+          name: "sunset",
+          bg: 0x260d44,
+          fogColor: 0x8b2574,
+          fogDensity: 0.00168,
+          hemiSky: 0xff6ec7,
+          hemiGround: 0x223366,
+          hemiInt: 0.85,
+          ambientColor: 0xd088ff,
+          ambientInt: 0.42,
+          sunColor: 0xff9d6e,
+          sunInt: 1.05,
+          roadColor: 0x1a1430,
+          roadRough: 0.22,
+          roadMetal: 0.52,
+          lineColor: 0xff5ed8,
+          grassColor: 0x4b1d6b,
+          bulbColor: 0xffb3e6,
+          bulbEmissive: 0xff48c4,
+          bulbInt: 2.2,
+          spotOpacity: 0.42,
+          billboardInt: 0.95,
+          facadeEmissiveInt: 0.95,
+          facadeTint: 0xf4dcff,
+          roofColor: 0x1b1236,
+          roofEmissive: 0x230d3f,
+          bloomStrength: 0.62,
+          bloomThreshold: 0.52,
+          exposure: 1.06,
+          scanlineAlpha: 0.032,
+          caAmount: 0.00135,
+          vignetteStrength: 0.34,
+          gridColorA: 0xff2e97,
+          gridColorB: 0x00f0ff,
+          gridBg: 0x170830,
+          gridOpacity: 0.88,
+          mountainFill: 0x1c0a3a,
+          mountainWire: 0xff3da5,
+          mountainWireB: 0x00f0ff,
+          searchlightOpacity: 0.14,
+          underglowColor: 0x00f0ff,
+          underglowOpacity: 0.65,
+          skyTop: 0x120835,
+          skyUpper: 0x3b146b,
+          skyMid: 0x9c247c,
+          skyHorizon: 0xff6299,
+          skyGlow: 0xffb070,
+          sunTop: 0xfff7b8,
+          sunMid: 0xff8b3d,
+          sunBot: 0xff1e8a,
+          cloudLit: 0xff7fc8,
+          cloudRim: 0x62f5ff,
+          starVis: 0.62,
+          waterDeep: 0x1c0940,
+          waterMid: 0x5c1a73,
+          waterReflect: 0xff5ca8,
+          waterHighlight: 0xffd07a,
+          horizonSilhouette: 0x1e0b3e,
+          horizonGlow: 0xff40aa
+        },
+        night: {
+          name: "night",
+          bg: 0x0b041c,
+          fogColor: 0x2b0a4e,
+          fogDensity: 0.00174,
+          hemiSky: 0x7b2cbf,
+          hemiGround: 0x005270,
+          hemiInt: 0.72,
+          ambientColor: 0x7f62c9,
+          ambientInt: 0.38,
+          sunColor: 0xc26eff,
+          sunInt: 0.75,
+          roadColor: 0x100d24,
+          roadRough: 0.16,
+          roadMetal: 0.62,
+          lineColor: 0x00f5ff,
+          grassColor: 0x23144a,
+          bulbColor: 0xaafbff,
+          bulbEmissive: 0x00f0ff,
+          bulbInt: 3.0,
+          spotOpacity: 0.85,
+          billboardInt: 1.35,
+          facadeEmissiveInt: 1.45,
+          facadeTint: 0xbfd0ff,
+          roofColor: 0x0d0921,
+          roofEmissive: 0x140830,
+          bloomStrength: 0.84,
+          bloomThreshold: 0.44,
+          exposure: 1.12,
+          scanlineAlpha: 0.044,
+          caAmount: 0.0018,
+          vignetteStrength: 0.44,
+          gridColorA: 0xff1f9a,
+          gridColorB: 0x00f5ff,
+          gridBg: 0x080318,
+          gridOpacity: 0.95,
+          mountainFill: 0x0c0424,
+          mountainWire: 0x00f0ff,
+          mountainWireB: 0xff2e97,
+          searchlightOpacity: 0.24,
+          underglowColor: 0xff2e97,
+          underglowOpacity: 0.9,
+          skyTop: 0x050214,
+          skyUpper: 0x140638,
+          skyMid: 0x3f0c69,
+          skyHorizon: 0xb91b8f,
+          skyGlow: 0x00e1ff,
+          sunTop: 0xffc6ff,
+          sunMid: 0xff3da5,
+          sunBot: 0x6218d9,
+          cloudLit: 0xa02ca8,
+          cloudRim: 0x00f5ff,
+          starVis: 1.0,
+          waterDeep: 0x08031e,
+          waterMid: 0x220c4f,
+          waterReflect: 0x00d9ff,
+          waterHighlight: 0xff48c4,
+          horizonSilhouette: 0x0c0422,
+          horizonGlow: 0x00e8ff
+        }
+      };
+
+      const NEON_PALETTE = [
+        0x00f5ff, // electric cyan
+        0xff2e97, // hot magenta
+        0xff71ce, // pastel vapor pink
+        0x01cdfe, // synth sky cyan
+        0x05ffa1, // mint laser
+        0xb967ff, // electric violet
+        0xfffb96, // retro pale gold
+        0xff9e44  // sunset coral-amber
+      ];
+
+      const TRAFFIC_VAPOR_COLORS = [
+        0xff2e97, 0x00f0ff, 0xb967ff, 0xff9e44, 0x05ffa1, 0xfff3b0, 0xf2e9ff, 0x1b1035
+      ];
+
+      const SIGN_SPECS = [
+        { text: "ネオ東京", sub: "NEO TOKYO", bg: "#12062a", fg: "#00f5ff", border: "#ff2e97" },
+        { text: "WAVE", sub: "FM 86.4", bg: "#1a062e", fg: "#ff48c4", border: "#00f5ff" },
+        { text: "DRIVE", sub: "MIDNIGHT", bg: "#09152f", fg: "#05ffa1", border: "#ff2e97" },
+        { text: "1986", sub: "ARCADE", bg: "#210738", fg: "#fff38a", border: "#ff48c4" },
+        { text: "SUNSET", sub: "PLAZA", bg: "#26082c", fg: "#ff8c5a", border: "#00f5ff" },
+        { text: "SYNTH", sub: "TOWER", bg: "#0d0833", fg: "#b967ff", border: "#00f5ff" },
+        { text: "CYBER", sub: "CLUB 24H", bg: "#1d0626", fg: "#00f5ff", border: "#fff38a" },
+        { text: "VAPOR", sub: "HOTEL", bg: "#140836", fg: "#ff71ce", border: "#05ffa1" }
+      ];
+
+      const CHUNK_SZ = 200;
+      const WORLD_BUILD_DIST = 4; // [-4..4] => 9x9 = 81 unified chunks (+/- 900 units, zero swapping!)
+      const WORLD_EVICT_DIST = 5; // Hysteresis buffer so chunks never thrash near boundaries
+      const ROAD_CLEARANCE_CENTER = 0.34;
+      const ROAD_CLEARANCE_CORNER = 0.295;
+
+      function vwMode() {
+        return isNightMode ? VW_MODES.night : VW_MODES.sunset;
+      }
+
+      // Deterministic hash PRNG
+      function vwHash(a, b, c) {
+        const s = Math.sin(a * 127.1 + b * 311.7 + (c || 0) * 74.7) * 43758.5453123;
+        return s - Math.floor(s);
+      }
+
+      // ================================================================
+      // B. GEOMETRY UTILITIES
+      // ================================================================
+      const _tmpColor = new THREE.Color();
+
+      function vwEnsureNonIndexed(geo) {
+        const out = geo.index ? geo.toNonIndexed() : geo;
+        if (!out.attributes.normal) out.computeVertexNormals();
+        const count = out.attributes.position.count;
+        if (!out.attributes.uv) {
+          out.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(count * 2), 2));
+        }
+        if (out !== geo) geo.dispose();
+        return out;
+      }
+
+      function vwColorize(geo, hex, yDarken) {
+        const count = geo.attributes.position.count;
+        const arr = new Float32Array(count * 3);
+        const norm = geo.attributes.normal ? geo.attributes.normal.array : null;
+        _tmpColor.setHex(hex);
+        for (let i = 0; i < count; i++) {
+          let mult = 1.0;
+          if (yDarken && norm) {
+            const ny = norm[i * 3 + 1];
+            if (ny > 0.65) mult = yDarken;
+            else if (ny < -0.65) mult = yDarken * 0.6;
+          }
+          arr[i * 3] = _tmpColor.r * mult;
+          arr[i * 3 + 1] = _tmpColor.g * mult;
+          arr[i * 3 + 2] = _tmpColor.b * mult;
+        }
+        geo.setAttribute("color", new THREE.BufferAttribute(arr, 3));
+        return geo;
+      }
+
+      function vwMakeBox(w, h, d, x, y, z, ry, uTile, vTile, roofDark) {
+        const g = new THREE.BoxGeometry(w, h, d);
+        const uv = g.attributes.uv;
+        const tu = uTile || 26;
+        const tv = vTile || 46;
+        // BoxGeometry has 6 faces x 4 vertices = 24
+        const dims = [
+          [d, h], // +x
+          [d, h], // -x
+          [w, d], // +y (roof)
+          [w, d], // -y
+          [w, h], // +z
+          [w, h]  // -z
+        ];
+        for (let f = 0; f < 6; f++) {
+          const sx = f === 2 || f === 3 ? 0.04 : Math.max(0.5, dims[f][0] / tu);
+          const sy = f === 2 || f === 3 ? 0.04 : Math.max(0.5, dims[f][1] / tv);
+          const ox = f === 2 || f === 3 ? 0.01 : 0;
+          const oy = f === 2 || f === 3 ? 0.01 : 0;
+          for (let v = 0; v < 4; v++) {
+            const idx = f * 4 + v;
+            uv.setXY(idx, ox + uv.getX(idx) * sx, oy + uv.getY(idx) * sy);
+          }
+        }
+        uv.needsUpdate = true;
+        if (ry) g.rotateY(ry);
+        g.translate(x, y, z);
+        const ni = vwEnsureNonIndexed(g);
+        if (roofDark !== false) {
+          vwColorize(ni, 0xffffff, roofDark == null ? 0.16 : roofDark);
+        }
+        return ni;
+      }
+
+      function vwMakeSolidBox(w, h, d, x, y, z, ry, hex, yDarken) {
+        const g = vwEnsureNonIndexed(new THREE.BoxGeometry(w, h, d));
+        if (ry) g.rotateY(ry);
+        g.translate(x, y, z);
+        if (hex != null) vwColorize(g, hex, yDarken);
+        return g;
+      }
+
+      function vwMakeCyl(rt, rb, h, segs, x, y, z, ry, uTile, vTile, solidHex) {
+        const g = new THREE.CylinderGeometry(rt, rb, h, segs);
+        if (uTile && vTile) {
+          const uv = g.attributes.uv;
+          const circ = 2 * Math.PI * ((rt + rb) * 0.5);
+          const sx = Math.max(1.0, circ / uTile);
+          const sy = Math.max(0.5, h / vTile);
+          for (let i = 0; i < uv.count; i++) {
+            const ny = g.attributes.normal.getY(i);
+            if (Math.abs(ny) > 0.65) {
+              uv.setXY(i, 0.02, 0.02);
+            } else {
+              uv.setXY(i, uv.getX(i) * sx, uv.getY(i) * sy);
+            }
+          }
+          uv.needsUpdate = true;
+        }
+        if (ry) g.rotateY(ry);
+        g.translate(x, y, z);
+        const ni = vwEnsureNonIndexed(g);
+        if (solidHex != null) vwColorize(ni, solidHex);
+        else vwColorize(ni, 0xffffff, 0.16);
+        return ni;
+      }
+
+      function vwMakeWedgeRoof(w, h, d, x, y, z, ry, uTile, vTile) {
+        // Triangular prism wedge sloping across Z
+        const shape = new THREE.Shape();
+        shape.moveTo(-d * 0.5, 0);
+        shape.lineTo(d * 0.5, 0);
+        shape.lineTo(d * 0.5, h);
+        shape.closePath();
+        const g = new THREE.ExtrudeGeometry(shape, { depth: w, bevelEnabled: false });
+        g.translate(0, 0, -w * 0.5);
+        g.rotateY(Math.PI * 0.5);
+        // Scale UVs roughly to world units
+        const uv = g.attributes.uv;
+        const pos = g.attributes.position;
+        const norm = g.attributes.normal;
+        const tu = uTile || 26;
+        const tv = vTile || 46;
+        for (let i = 0; i < uv.count; i++) {
+          const ny = Math.abs(norm.getY(i));
+          if (ny > 0.55) {
+            uv.setXY(i, 0.02, 0.02);
+          } else {
+            const u = (Math.abs(norm.getX(i)) > 0.5 ? pos.getZ(i) : pos.getX(i)) / tu;
+            const v = pos.getY(i) / tv;
+            uv.setXY(i, u, v);
+          }
+        }
+        uv.needsUpdate = true;
+        if (ry) g.rotateY(ry);
+        g.translate(x, y, z);
+        const ni = vwEnsureNonIndexed(g);
+        vwColorize(ni, 0xffffff, 0.22);
+        return ni;
+      }
+
+      function vwMakeRing(radius, tube, radialSegs, tubularSegs, x, y, z, rx, ry, hex) {
+        const g = new THREE.TorusGeometry(radius, tube, radialSegs, tubularSegs);
+        g.rotateX(rx != null ? rx : Math.PI * 0.5);
+        if (ry) g.rotateY(ry);
+        g.translate(x, y, z);
+        const ni = vwEnsureNonIndexed(g);
+        if (hex != null) vwColorize(ni, hex);
+        return ni;
+      }
+
+      function vwMerge(list, withColors) {
+        if (!list || list.length === 0) return null;
+        let totalVerts = 0;
+        for (let i = 0; i < list.length; i++) {
+          totalVerts += list[i].attributes.position.count;
+        }
+        const pos = new Float32Array(totalVerts * 3);
+        const norm = new Float32Array(totalVerts * 3);
+        const uv = new Float32Array(totalVerts * 2);
+        const col = withColors ? new Float32Array(totalVerts * 3) : null;
+        let vOff = 0;
+        for (let i = 0; i < list.length; i++) {
+          const g = list[i];
+          const count = g.attributes.position.count;
+          pos.set(g.attributes.position.array, vOff * 3);
+          if (g.attributes.normal) {
+            norm.set(g.attributes.normal.array, vOff * 3);
+          }
+          if (g.attributes.uv) {
+            uv.set(g.attributes.uv.array, vOff * 2);
+          }
+          if (withColors) {
+            if (g.attributes.color) {
+              col.set(g.attributes.color.array, vOff * 3);
+            } else {
+              for (let k = 0; k < count * 3; k++) col[vOff * 3 + k] = 1.0;
+            }
+          }
+          vOff += count;
+          g.dispose();
+        }
+        const merged = new THREE.BufferGeometry();
+        merged.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        merged.setAttribute("normal", new THREE.BufferAttribute(norm, 3));
+        merged.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+        if (withColors) merged.setAttribute("color", new THREE.BufferAttribute(col, 3));
+        merged.computeBoundingSphere();
+        return merged;
+      }
+
+      function vwTransformPointsToLocal(pts, cx, cz, ry) {
+        const c = Math.cos(ry);
+        const s = Math.sin(ry);
+        const out = [];
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          out.push({
+            x: cx + p.x * c + p.z * s,
+            y: p.y,
+            z: cz - p.x * s + p.z * c,
+            color: p.color
+          });
+        }
+        return out;
+      }
+
+      function vwPushEdgeBoxNeon(neonList, w, h, d, x, y, z, ry, hex, t) {
+        const th = t || 0.42;
+        const local = [];
+        // Top and bottom bands
+        local.push(vwMakeSolidBox(w + th, th, th, 0, h * 0.5, d * 0.5, 0, hex));
+        local.push(vwMakeSolidBox(w + th, th, th, 0, h * 0.5, -d * 0.5, 0, hex));
+        local.push(vwMakeSolidBox(th, th, d + th, w * 0.5, h * 0.5, 0, 0, hex));
+        local.push(vwMakeSolidBox(th, th, d + th, -w * 0.5, h * 0.5, 0, 0, hex));
+        const g = vwMerge(local, true);
+        if (!g) return;
+        if (ry) g.rotateY(ry);
+        g.translate(x, y, z);
+        neonList.push(g);
+      }
+
+      // ================================================================
+      // C. PROCEDURAL HIGH-RES ARCHITECTURAL & VAPORWAVE TEXTURES
+      // ================================================================
+      function vwMakeFacadeSet(styleIdx, isNight) {
+        const W = 512, H = 512;
+        const dc = document.createElement("canvas");
+        dc.width = W; dc.height = H;
+        const d = dc.getContext("2d");
+
+        const ec = document.createElement("canvas");
+        ec.width = W; ec.height = H;
+        const e = ec.getContext("2d");
+
+        const basePalettes = isNight
+          ? [
+              ["#0e0924", "#1b1140"],
+              ["#0a122e", "#171f4a"],
+              ["#190829", "#2a1242"],
+              ["#120e2e", "#251548"],
+              ["#0c1229", "#211044"],
+              ["#180833", "#2b0f4d"]
+            ]
+          : [
+              ["#25174b", "#4b2369"],
+              ["#1c2352", "#4b2a73"],
+              ["#361952", "#6e2973"],
+              ["#2c1f57", "#593078"],
+              ["#1f204e", "#63276d"],
+              ["#2d154a", "#662872"]
+            ];
+
+        const windowPalettes = isNight
+          ? [
+              ["#00f5ff", "#ff48c4", "#70d6ff", "#ffd166", "#b967ff"],
+              ["#00e5ff", "#5ce1e6", "#ff71ce", "#fff3b0"],
+              ["#ff2e97", "#ff9e44", "#00f0ff", "#e0aaff"],
+              ["#ffd166", "#ff71ce", "#05ffa1", "#72efdd"],
+              ["#01cdfe", "#b967ff", "#ff71ce", "#fffb96"],
+              ["#ff48c4", "#00f5ff", "#ffbe0b", "#c77dff"]
+            ]
+          : [
+              ["#ff9be0", "#7cf7ff", "#ffd29d", "#c99cff", "#ff5ec4"],
+              ["#8ef9ff", "#ffb8e0", "#ffe0a3", "#b8b5ff"],
+              ["#ff7ec7", "#ffb37b", "#64f4ff", "#ffe99e"],
+              ["#ffd89b", "#ff94d2", "#6ef7d2", "#bfa1ff"],
+              ["#75e8ff", "#ff8dd4", "#ffca94", "#d6a4ff"],
+              ["#ff82cf", "#72f7ff", "#ffe08c", "#c692ff"]
+            ];
+
+        const bp = basePalettes[styleIdx % basePalettes.length];
+        const wp = windowPalettes[styleIdx % windowPalettes.length];
+
+        // Wall gradient
+        const grad = d.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, bp[0]);
+        grad.addColorStop(0.55, bp[1]);
+        grad.addColorStop(1, isNight ? "#080418" : "#1f1038");
+        d.fillStyle = grad;
+        d.fillRect(0, 0, W, H);
+
+        e.fillStyle = "#000000";
+        e.fillRect(0, 0, W, H);
+
+        // Subtle architectural surface shading/ribs
+        d.fillStyle = "rgba(255,255,255,0.035)";
+        for (let x = 0; x < W; x += 64) {
+          d.fillRect(x, 0, 2, H);
+        }
+
+        const rng = (i, j) => vwHash(i + styleIdx * 17.3, j + (isNight ? 91.1 : 3.7), styleIdx + 1);
+
+        if (styleIdx === 0 || styleIdx === 4) {
+          // Curtain wall / mirror-chrome skyscraper
+          const cols = styleIdx === 0 ? 12 : 10;
+          const rows = styleIdx === 0 ? 24 : 20;
+          const cw = W / cols;
+          const rh = H / rows;
+          for (let r = 0; r < rows; r++) {
+            const mechFloor = r === 0 || r === Math.floor(rows * 0.5) || r === rows - 1;
+            const floorBias = rng(r, 99);
+            for (let c = 0; c < cols; c++) {
+              const x = c * cw + 3;
+              const y = r * rh + 3;
+              const ww = cw - 6;
+              const hh = rh - 6;
+              if (mechFloor) {
+                d.fillStyle = isNight ? "#0c0a20" : "#1e1238";
+                d.fillRect(x, y, ww, hh);
+                if (rng(c, r) > 0.72) {
+                  const col = wp[Math.floor(rng(c * 2, r) * wp.length)];
+                  e.fillStyle = col;
+                  e.globalAlpha = 0.25;
+                  e.fillRect(x, y + hh * 0.4, ww, 3);
+                  e.globalAlpha = 1;
+                }
+                continue;
+              }
+              const v = rng(c, r);
+              const litProb = isNight ? (floorBias > 0.65 ? 0.58 : 0.24) : (floorBias > 0.55 ? 0.52 : 0.28);
+              if (v < litProb) {
+                const col = wp[Math.floor(rng(c + 3, r * 1.7) * wp.length)];
+                const wg = d.createLinearGradient(x, y, x, y + hh);
+                wg.addColorStop(0, col);
+                wg.addColorStop(1, "rgba(255,255,255,0.2)");
+                d.fillStyle = wg;
+                d.fillRect(x, y, ww, hh);
+
+                const eg = e.createLinearGradient(x, y, x, y + hh);
+                eg.addColorStop(0, col);
+                eg.addColorStop(0.7, col);
+                eg.addColorStop(1, "#180828");
+                e.fillStyle = eg;
+                e.globalAlpha = isNight ? 0.65 + rng(c, r + 5) * 0.35 : 0.45 + rng(c, r + 5) * 0.35;
+                e.fillRect(x, y, ww, hh);
+                e.globalAlpha = 1;
+
+                // Subtle Venetian blind line on some lit suites
+                if (rng(c + 11, r + 21) > 0.55) {
+                  e.fillStyle = "rgba(0,0,0,0.45)";
+                  e.fillRect(x, y, ww, hh * 0.36);
+                }
+              } else {
+                // Dark reflective sunset-tinted glass pane
+                const rg = d.createLinearGradient(x, y, x + ww, y + hh);
+                rg.addColorStop(0, isNight ? "rgba(70, 50, 150, 0.32)" : "rgba(255, 110, 190, 0.28)");
+                rg.addColorStop(0.5, isNight ? "rgba(0, 160, 220, 0.14)" : "rgba(95, 220, 255, 0.18)");
+                rg.addColorStop(1, "rgba(10, 4, 28, 0.92)");
+                d.fillStyle = rg;
+                d.fillRect(x, y, ww, hh);
+              }
+            }
+          }
+        } else if (styleIdx === 1) {
+          // 80s Miami Horizontal Ribbon Window Tower
+          const rows = 18;
+          const rh = H / rows;
+          for (let r = 0; r < rows; r++) {
+            const y = r * rh;
+            // Thick concrete spandrel band
+            d.fillStyle = isNight ? "#1a1338" : "#442866";
+            d.fillRect(0, y, W, rh * 0.38);
+            d.fillStyle = "rgba(255,255,255,0.08)";
+            d.fillRect(0, y, W, 2);
+            // Continuous glass strip
+            const stripLit = rng(r, 42);
+            const segs = 16;
+            const sw = W / segs;
+            for (let s = 0; s < segs; s++) {
+              const x = s * sw + 1.5;
+              const wy = y + rh * 0.4;
+              const wh = rh * 0.56;
+              if (rng(s, r) < (stripLit > 0.45 ? 0.55 : 0.2)) {
+                const col = wp[Math.floor(rng(r + s * 0.3, s) * wp.length)];
+                d.fillStyle = col;
+                d.fillRect(x, wy, sw - 3, wh);
+                e.fillStyle = col;
+                e.globalAlpha = isNight ? 0.85 : 0.58;
+                e.fillRect(x, wy, sw - 3, wh);
+                e.globalAlpha = 1;
+              } else {
+                d.fillStyle = isNight ? "#0d122c" : "#252458";
+                d.fillRect(x, wy, sw - 3, wh);
+              }
+            }
+            // Occasional glowing full-floor neon accent strip
+            if (r % 6 === 3) {
+              const ac = wp[r % wp.length];
+              e.fillStyle = ac;
+              e.globalAlpha = isNight ? 0.9 : 0.65;
+              e.fillRect(0, y + 2, W, 3);
+              e.globalAlpha = 1;
+            }
+          }
+        } else if (styleIdx === 2) {
+          // Brutalist vertical fins + narrow glowing vertical slits
+          const cols = 16;
+          const cw = W / cols;
+          const rows = 26;
+          const rh = H / rows;
+          for (let c = 0; c < cols; c++) {
+            const x = c * cw;
+            d.fillStyle = c % 2 === 0 ? (isNight ? "#15102d" : "#3a2259") : (isNight ? "#0d0820" : "#261442");
+            d.fillRect(x, 0, cw * 0.46, H);
+            for (let r = 0; r < rows; r++) {
+              const y = r * rh + 2;
+              const lit = rng(c * 3, r) < (isNight ? 0.42 : 0.38);
+              if (lit) {
+                const col = wp[Math.floor(rng(c, r * 2) * wp.length)];
+                d.fillStyle = col;
+                d.fillRect(x + cw * 0.5, y, cw * 0.38, rh - 4);
+                e.fillStyle = col;
+                e.globalAlpha = isNight ? 0.88 : 0.55;
+                e.fillRect(x + cw * 0.5, y, cw * 0.38, rh - 4);
+                e.globalAlpha = 1;
+              }
+            }
+          }
+        } else if (styleIdx === 3) {
+          // Art-Deco piers & rose-gold / cyan arched bays
+          const cols = 8;
+          const cw = W / cols;
+          const rows = 16;
+          const rh = H / rows;
+          for (let c = 0; c < cols; c++) {
+            const x = c * cw;
+            d.fillStyle = isNight ? "#1f143c" : "#512d70";
+            d.fillRect(x, 0, 10, H);
+            d.fillStyle = "rgba(255,210,160,0.12)";
+            d.fillRect(x + 10, 0, 2, H);
+            for (let r = 0; r < rows; r++) {
+              const wx = x + 15;
+              const wy = r * rh + 5;
+              const ww = cw - 24;
+              const wh = rh - 9;
+              if (rng(c, r) < (isNight ? 0.48 : 0.42)) {
+                const col = wp[Math.floor(rng(c + 5, r + 9) * wp.length)];
+                d.fillStyle = col;
+                d.fillRect(wx, wy, ww, wh);
+                e.fillStyle = col;
+                e.globalAlpha = isNight ? 0.82 : 0.58;
+                e.fillRect(wx, wy, ww, wh);
+                e.globalAlpha = 1;
+              } else {
+                d.fillStyle = isNight ? "#0d0924" : "#24194a";
+                d.fillRect(wx, wy, ww, wh);
+              }
+            }
+          }
+        } else {
+          // Neo-District neon grid tower with bright accent horizontal bands
+          const cols = 10;
+          const rows = 20;
+          const cw = W / cols;
+          const rh = H / rows;
+          for (let r = 0; r < rows; r++) {
+            const isNeonBand = r === 4 || r === 11 || r === 17;
+            if (isNeonBand) {
+              const bc = wp[r % wp.length];
+              d.fillStyle = bc;
+              d.fillRect(0, r * rh + 4, W, rh - 8);
+              e.fillStyle = bc;
+              e.globalAlpha = isNight ? 0.96 : 0.78;
+              e.fillRect(0, r * rh + 5, W, rh - 10);
+              e.globalAlpha = 1;
+              continue;
+            }
+            for (let c = 0; c < cols; c++) {
+              const x = c * cw + 4;
+              const y = r * rh + 4;
+              if (rng(c, r) < (isNight ? 0.44 : 0.36)) {
+                const col = wp[Math.floor(rng(c + 7, r) * wp.length)];
+                d.fillStyle = col;
+                d.fillRect(x, y, cw - 8, rh - 8);
+                e.fillStyle = col;
+                e.globalAlpha = isNight ? 0.85 : 0.56;
+                e.fillRect(x, y, cw - 8, rh - 8);
+                e.globalAlpha = 1;
+              } else {
+                d.fillStyle = isNight ? "#0f0a2a" : "#24184a";
+                d.fillRect(x, y, cw - 8, rh - 8);
+              }
+            }
+          }
+        }
+
+        // Subtle diagonal sunset glass reflection sheen across facade
+        const sheen = d.createLinearGradient(0, 0, W, H);
+        sheen.addColorStop(0.0, "rgba(0,0,0,0)");
+        sheen.addColorStop(0.45, isNight ? "rgba(0, 220, 255, 0.08)" : "rgba(255, 130, 210, 0.14)");
+        sheen.addColorStop(0.55, isNight ? "rgba(255, 60, 180, 0.08)" : "rgba(100, 240, 255, 0.12)");
+        sheen.addColorStop(1.0, "rgba(0,0,0,0)");
+        d.fillStyle = sheen;
+        d.fillRect(0, 0, W, H);
+
+        // Dark top-left corner reserved for rooftop UV patch
+        d.fillStyle = isNight ? "#0b071c" : "#1c1038";
+        d.fillRect(0, 0, 28, 28);
+        e.fillStyle = "#000000";
+        e.fillRect(0, 0, 28, 28);
+
+        const map = new THREE.CanvasTexture(dc);
+        map.wrapS = THREE.RepeatWrapping;
+        map.wrapT = THREE.RepeatWrapping;
+        map.anisotropy = 4;
+
+        const emap = new THREE.CanvasTexture(ec);
+        emap.wrapS = THREE.RepeatWrapping;
+        emap.wrapT = THREE.RepeatWrapping;
+        emap.anisotropy = 4;
+
+        return { map, emap };
+      }
+
+      function vwMakeGroundTex(isNight) {
+        const S = 512;
+        const c = document.createElement("canvas");
+        c.width = S; c.height = S;
+        const g = c.getContext("2d");
+        g.fillStyle = isNight ? "#0c0722" : "#1d0f3a";
+        g.fillRect(0, 0, S, S);
+
+        // Subtle tiled plaza blocks
+        g.strokeStyle = isNight ? "rgba(0, 240, 255, 0.18)" : "rgba(255, 72, 196, 0.22)";
+        g.lineWidth = 2;
+        for (let i = 0; i <= 8; i++) {
+          const p = i * (S / 8);
+          g.beginPath(); g.moveTo(p, 0); g.lineTo(p, S); g.stroke();
+          g.beginPath(); g.moveTo(0, p); g.lineTo(S, p); g.stroke();
+        }
+        // Brighter main grid border
+        g.strokeStyle = isNight ? "rgba(255, 46, 151, 0.42)" : "rgba(0, 240, 255, 0.34)";
+        g.lineWidth = 4;
+        for (let i = 0; i <= 2; i++) {
+          const p = i * (S / 2);
+          g.beginPath(); g.moveTo(p, 0); g.lineTo(p, S); g.stroke();
+          g.beginPath(); g.moveTo(0, p); g.lineTo(S, p); g.stroke();
+        }
+        // Pavement speckle
+        for (let i = 0; i < 220; i++) {
+          const x = vwHash(i, 1, isNight ? 2 : 1) * S;
+          const y = vwHash(i, 2, isNight ? 2 : 1) * S;
+          const sz = 2 + vwHash(i, 3, 1) * 5;
+          g.fillStyle = i % 3 === 0
+            ? (isNight ? "rgba(0,245,255,0.06)" : "rgba(255,113,206,0.08)")
+            : "rgba(255,255,255,0.03)";
+          g.fillRect(x, y, sz, sz);
+        }
+
+        const t = new THREE.CanvasTexture(c);
+        t.wrapS = THREE.RepeatWrapping;
+        t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(4, 4);
+        t.anisotropy = 4;
+        return t;
+      }
+
+      function vwMakeRoadTex(isNight) {
+        const S = 256;
+        const c = document.createElement("canvas");
+        c.width = S; c.height = S;
+        const g = c.getContext("2d");
+        g.fillStyle = isNight ? "#0d0a20" : "#18102d";
+        g.fillRect(0, 0, S, S);
+        // Subtle asphalt grain
+        for (let i = 0; i < 900; i++) {
+          const x = vwHash(i, 10, 4) * S;
+          const y = vwHash(i, 20, 4) * S;
+          g.fillStyle = i % 7 === 0 ? "rgba(0,245,255,0.05)" : (i % 5 === 0 ? "rgba(255,46,151,0.05)" : "rgba(255,255,255,0.03)");
+          g.fillRect(x, y, 2, 2);
+        }
+        // Subtle wet sheen tile seam
+        g.strokeStyle = isNight ? "rgba(0,245,255,0.09)" : "rgba(255,72,196,0.1)";
+        g.lineWidth = 2;
+        g.strokeRect(1, 1, S - 2, S - 2);
+        const t = new THREE.CanvasTexture(c);
+        t.wrapS = THREE.RepeatWrapping;
+        t.wrapT = THREE.RepeatWrapping;
+        t.anisotropy = 4;
+        return t;
+      }
+
+      function vwMakeLightSpotTex() {
+        const c = document.createElement("canvas");
+        c.width = 128; c.height = 128;
+        const g = c.getContext("2d");
+        const r = g.createRadialGradient(64, 64, 2, 64, 64, 64);
+        r.addColorStop(0, "rgba(255, 110, 210, 0.9)");
+        r.addColorStop(0.28, "rgba(180, 90, 255, 0.42)");
+        r.addColorStop(0.58, "rgba(0, 240, 255, 0.16)");
+        r.addColorStop(1, "rgba(0, 0, 0, 0)");
+        g.fillStyle = r;
+        g.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+      }
+
+      function vwMakeUnderglowTex(hexCss) {
+        const c = document.createElement("canvas");
+        c.width = 128; c.height = 128;
+        const g = c.getContext("2d");
+        const r = g.createRadialGradient(64, 64, 6, 64, 64, 62);
+        r.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+        r.addColorStop(0.35, "rgba(255, 255, 255, 0.5)");
+        r.addColorStop(0.7, "rgba(255, 255, 255, 0.12)");
+        r.addColorStop(1, "rgba(0, 0, 0, 0)");
+        g.fillStyle = r;
+        g.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+      }
+
+      function vwMakeBillboardTex() {
+        const W = 1024, H = 512;
+        const c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        const g = c.getContext("2d");
+
+        // Synthwave sky gradient
+        const bg = g.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, "#140635");
+        bg.addColorStop(0.5, "#6b157a");
+        bg.addColorStop(0.78, "#ff2e97");
+        bg.addColorStop(1, "#1e083c");
+        g.fillStyle = bg;
+        g.fillRect(0, 0, W, H);
+
+        // Striped retro sun
+        g.save();
+        g.beginPath();
+        g.arc(W * 0.5, H * 0.52, 165, 0, Math.PI * 2);
+        g.clip();
+        const sg = g.createLinearGradient(0, H * 0.52 - 165, 0, H * 0.52 + 165);
+        sg.addColorStop(0, "#fff7a8");
+        sg.addColorStop(0.45, "#ff8b3d");
+        sg.addColorStop(1, "#ff1d8e");
+        g.fillStyle = sg;
+        g.fillRect(W * 0.5 - 170, H * 0.52 - 170, 340, 340);
+        g.fillStyle = "#52126b";
+        for (let i = 0; i < 6; i++) {
+          const sy = H * 0.52 + 14 + i * 26;
+          g.fillRect(W * 0.5 - 180, sy, 360, 4 + i * 2.5);
+        }
+        g.restore();
+
+        // Perspective grid floor
+        g.fillStyle = "#160630";
+        g.fillRect(0, H * 0.68, W, H * 0.32);
+        g.strokeStyle = "rgba(0, 245, 255, 0.72)";
+        g.lineWidth = 2;
+        for (let i = -8; i <= 8; i++) {
+          g.beginPath();
+          g.moveTo(W * 0.5 + i * 32, H * 0.68);
+          g.lineTo(W * 0.5 + i * 165, H);
+          g.stroke();
+        }
+        for (let r = 0; r < 6; r++) {
+          const py = H * 0.68 + Math.pow(r / 5, 1.8) * (H * 0.32);
+          g.beginPath(); g.moveTo(0, py); g.lineTo(W, py); g.stroke();
+        }
+
+        // Palm silhouettes on left & right
+        g.fillStyle = "#110426";
+        [105, 919].forEach((px, idx) => {
+          const dir = idx === 0 ? 1 : -1;
+          g.beginPath();
+          g.moveTo(px - 18, H * 0.72);
+          g.quadraticCurveTo(px + dir * 32, H * 0.45, px + dir * 65, H * 0.28);
+          g.lineTo(px + dir * 82, H * 0.28);
+          g.quadraticCurveTo(px + dir * 48, H * 0.46, px + 18, H * 0.72);
+          g.closePath();
+          g.fill();
+          for (let f = -3; f <= 3; f++) {
+            const ang = f * 0.48 - 0.1;
+            const tx = px + dir * 72;
+            const ty = H * 0.28;
+            g.beginPath();
+            g.moveTo(tx, ty);
+            g.quadraticCurveTo(tx + Math.cos(ang) * 75 * dir, ty + Math.sin(ang) * 35 - 35, tx + Math.cos(ang) * 145 * dir, ty + Math.sin(ang) * 85 + 22);
+            g.quadraticCurveTo(tx + Math.cos(ang) * 75 * dir, ty + Math.sin(ang) * 35 - 12, tx, ty + 6);
+            g.fill();
+          }
+        });
+
+        // Glowing neon outer frame
+        g.strokeStyle = "#00f5ff";
+        g.lineWidth = 14;
+        g.shadowBlur = 24;
+        g.shadowColor = "#00f5ff";
+        g.strokeRect(20, 20, W - 40, H - 40);
+        g.strokeStyle = "#ff2e97";
+        g.lineWidth = 5;
+        g.shadowColor = "#ff2e97";
+        g.strokeRect(36, 36, W - 72, H - 72);
+
+        // Bold chrome title
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.font = 'italic 900 132px "Segoe UI", Impact, sans-serif';
+        g.shadowBlur = 32;
+        g.shadowColor = "#ff2e97";
+        const tg = g.createLinearGradient(0, 125, 0, 290);
+        tg.addColorStop(0, "#ffffff");
+        tg.addColorStop(0.45, "#a3f7ff");
+        tg.addColorStop(0.52, "#1c134a");
+        tg.addColorStop(0.76, "#ff71ce");
+        tg.addColorStop(1, "#ffffff");
+        g.fillStyle = tg;
+        g.fillText("ROADST3R", W * 0.5, 215);
+        g.shadowBlur = 0;
+        g.strokeStyle = "#ffffff";
+        g.lineWidth = 3;
+        g.strokeText("ROADST3R", W * 0.5, 215);
+
+        g.font = '700 44px "Segoe UI", sans-serif';
+        g.fillStyle = "#fff6a8";
+        g.shadowBlur = 18;
+        g.shadowColor = "#00f5ff";
+        g.fillText("NEO-SUNSET BLVD  //  1986", W * 0.5, 368);
+
+        // Subtle scanlines
+        g.shadowBlur = 0;
+        g.fillStyle = "rgba(0,0,0,0.12)";
+        for (let y = 0; y < H; y += 6) g.fillRect(0, y, W, 2);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.anisotropy = 4;
+        return tex;
+      }
+
+      function vwMakeNeonSignMat(spec) {
+        const W = 128, H = 384;
+        const c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        const g = c.getContext("2d");
+
+        g.fillStyle = spec.bg;
+        g.fillRect(0, 0, W, H);
+        g.strokeStyle = spec.border;
+        g.lineWidth = 8;
+        g.shadowBlur = 18;
+        g.shadowColor = spec.border;
+        g.strokeRect(8, 8, W - 16, H - 16);
+
+        g.fillStyle = spec.fg;
+        g.shadowColor = spec.fg;
+        g.shadowBlur = 22;
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+
+        const chars = spec.text.split("");
+        const fontSize = chars.length > 5 ? 44 : 58;
+        g.font = "900 " + fontSize + 'px "Segoe UI", sans-serif';
+        const step = 285 / Math.max(1, chars.length);
+        const startY = 58 + step * 0.5;
+        chars.forEach((ch, idx) => {
+          g.fillText(ch, W * 0.5, startY + idx * step);
+        });
+        g.font = '700 18px "Segoe UI", sans-serif';
+        g.fillStyle = "#ffffff";
+        g.shadowColor = spec.border;
+        g.shadowBlur = 12;
+        g.fillText(spec.sub, W * 0.5, H - 30);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.anisotropy = 4;
+        return new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
+      }
+
+      // Build shared texture/material banks
+      const vwFacadeSets = {
+        sunset: [0, 1, 2, 3, 4, 5].map((i) => vwMakeFacadeSet(i, false)),
+        night: [0, 1, 2, 3, 4, 5].map((i) => vwMakeFacadeSet(i, true))
+      };
+      const vwGroundTex = {
+        sunset: vwMakeGroundTex(false),
+        night: vwMakeGroundTex(true)
+      };
+      const vwRoadTex = {
+        sunset: vwMakeRoadTex(false),
+        night: vwMakeRoadTex(true)
+      };
+      const vwNeonSignMats = SIGN_SPECS.map((s) => vwMakeNeonSignMat(s));
+      const vwNeonSignGeo = new THREE.BoxGeometry(0.45, 22, 6.2);
+
+      const vwFacadeMats = [0, 1, 2, 3, 4, 5].map((i) => {
+        const set = vwFacadeSets.sunset[i];
+        return new THREE.MeshStandardMaterial({
+          map: set.map,
+          emissive: new THREE.Color(0xffffff),
+          emissiveMap: set.emap,
+          emissiveIntensity: VW_MODES.sunset.facadeEmissiveInt,
+          color: new THREE.Color(VW_MODES.sunset.facadeTint),
+          roughness: 0.24,
+          metalness: 0.55,
+          vertexColors: true
+        });
+      });
+
+      const vwRoofMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(VW_MODES.sunset.roofColor),
+        emissive: new THREE.Color(VW_MODES.sunset.roofEmissive),
+        roughness: 0.42,
+        metalness: 0.65,
+        vertexColors: true
+      });
+
+      const vwNeonMat = new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        color: 0xffffff
+      });
+
+      // Bollard roadside neon markers
+      const vwBollardGeo = new THREE.BoxGeometry(0.45, 1.35, 0.45);
+      vwBollardGeo.translate(0, 0.675, 0);
+      const vwBollardMatCyan = new THREE.MeshBasicMaterial({ color: 0x00f5ff });
+      const vwBollardMatPink = new THREE.MeshBasicMaterial({ color: 0xff2e97 });
+
+      // ================================================================
+      // D. CUSTOM GLSL SHADERS: SKY, SUN, INFINITE GRID, LAKES, BEACONS, SEARCHLIGHTS
+      // ================================================================
+      function vwCreateSkyDome() {
+        const m = vwMode();
+        const geo = new THREE.SphereGeometry(2650, 48, 32);
+        const mat = new THREE.ShaderMaterial({
+          side: THREE.BackSide,
+          depthWrite: false,
+          fog: false,
+          uniforms: {
+            uTime: { value: 0 },
+            uSunDir: { value: VW_SUN_DIR.clone() },
+            uPlanetDir: { value: VW_PLANET_DIR.clone() },
+            uTop: { value: new THREE.Color(m.skyTop) },
+            uUpper: { value: new THREE.Color(m.skyUpper) },
+            uMid: { value: new THREE.Color(m.skyMid) },
+            uHorizon: { value: new THREE.Color(m.skyHorizon) },
+            uGlow: { value: new THREE.Color(m.skyGlow) },
+            uSunTop: { value: new THREE.Color(m.sunTop) },
+            uSunMid: { value: new THREE.Color(m.sunMid) },
+            uSunBot: { value: new THREE.Color(m.sunBot) },
+            uCloudLit: { value: new THREE.Color(m.cloudLit) },
+            uCloudRim: { value: new THREE.Color(m.cloudRim) },
+            uStarVis: { value: m.starVis }
+          },
+          vertexShader: [
+            "varying vec3 vDir;",
+            "void main() {",
+            "  vDir = normalize(position);",
+            "  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+            "}"
+          ].join("\n"),
+          fragmentShader: [
+            "uniform float uTime;",
+            "uniform vec3 uSunDir;",
+            "uniform vec3 uPlanetDir;",
+            "uniform vec3 uTop;",
+            "uniform vec3 uUpper;",
+            "uniform vec3 uMid;",
+            "uniform vec3 uHorizon;",
+            "uniform vec3 uGlow;",
+            "uniform vec3 uSunTop;",
+            "uniform vec3 uSunMid;",
+            "uniform vec3 uSunBot;",
+            "uniform vec3 uCloudLit;",
+            "uniform vec3 uCloudRim;",
+            "uniform float uStarVis;",
+            "varying vec3 vDir;",
+
+            "float hash(vec2 p) {",
+            "  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);",
+            "}",
+            "float noise(vec2 p) {",
+            "  vec2 i = floor(p);",
+            "  vec2 f = fract(p);",
+            "  f = f * f * (3.0 - 2.0 * f);",
+            "  float a = hash(i);",
+            "  float b = hash(i + vec2(1.0, 0.0));",
+            "  float c = hash(i + vec2(0.0, 1.0));",
+            "  float d = hash(i + vec2(1.0, 1.0));",
+            "  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);",
+            "}",
+            "float fbm(vec2 p) {",
+            "  float v = 0.0; float a = 0.5;",
+            "  for (int i = 0; i < 4; i++) {",
+            "    v += a * noise(p); p *= 2.03; a *= 0.5;",
+            "  }",
+            "  return v;",
+            "}",
+
+            "void main() {",
+            "  vec3 dir = normalize(vDir);",
+            "  float h = clamp(dir.y, -0.25, 1.0);",
+            "  float ht = clamp(h, 0.0, 1.0);",
+
+            "  // Multi-band vaporwave twilight sky",
+            "  vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.16, ht));",
+            "  col = mix(col, uUpper, smoothstep(0.14, 0.42, ht));",
+            "  col = mix(col, uTop, smoothstep(0.38, 0.82, ht));",
+
+            "  // Low horizon atmospheric band",
+            "  float band = exp(-abs(h - 0.025) * 14.0);",
+            "  col += uGlow * band * 0.42;",
+
+            "  // Subtle aurora ribbons high across sky",
+            "  float aur = fbm(vec2(dir.x * 3.5 + uTime * 0.02, dir.z * 3.5 - uTime * 0.01));",
+            "  float aurMask = smoothstep(0.18, 0.42, ht) * (1.0 - smoothstep(0.55, 0.9, ht));",
+            "  col += mix(uCloudRim, uCloudLit, aur) * pow(max(0.0001, aur), 3.0) * aurMask * 0.34;",
+
+            "  // Crisp twinkling pastel stars",
+            "  if (h > 0.06) {",
+            "    vec2 sUv = dir.xz / (h + 0.18) * 135.0;",
+            "    vec2 sId = floor(sUv);",
+            "    vec2 sF = fract(sUv) - 0.5;",
+            "    float rnd = hash(sId);",
+            "    if (rnd > 0.955) {",
+            "      float twinkle = 0.55 + 0.45 * sin(uTime * (2.0 + rnd * 4.0) + rnd * 62.0);",
+            "      float sd = length(sF);",
+            "      float star = smoothstep(0.12, 0.01, sd) * twinkle * smoothstep(0.06, 0.28, h);",
+            "      vec3 sCol = mix(vec3(0.7, 0.95, 1.0), vec3(1.0, 0.72, 0.96), fract(rnd * 37.0));",
+            "      col += sCol * star * uStarVis * 1.15;",
+            "    }",
+            "  }",
+
+            "  // Iconic giant sliced retro vaporwave sun",
+            "  vec3 sunRight = normalize(cross(vec3(0.0, 1.0, 0.0), uSunDir));",
+            "  vec3 sunUp = cross(uSunDir, sunRight);",
+            "  float sDot = dot(dir, uSunDir);",
+            "  float sunR = 0.195;",
+            "  if (sDot > 0.0) {",
+            "    vec2 sp = vec2(dot(dir, sunRight), dot(dir, sunUp)) / max(0.001, sDot);",
+            "    float d = length(sp);",
+            "    // Wide solar corona glow",
+            "    float corona = exp(-d * 3.6) * 0.65 + exp(-d * 9.5) * 0.45;",
+            "    col += mix(uSunBot, uSunTop, clamp(0.45 + sp.y * 2.5, 0.0, 1.0)) * corona * 0.85;",
+
+            "    // Sharp sun disc with classic horizontal scan slices",
+            "    float disc = smoothstep(sunR, sunR - 0.004, d);",
+            "    if (disc > 0.0 && h > -0.02) {",
+            "      float sy = clamp((sp.y + sunR) / (2.0 * sunR), 0.0, 1.0);",
+            "      vec3 sGrad = mix(uSunBot, uSunMid, smoothstep(0.0, 0.52, sy));",
+            "      sGrad = mix(sGrad, uSunTop, smoothstep(0.46, 0.98, sy));",
+            "      float cut = 1.0;",
+            "      if (sy < 0.58) {",
+            "        float p = (0.58 - sy) * 12.2;",
+            "        float stripeW = mix(0.08, 0.56, clamp((0.58 - sy) / 0.58, 0.0, 1.0));",
+            "        float f = fract(p + uTime * 0.04);",
+            "        cut = smoothstep(stripeW, stripeW + 0.07, f);",
+            "      }",
+            "      col = mix(col, sGrad * 1.48, disc * cut);",
+            "    }",
+            "  }",
+
+            "  // Distant ringed synthwave planet on opposite (+Z) horizon",
+            "  float pDot = dot(dir, uPlanetDir);",
+            "  if (pDot > 0.0) {",
+            "    vec3 pRight = normalize(cross(vec3(0.0, 1.0, 0.0), uPlanetDir));",
+            "    vec3 pUp = cross(uPlanetDir, pRight);",
+            "    vec2 pp = vec2(dot(dir, pRight), dot(dir, pUp)) / max(0.001, pDot);",
+            "    float pd = length(pp);",
+            "    // Tilted rings",
+            "    vec2 rp = vec2(pp.x * 0.92 - pp.y * 0.39, (pp.x * 0.39 + pp.y * 0.92) * 3.8);",
+            "    float rd = length(rp);",
+            "    float ringMask = smoothstep(0.115, 0.125, rd) * (1.0 - smoothstep(0.20, 0.21, rd));",
+            "    float ringBand = 0.55 + 0.45 * sin(rd * 190.0);",
+            "    float planetBehind = step(0.085, pd) + step(0.0, rp.y);",
+            "    if (ringMask > 0.0 && planetBehind > 0.0) {",
+            "      col = mix(col, mix(uCloudRim, uCloudLit, 0.5) * ringBand, ringMask * 0.62);",
+            "    }",
+            "    if (pd < 0.086) {",
+            "      float pz = sqrt(max(0.0, 0.086 * 0.086 - pd * pd));",
+            "      vec3 pn = normalize(vec3(pp, pz));",
+            "      float rim = pow(max(0.0001, 1.0 - max(0.0, pn.z)), 2.5);",
+            "      float shade = smoothstep(-0.3, 0.7, dot(pn, normalize(vec3(0.6, 0.4, 0.5))));",
+            "      float stripes = 0.8 + 0.2 * sin(pp.y * 120.0);",
+            "      vec3 pCol = mix(uUpper * 0.5, uSunMid * stripes, shade) + uCloudRim * rim * 0.9;",
+            "      col = mix(col, pCol, smoothstep(0.086, 0.082, pd));",
+            "    }",
+            "  }",
+
+            "  // Sculpted iridescent synth clouds",
+            "  if (h > 0.015) {",
+            "    vec2 cUv = dir.xz / (h + 0.11) * 1.15 + vec2(uTime * 0.012, uTime * 0.004);",
+            "    float n = fbm(cUv);",
+            "    float n2 = fbm(cUv * 1.9 - vec2(uTime * 0.008, 0.0));",
+            "    float cMask = smoothstep(0.50, 0.76, n * 0.7 + n2 * 0.3) * smoothstep(0.015, 0.13, h) * (1.0 - smoothstep(0.46, 0.82, h));",
+            "    float sunSide = pow(max(0.0001, dot(dir, uSunDir)), 2.5);",
+            "    vec3 cCol = mix(uUpper * 0.7, uCloudLit, 0.45 + 0.55 * n2);",
+            "    cCol += uCloudRim * (1.0 - smoothstep(0.52, 0.70, n)) * 0.55;",
+            "    cCol += uSunMid * sunSide * 0.48;",
+            "    col = mix(col, cCol, cMask * 0.62);",
+            "  }",
+
+            "  // Lower hemisphere mist match",
+            "  col = mix(col, uHorizon * 0.45 + uTop * 0.55, smoothstep(0.0, -0.14, h));",
+            "  gl_FragColor = vec4(col, 1.0);",
+            "}"
+          ].join("\n")
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.frustumCulled = false;
+        mesh.renderOrder = -100;
+        mesh.raycast = function () {};
+        scene.add(mesh);
+        return mesh;
+      }
+
+      function vwCreateInfiniteGrid() {
+        const m = vwMode();
+        const geo = new THREE.PlaneGeometry(5200, 5200);
+        geo.rotateX(-Math.PI * 0.5);
+        const mat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          fog: false,
+          uniforms: {
+            uTime: { value: 0 },
+            uCamPos: { value: new THREE.Vector3() },
+            uColorA: { value: new THREE.Color(m.gridColorA) },
+            uColorB: { value: new THREE.Color(m.gridColorB) },
+            uBg: { value: new THREE.Color(m.gridBg) },
+            uFogColor: { value: new THREE.Color(m.fogColor) },
+            uFogDensity: { value: m.fogDensity },
+            uOpacity: { value: m.gridOpacity }
+          },
+          vertexShader: [
+            "varying vec3 vWorldPos;",
+            "void main() {",
+            "  vec4 wp = modelMatrix * vec4(position, 1.0);",
+            "  vWorldPos = wp.xyz;",
+            "  gl_Position = projectionMatrix * viewMatrix * wp;",
+            "}"
+          ].join("\n"),
+          fragmentShader: [
+            "uniform float uTime;",
+            "uniform vec3 uCamPos;",
+            "uniform vec3 uColorA;",
+            "uniform vec3 uColorB;",
+            "uniform vec3 uBg;",
+            "uniform vec3 uFogColor;",
+            "uniform float uFogDensity;",
+            "uniform float uOpacity;",
+            "varying vec3 vWorldPos;",
+
+            "float gridLine(vec2 p, float scale, float thickness) {",
+            "  vec2 coord = p / scale;",
+            "  vec2 g = abs(fract(coord - 0.5) - 0.5) / max(fwidth(coord), vec2(0.0001));",
+            "  float line = min(g.x, g.y);",
+            "  return 1.0 - min(line / thickness, 1.0);",
+            "}",
+
+            "void main() {",
+            "  float dist = length(vWorldPos.xz - uCamPos.xz);",
+            "  float fogD = dist * uFogDensity * 0.92;",
+            "  float fade = exp(-(fogD * fogD));",
+            "  float gMajor = gridLine(vWorldPos.xz, 50.0, 2.1);",
+            "  float gMinor = gridLine(vWorldPos.xz, 12.5, 1.2) * 0.4;",
+            "  float pulse = 0.72 + 0.28 * sin(uTime * 1.4 + vWorldPos.z * 0.01);",
+            "  vec3 col = uBg + uColorA * gMajor * 1.4 * pulse + uColorB * gMinor * 0.9;",
+            "  col = mix(uFogColor, col, fade);",
+            "  float alpha = clamp((1.0 - smoothstep(1450.0, 2500.0, dist)) * uOpacity, 0.0, 1.0);",
+            "  gl_FragColor = vec4(col, alpha);",
+            "}"
+          ].join("\n"),
+          extensions: { derivatives: true }
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.y = -0.35;
+        mesh.frustumCulled = false;
+        mesh.renderOrder = -2;
+        mesh.raycast = function () {};
+        scene.add(mesh);
+        return mesh;
+      }
+
+      function vwCreateLakeMaterial() {
+        const m = vwMode();
+        return new THREE.ShaderMaterial({
+          transparent: true,
+          uniforms: {
+            uTime: { value: 0 },
+            uSunDir: { value: VW_SUN_DIR.clone() },
+            uDeep: { value: new THREE.Color(m.waterDeep) },
+            uMid: { value: new THREE.Color(m.waterMid) },
+            uReflect: { value: new THREE.Color(m.waterReflect) },
+            uHighlight: { value: new THREE.Color(m.waterHighlight) },
+            uFogColor: { value: new THREE.Color(m.fogColor) },
+            uFogDensity: { value: m.fogDensity }
+          },
+          vertexShader: [
+            "varying vec3 vWorldPos;",
+            "void main() {",
+            "  vec4 wp = modelMatrix * instanceMatrix * vec4(position, 1.0);",
+            "  vWorldPos = wp.xyz;",
+            "  gl_Position = projectionMatrix * viewMatrix * wp;",
+            "}"
+          ].join("\n"),
+          fragmentShader: [
+            "uniform float uTime;",
+            "uniform vec3 uSunDir;",
+            "uniform vec3 uDeep;",
+            "uniform vec3 uMid;",
+            "uniform vec3 uReflect;",
+            "uniform vec3 uHighlight;",
+            "uniform vec3 uFogColor;",
+            "uniform float uFogDensity;",
+            "varying vec3 vWorldPos;",
+            "void main() {",
+            "  vec3 V = normalize(cameraPosition - vWorldPos);",
+            "  float dist = length(cameraPosition - vWorldPos);",
+            "  float w1 = sin(vWorldPos.x * 0.28 + uTime * 2.2) * cos(vWorldPos.z * 0.22 - uTime * 1.4);",
+            "  float w2 = sin((vWorldPos.x + vWorldPos.z) * 0.16 + uTime * 1.8);",
+            "  vec3 N = normalize(vec3(w1 * 0.08, 1.0, w2 * 0.08));",
+            "  float fres = pow(max(0.0001, 1.0 - max(0.0, dot(N, V))), 2.2);",
+            "  vec3 R = reflect(-V, N);",
+            "  float sunSpec = pow(max(0.0001, dot(R, normalize(uSunDir))), 22.0);",
+            "  float stripe = step(0.25, fract(vWorldPos.z * 0.12 + uTime * 0.35)) * 0.18;",
+            "  vec3 col = mix(uDeep, uMid, clamp(w2 * 0.5 + 0.5, 0.0, 1.0));",
+            "  col = mix(col, uReflect, clamp(fres * 0.95 + stripe, 0.0, 1.0));",
+            "  col += uHighlight * sunSpec * 1.65;",
+            "  // Subtle holographic synth wave line",
+            "  float g = smoothstep(0.92, 1.0, abs(sin(vWorldPos.x * 0.314))) + smoothstep(0.92, 1.0, abs(sin(vWorldPos.z * 0.314)));",
+            "  col += uReflect * g * 0.14;",
+            "  float fogD = dist * uFogDensity;",
+            "  float fogF = 1.0 - exp(-(fogD * fogD));",
+            "  col = mix(col, uFogColor, clamp(fogF, 0.0, 1.0));",
+            "  gl_FragColor = vec4(col, 0.92);",
+            "}"
+          ].join("\n")
+        });
+      }
+
+      // Dynamic pulsing beacons across all chunks/skyline (manual exp2 fog for universal safety)
+      const vwBeaconMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        fog: false,
+        uniforms: {
+          uTime: { value: 0 },
+          uScale: { value: 1850.0 },
+          fogColor: { value: new THREE.Color(VW_MODES.sunset.fogColor) },
+          fogDensity: { value: VW_MODES.sunset.fogDensity }
+        },
+        vertexShader: [
+          "attribute vec3 aColor;",
+          "attribute float aPhase;",
+          "uniform float uTime;",
+          "uniform float uScale;",
+          "varying vec3 vColor;",
+          "varying float vBlink;",
+          "varying float vDist;",
+          "void main() {",
+          "  vColor = aColor;",
+          "  float wave = sin(uTime * 3.1 + aPhase);",
+          "  vBlink = smoothstep(-0.15, 0.85, wave);",
+          "  vec4 mv = modelViewMatrix * vec4(position, 1.0);",
+          "  vDist = -mv.z;",
+          "  gl_PointSize = clamp((uScale / max(15.0, -mv.z)) * (0.65 + 0.55 * vBlink), 2.5, 22.0);",
+          "  gl_Position = projectionMatrix * mv;",
+          "}"
+        ].join("\n"),
+        fragmentShader: [
+          "varying vec3 vColor;",
+          "varying float vBlink;",
+          "varying float vDist;",
+          "uniform vec3 fogColor;",
+          "uniform float fogDensity;",
+          "void main() {",
+          "  vec2 uv = gl_PointCoord - 0.5;",
+          "  float d = length(uv);",
+          "  if (d > 0.5) discard;",
+          "  float core = smoothstep(0.5, 0.0, d);",
+          "  float glow = pow(max(0.0001, core), 2.1);",
+          "  float fd = vDist * fogDensity * 0.72;",
+          "  float fogF = exp(-(fd * fd));",
+          "  vec3 col = vColor * (0.7 + 1.5 * vBlink) * fogF;",
+          "  gl_FragColor = vec4(col, glow * (0.28 + 0.72 * vBlink) * fogF);",
+          "}"
+        ].join("\n")
+      });
+
+      function vwBuildBeacons(pts) {
+        if (!pts || !pts.length) return null;
+        const pos = new Float32Array(pts.length * 3);
+        const col = new Float32Array(pts.length * 3);
+        const phase = new Float32Array(pts.length);
+        for (let i = 0; i < pts.length; i++) {
+          pos[i * 3] = pts[i].x;
+          pos[i * 3 + 1] = pts[i].y;
+          pos[i * 3 + 2] = pts[i].z;
+          _tmpColor.setHex(pts[i].color);
+          col[i * 3] = _tmpColor.r;
+          col[i * 3 + 1] = _tmpColor.g;
+          col[i * 3 + 2] = _tmpColor.b;
+          phase[i] = vwHash(pts[i].x, pts[i].z, i) * Math.PI * 2;
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute("aColor", new THREE.BufferAttribute(col, 3));
+        geo.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
+        const points = new THREE.Points(geo, vwBeaconMat);
+        points.frustumCulled = false;
+        points.raycast = function () {};
+        return points;
+      }
+
+      // Sweeping vaporwave sky searchlights encircling the megacity
+      const vwSearchlights = [];
+      function vwCreateSearchlights() {
+        const group = new THREE.Group();
+        const beamGeo = new THREE.CylinderGeometry(18, 2.5, 580, 12, 1, true);
+        beamGeo.translate(0, 290, 0);
+        const m = vwMode();
+        const colors = [0x00f5ff, 0xff2e97, 0xb967ff, 0xffb37b];
+        for (let i = 0; i < 10; i++) {
+          const ang = (i / 10) * Math.PI * 2 + 0.18;
+          const rad = 520 + (i % 3) * 180;
+          const mat = new THREE.ShaderMaterial({
+            transparent: true,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending,
+            fog: false,
+            uniforms: {
+              uColor: { value: new THREE.Color(colors[i % colors.length]) },
+              uOpacity: { value: m.searchlightOpacity }
+            },
+            vertexShader: [
+              "varying vec2 vUv;",
+              "void main() {",
+              "  vUv = uv;",
+              "  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+              "}"
+            ].join("\n"),
+            fragmentShader: [
+              "uniform vec3 uColor;",
+              "uniform float uOpacity;",
+              "varying vec2 vUv;",
+              "void main() {",
+              "  float fadeY = pow(max(0.0001, 1.0 - vUv.y), 1.8) * smoothstep(0.0, 0.08, vUv.y);",
+              "  gl_FragColor = vec4(uColor * fadeY, fadeY * uOpacity);",
+              "}"
+            ].join("\n")
+          });
+          const beam = new THREE.Mesh(beamGeo, mat);
+          beam.position.set(Math.cos(ang) * rad, 45, Math.sin(ang) * rad);
+          beam.raycast = function () {};
+          beam.userData = { baseAng: ang, speed: 0.25 + (i % 4) * 0.08, phase: i * 1.1 };
+          group.add(beam);
+          vwSearchlights.push(beam);
+        }
+        scene.add(group);
+        return group;
+      }
+
+      // Upgrade snow particles into glowing drifting vaporwave neon embers / synth dust
+      function vwUpgradeSnow() {
+        if (!snowSystem || !snowSystem.material) return;
+        snowSystem.material.fragmentShader = [
+          "uniform float uTime;",
+          "varying float vColorId;",
+          "void main() {",
+          "  vec2 c = gl_PointCoord - vec2(0.5);",
+          "  float d = length(c);",
+          "  if (d > 0.5) discard;",
+          "  float core = smoothstep(0.5, 0.0, d);",
+          "  vec3 colA = vec3(0.0, 0.96, 1.0);",
+          "  vec3 colB = vec3(1.0, 0.22, 0.68);",
+          "  vec3 colC = vec3(1.0, 0.85, 0.55);",
+          "  vec3 col = vColorId < 0.33 ? colA : (vColorId < 0.66 ? colB : colC);",
+          "  gl_FragColor = vec4(col * 1.25, pow(max(0.0001, core), 1.8) * 0.72);",
+          "}"
+        ].join("\n");
+        snowSystem.material.vertexShader = [
+          "uniform float uTime;",
+          "uniform vec3 uPlayerPos;",
+          "uniform vec3 uRange;",
+          "attribute vec3 velocity;",
+          "varying float vColorId;",
+          "void main() {",
+          "  vColorId = fract(sin(dot(position.xz, vec2(12.9898, 78.233))) * 43758.5453);",
+          "  vec3 drift = vec3(sin(uTime * 0.7 + position.y) * 3.0, velocity.y * 0.28 * uTime, cos(uTime * 0.6 + position.x) * 3.0);",
+          "  vec3 movedPos = position + vec3(velocity.x * 0.45 * uTime, 0.0, velocity.z * 0.45 * uTime) + drift;",
+          "  vec3 relPos = movedPos - uPlayerPos;",
+          "  vec3 halfRange = uRange * 0.5;",
+          "  vec3 wrapped = mod(relPos + halfRange, uRange);",
+          "  vec3 localPos = wrapped - halfRange;",
+          "  localPos.y = abs(localPos.y) * 0.9 + 2.0;",
+          "  vec3 finalPos = uPlayerPos + localPos;",
+          "  vec4 mvPosition = modelViewMatrix * vec4(finalPos, 1.0);",
+          "  gl_PointSize = clamp(210.0 / max(8.0, -mvPosition.z), 1.5, 11.0);",
+          "  gl_Position = projectionMatrix * mvPosition;",
+          "}"
+        ].join("\n");
+        snowSystem.material.needsUpdate = true;
+      }
+
+      // ================================================================
+      // E. STYLIZED VAPORWAVE PALM TREES
+      // ================================================================
+      function vwCreatePalmTreeGeometries() {
+        const trunks = [];
+        const fronds = [];
+        const segs = 9;
+        let cx = 0, cy = 0, cz = 0;
+        const lean = 0.42;
+        for (let i = 0; i < segs; i++) {
+          const t = i / (segs - 1);
+          const h = 2.4;
+          const rBot = 0.85 - t * 0.34;
+          const rTop = 0.76 - t * 0.3;
+          const seg = vwEnsureNonIndexed(new THREE.CylinderGeometry(rTop, rBot, h, 7));
+          const ang = (t * 0.32) + 0.04;
+          seg.rotateZ(-ang);
+          seg.translate(cx + Math.sin(ang) * h * 0.4, cy + h * 0.48, cz);
+          const shade = i % 2 === 0 ? 0x3b1a5e : 0x56247c;
+          vwColorize(seg, shade);
+          trunks.push(seg);
+          cx += Math.sin(ang) * h * 0.85;
+          cy += Math.cos(ang) * h * 0.92;
+          cz += Math.sin(t * 2.0) * lean * 0.25;
+        }
+        // Layered arched palm fronds
+        const frondCount = 9;
+        for (let i = 0; i < frondCount; i++) {
+          const yaw = (i / frondCount) * Math.PI * 2;
+          const droop = i % 2 === 0 ? 0.12 : 0.42;
+          const len = i % 2 === 0 ? 8.2 : 6.8;
+          const segsF = 4;
+          let fx = 0, fy = 0;
+          for (let s = 0; s < segsF; s++) {
+            const st = s / segsF;
+            const segLen = len / segsF;
+            const wid = (1.0 - st * 0.72) * 1.9;
+            const blade = vwEnsureNonIndexed(new THREE.BoxGeometry(segLen * 1.08, 0.18, wid));
+            const pitch = droop - st * 1.15;
+            blade.rotateZ(pitch);
+            blade.translate(fx + Math.cos(pitch) * segLen * 0.5, fy + Math.sin(pitch) * segLen * 0.5, 0);
+            blade.rotateY(yaw);
+            blade.translate(cx, cy + 0.3, cz);
+            const colHex = st > 0.55 ? 0x00e5c8 : (i % 3 === 0 ? 0xff4ec7 : 0x05b5a8);
+            vwColorize(blade, colHex);
+            fronds.push(blade);
+            fx += Math.cos(pitch) * segLen;
+            fy += Math.sin(pitch) * segLen;
+          }
+        }
+        // Glowing tiny coconuts / neon collar ring
+        const collar = vwMakeRing(0.85, 0.16, 6, 12, cx, cy - 0.15, cz, Math.PI * 0.5, 0, 0xff2e97);
+        fronds.push(collar);
+
+        return {
+          trunk: vwMerge(trunks, true),
+          leaves: vwMerge(fronds, true)
+        };
+      }
+
+      // ================================================================
+      // F. SIX RICH MULTI-PART HIGHRISE ARCHETYPES
+      // ================================================================
+      function vwPickNeon(seed, offset) {
+        return NEON_PALETTE[Math.floor(vwHash(seed, offset || 7, 13) * NEON_PALETTE.length) % NEON_PALETTE.length];
+      }
+
+      function vwAppendHighrise(buckets, cx, cz, ry, baseW, baseD, totalH, archType, seed, detailLevel) {
+        // detailLevel: 2 = full inner playable city, 1 = streaming outer skyline
+        const texIdx = Math.floor(vwHash(seed, 1, 9) * vwFacadeMats.length) % vwFacadeMats.length;
+        const facadeArr = buckets.facades[texIdx];
+        const roofArr = buckets.roofs;
+        const neonArr = buckets.neons;
+        const beacons = buckets.beacons;
+        const signs = buckets.signs;
+
+        const neonA = vwPickNeon(seed, 2);
+        const neonB = vwPickNeon(seed, 5);
+        const tmpFac = [];
+        const tmpRoof = [];
+        const tmpNeon = [];
+        const localBeacons = [];
+
+        const podiumH = Math.min(totalH * 0.18, 12 + vwHash(seed, 3, 2) * 10);
+        const roofColor = 0x221640;
+
+        if (archType === 0) {
+          // 1. Art-Deco Setback Spire
+          tmpFac.push(vwMakeBox(baseW, podiumH, baseD, 0, podiumH * 0.5, 0, 0));
+          vwPushEdgeBoxNeon(tmpNeon, baseW + 0.3, 0.5, baseD + 0.3, 0, podiumH - 0.1, 0, 0, neonA, 0.48);
+          if (detailLevel >= 2) {
+            tmpRoof.push(vwMakeSolidBox(baseW + 1.4, 1.0, baseD + 1.4, 0, podiumH + 0.4, 0, 0, roofColor));
+          }
+          const t1W = baseW * 0.84, t1D = baseD * 0.84, t1H = totalH * 0.46;
+          tmpFac.push(vwMakeBox(t1W, t1H, t1D, 0, podiumH + t1H * 0.5, 0, 0));
+          const t2W = baseW * 0.64, t2D = baseD * 0.64, t2H = totalH * 0.24;
+          const y2 = podiumH + t1H;
+          tmpFac.push(vwMakeBox(t2W, t2H, t2D, 0, y2 + t2H * 0.5, 0, 0));
+          vwPushEdgeBoxNeon(tmpNeon, t1W + 0.2, 0.5, t1D + 0.2, 0, y2, 0, 0, neonB, 0.52);
+
+          const t3W = baseW * 0.42, t3D = baseD * 0.42, t3H = totalH * 0.14;
+          const y3 = y2 + t2H;
+          tmpFac.push(vwMakeBox(t3W, t3H, t3D, 0, y3 + t3H * 0.5, 0, 0));
+          vwPushEdgeBoxNeon(tmpNeon, t2W + 0.2, 0.5, t2D + 0.2, 0, y3, 0, 0, neonA, 0.52);
+
+          const yTop = y3 + t3H;
+          vwPushEdgeBoxNeon(tmpNeon, t3W + 0.3, 0.8, t3D + 0.3, 0, yTop, 0, 0, neonA, 0.68);
+          // Corner vertical neon strips
+          [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+            tmpNeon.push(vwMakeSolidBox(0.38, t1H, 0.38, sx * (t1W * 0.5 + 0.15), podiumH + t1H * 0.5, sz * (t1D * 0.5 + 0.15), 0, neonA));
+          });
+          // Stepped crown + tall spire
+          const crownH = 5 + totalH * 0.06;
+          tmpRoof.push(vwMakeCyl(t3W * 0.14, t3W * 0.42, crownH, 4, 0, yTop + crownH * 0.5, 0, Math.PI * 0.25, null, null, 0x2d1b54));
+          const spireH = 18 + totalH * 0.16;
+          tmpRoof.push(vwMakeCyl(0.18, 0.55, spireH, 6, 0, yTop + crownH + spireH * 0.5 - 1, 0, 0, null, null, 0x5c3e8c));
+          tmpNeon.push(vwMakeRing(t3W * 0.28, 0.32, 6, 12, 0, yTop + crownH * 0.65, 0, Math.PI * 0.5, 0, neonB));
+          localBeacons.push({ x: 0, y: yTop + crownH + spireH - 0.5, z: 0, color: 0xff2e97 });
+        } else if (archType === 1) {
+          // 2. Cyber-Brutalist Twin Tower with Elevated Glowing Skybridge
+          tmpFac.push(vwMakeBox(baseW, podiumH, baseD, 0, podiumH * 0.5, 0, 0));
+          vwPushEdgeBoxNeon(tmpNeon, baseW + 0.2, 0.55, baseD + 0.2, 0, podiumH, 0, 0, neonA, 0.52);
+
+          const twW = baseW * 0.37;
+          const twD = baseD * 0.78;
+          const gap = baseW * 0.2;
+          const hL = totalH * 0.86;
+          const hR = totalH * (0.7 + vwHash(seed, 9, 4) * 0.25);
+
+          tmpFac.push(vwMakeBox(twW, hL, twD, -gap - twW * 0.22, podiumH + hL * 0.5, 0, 0));
+          tmpFac.push(vwMakeBox(twW, hR, twD, gap + twW * 0.22, podiumH + hR * 0.5, 0, 0));
+
+          const oxL = -gap - twW * 0.22;
+          const oxR = gap + twW * 0.22;
+          // Illuminated skybridge spanning both towers
+          const bridgeY = podiumH + Math.min(hL, hR) * 0.62;
+          const bridgeW = Math.abs(oxR - oxL) - twW * 0.4 + 1.4;
+          tmpFac.push(vwMakeBox(bridgeW, 5.2, twD * 0.46, 0, bridgeY, 0, 0));
+          vwPushEdgeBoxNeon(tmpNeon, bridgeW + 0.4, 0.45, twD * 0.46 + 0.3, 0, bridgeY + 2.6, 0, 0, neonB, 0.48);
+          vwPushEdgeBoxNeon(tmpNeon, bridgeW + 0.4, 0.45, twD * 0.46 + 0.3, 0, bridgeY - 2.6, 0, 0, neonA, 0.48);
+
+          // Glowing roof rims + vertical spine strips
+          vwPushEdgeBoxNeon(tmpNeon, twW + 0.25, 0.6, twD + 0.25, oxL, podiumH + hL, 0, 0, neonA, 0.58);
+          vwPushEdgeBoxNeon(tmpNeon, twW + 0.25, 0.6, twD + 0.25, oxR, podiumH + hR, 0, 0, neonB, 0.58);
+          tmpNeon.push(vwMakeSolidBox(0.45, hL, 0.45, oxL, podiumH + hL * 0.5, twD * 0.5 + 0.16, 0, neonB));
+          tmpNeon.push(vwMakeSolidBox(0.45, hR, 0.45, oxR, podiumH + hR * 0.5, twD * 0.5 + 0.16, 0, neonA));
+
+          // Rooftop HVAC & twin antenna masts
+          tmpRoof.push(vwMakeSolidBox(twW * 0.55, 3.2, twD * 0.45, oxL, podiumH + hL + 1.6, 0, 0, roofColor));
+          tmpRoof.push(vwMakeSolidBox(twW * 0.5, 2.8, twD * 0.4, oxR, podiumH + hR + 1.4, 0, 0, roofColor));
+          tmpRoof.push(vwMakeCyl(0.16, 0.36, 18, 5, oxL, podiumH + hL + 10.5, 0, 0, null, null, 0x5c3e8c));
+          tmpRoof.push(vwMakeCyl(0.14, 0.32, 13, 5, oxR, podiumH + hR + 8.2, 0, 0, null, null, 0x5c3e8c));
+          localBeacons.push({ x: oxL, y: podiumH + hL + 20, z: 0, color: 0xff2e97 });
+          localBeacons.push({ x: oxR, y: podiumH + hR + 15, z: 0, color: 0x00f5ff });
+        } else if (archType === 2) {
+          // 3. Slanted Wedge Megatower (Miami Vice / Neo-Tokyo Blade)
+          tmpFac.push(vwMakeBox(baseW, podiumH, baseD, 0, podiumH * 0.5, 0, 0));
+          const shaftW = baseW * 0.86, shaftD = baseD * 0.84;
+          const shaftH = totalH * 0.68;
+          tmpFac.push(vwMakeBox(shaftW, shaftH, shaftD, 0, podiumH + shaftH * 0.5, 0, 0));
+          // Recessed mechanical mid-band
+          const midY = podiumH + shaftH * 0.56;
+          tmpRoof.push(vwMakeSolidBox(shaftW * 0.94, 4.0, shaftD * 0.94, 0, midY, 0, 0, roofColor));
+          vwPushEdgeBoxNeon(tmpNeon, shaftW + 0.35, 0.48, shaftD + 0.35, 0, midY + 2.0, 0, 0, neonB, 0.48);
+          vwPushEdgeBoxNeon(tmpNeon, shaftW + 0.35, 0.48, shaftD + 0.35, 0, midY - 2.0, 0, 0, neonA, 0.48);
+
+          // Sweeping slanted wedge roof
+          const wedgeH = totalH * 0.24;
+          const wY = podiumH + shaftH;
+          tmpFac.push(vwMakeWedgeRoof(shaftW, wedgeH, shaftD, 0, wY, 0, 0));
+          // Diagonal glowing neon tubes along the sloped roof! (peak sits at -shaftD/2 after rotateY(+90deg))
+          const slopeLen = Math.hypot(shaftD, wedgeH);
+          const slopeAng = Math.atan2(wedgeH, shaftD);
+          [-shaftW * 0.5 - 0.12, shaftW * 0.5 + 0.12].forEach((sx) => {
+            const bar = vwEnsureNonIndexed(new THREE.BoxGeometry(0.55, 0.55, slopeLen + 0.4));
+            bar.rotateX(slopeAng);
+            bar.translate(sx, wY + wedgeH * 0.5, 0);
+            vwColorize(bar, neonA);
+            tmpNeon.push(bar);
+          });
+          tmpNeon.push(vwMakeSolidBox(shaftW + 0.5, 0.65, 0.65, 0, wY + wedgeH, -shaftD * 0.5, 0, neonB));
+          // Tall vertical neon blade strips
+          tmpNeon.push(vwMakeSolidBox(0.45, shaftH + wedgeH * 0.85, 0.45, shaftW * 0.5 + 0.16, podiumH + shaftH * 0.5 + wedgeH * 0.35, -shaftD * 0.5 - 0.16, 0, neonA));
+          tmpNeon.push(vwMakeSolidBox(0.45, shaftH + wedgeH * 0.85, 0.45, -shaftW * 0.5 - 0.16, podiumH + shaftH * 0.5 + wedgeH * 0.35, -shaftD * 0.5 - 0.16, 0, neonA));
+          localBeacons.push({ x: 0, y: wY + wedgeH + 2.5, z: -shaftD * 0.45, color: 0x00f5ff });
+        } else if (archType === 3) {
+          // 4. Tiered Vaporwave Glass Ziggurat / Pyramid Crown
+          const tiers = 4;
+          let cy = 0;
+          for (let i = 0; i < tiers; i++) {
+            const f = 1.0 - i * 0.2;
+            const tw = baseW * f;
+            const td = baseD * f;
+            const th = (totalH * 0.84) * (i === 0 ? 0.32 : i === 1 ? 0.28 : i === 2 ? 0.22 : 0.18);
+            tmpFac.push(vwMakeBox(tw, th, td, 0, cy + th * 0.5, 0, 0));
+            const col = i % 2 === 0 ? neonA : neonB;
+            vwPushEdgeBoxNeon(tmpNeon, tw + 0.35, 0.58, td + 0.35, 0, cy + th, 0, 0, col, 0.58);
+            cy += th;
+          }
+          // Glowing pyramid cap
+          const pW = baseW * 0.34;
+          const pH = totalH * 0.18;
+          tmpRoof.push(vwMakeCyl(0.25, pW * 0.75, pH, 4, 0, cy + pH * 0.5, 0, Math.PI * 0.25, null, null, 0x3b1f6b));
+          tmpNeon.push(vwMakeRing(pW * 0.38, 0.34, 5, 12, 0, cy + pH * 0.4, 0, Math.PI * 0.5, 0, neonB));
+          localBeacons.push({ x: 0, y: cy + pH + 1.8, z: 0, color: 0xffd166 });
+        } else if (archType === 4) {
+          // 5. Octagonal Rotunda Skyscraper with Glowing Observation Halo
+          const rBase = Math.min(baseW, baseD) * 0.52;
+          tmpFac.push(vwMakeBox(baseW, podiumH * 0.85, baseD, 0, podiumH * 0.425, 0, 0));
+          vwPushEdgeBoxNeon(tmpNeon, baseW + 0.25, 0.5, baseD + 0.25, 0, podiumH * 0.85, 0, 0, neonB, 0.48);
+
+          const shaftH = totalH * 0.78;
+          const y0 = podiumH * 0.85;
+          tmpFac.push(vwMakeCyl(rBase * 0.78, rBase * 0.86, shaftH, 8, 0, y0 + shaftH * 0.5, 0, Math.PI / 8, 24, 44));
+          // Glowing horizontal observation rings
+          const ringCount = detailLevel >= 2 ? 4 : 2;
+          for (let i = 1; i <= ringCount; i++) {
+            const ryPos = y0 + (shaftH * i) / (ringCount + 0.2);
+            const rr = rBase * (0.86 - 0.08 * (i / ringCount)) + 0.45;
+            tmpNeon.push(vwMakeRing(rr, 0.36, 6, 16, 0, ryPos, 0, Math.PI * 0.5, 0, i % 2 === 0 ? neonA : neonB));
+          }
+          // Observation deck crown halo
+          const yTop = y0 + shaftH;
+          const deckH = 5.5;
+          tmpRoof.push(vwMakeCyl(rBase * 0.96, rBase * 0.72, deckH, 8, 0, yTop + deckH * 0.5, 0, Math.PI / 8, null, null, 0x26174a));
+          tmpNeon.push(vwMakeRing(rBase * 0.98, 0.48, 6, 16, 0, yTop + deckH * 0.78, 0, Math.PI * 0.5, 0, neonA));
+          const mastH = 16 + totalH * 0.14;
+          tmpRoof.push(vwMakeCyl(0.16, 0.55, mastH, 6, 0, yTop + deckH + mastH * 0.5, 0, 0, null, null, 0x5c3e8c));
+          localBeacons.push({ x: 0, y: yTop + deckH + mastH + 0.5, z: 0, color: 0x00f5ff });
+        } else {
+          // 6. Cantilevered Modernist Highrise with Glowing Helipad & Vertical Neon Blade
+          const coreW = baseW * 0.68, coreD = baseD * 0.68;
+          const coreH = totalH * 0.42;
+          tmpFac.push(vwMakeBox(coreW, coreH, coreD, -baseW * 0.08, coreH * 0.5, 0, 0));
+          vwPushEdgeBoxNeon(tmpNeon, coreW + 0.2, 0.5, coreD + 0.2, -baseW * 0.08, coreH, 0, 0, neonB, 0.48);
+
+          const upW = baseW * 0.96, upD = baseD * 0.86, upH = totalH * 0.52;
+          const upY = coreH;
+          tmpFac.push(vwMakeBox(upW, upH, upD, baseW * 0.06, upY + upH * 0.5, 0, 0));
+          vwPushEdgeBoxNeon(tmpNeon, upW + 0.3, 0.6, upD + 0.3, baseW * 0.06, upY + upH, 0, 0, neonA, 0.58);
+
+          // Corner vertical neon rail
+          tmpNeon.push(vwMakeSolidBox(0.45, upH + coreH * 0.3, 0.45, baseW * 0.54, upY + upH * 0.35, upD * 0.43 + 0.16, 0, neonA));
+          // Rooftop glowing helipad ring + mechanical penthouse
+          const topY = upY + upH;
+          tmpRoof.push(vwMakeSolidBox(upW * 0.38, 4.4, upD * 0.42, -upW * 0.22, topY + 2.2, -upD * 0.15, 0, roofColor));
+          tmpNeon.push(vwMakeRing(Math.min(upW, upD) * 0.22, 0.28, 5, 16, upW * 0.2, topY + 0.35, upD * 0.12, Math.PI * 0.5, 0, neonB));
+          tmpRoof.push(vwMakeCyl(0.15, 0.34, 15, 5, -upW * 0.22, topY + 11.5, -upD * 0.15, 0, null, null, 0x5c3e8c));
+          localBeacons.push({ x: -upW * 0.22, y: topY + 19.5, z: -upD * 0.15, color: 0xff2e97 });
+        }
+
+        // Transform local merged geometries into chunk/world space
+        const mFac = vwMerge(tmpFac, true);
+        if (mFac) {
+          if (ry) mFac.rotateY(ry);
+          mFac.translate(cx, 0, cz);
+          facadeArr.push(mFac);
+        }
+        const mRoof = vwMerge(tmpRoof, true);
+        if (mRoof) {
+          if (ry) mRoof.rotateY(ry);
+          mRoof.translate(cx, 0, cz);
+          roofArr.push(mRoof);
+        }
+        const mNeon = vwMerge(tmpNeon, true);
+        if (mNeon) {
+          if (ry) mNeon.rotateY(ry);
+          mNeon.translate(cx, 0, cz);
+          neonArr.push(mNeon);
+        }
+        if (localBeacons.length) {
+          const transformed = vwTransformPointsToLocal(localBeacons, cx, cz, ry);
+          for (let i = 0; i < transformed.length; i++) beacons.push(transformed[i]);
+        }
+
+        // Add iconic glowing vertical neon sign blades on select inner city highrises
+        if (detailLevel >= 2 && totalH > 55 && vwHash(seed, 44, 7) > 0.56) {
+          const side = vwHash(seed, 45, 7) > 0.5 ? 1 : -1;
+          const sx = side * (baseW * 0.5 + 3.4);
+          const sy = Math.min(totalH * 0.45, 34 + vwHash(seed, 46, 7) * 18);
+          const pt = vwTransformPointsToLocal([{ x: sx, y: sy, z: 0 }], cx, cz, ry)[0];
+          signs.push({
+            x: pt.x,
+            y: pt.y,
+            z: pt.z,
+            ry: ry,
+            matIdx: Math.floor(vwHash(seed, 47, 7) * vwNeonSignMats.length) % vwNeonSignMats.length
+          });
+        }
+      }
+
+      function vwCreateBuckets() {
+        return {
+          facades: [[], [], [], [], [], []],
+          roofs: [],
+          neons: [],
+          beacons: [],
+          signs: []
+        };
+      }
+
+      function vwAttachBucketsToGroup(group, buckets) {
+        for (let i = 0; i < 6; i++) {
+          const merged = vwMerge(buckets.facades[i], true);
+          if (!merged) continue;
+          const mesh = new THREE.Mesh(merged, vwFacadeMats[i]);
+          mesh.castShadow = false;
+          mesh.receiveShadow = true;
+          mesh.matrixAutoUpdate = false;
+          mesh.updateMatrix();
+          mesh.userData = { vwKind: "facade", idx: i };
+          group.add(mesh);
+        }
+        const mRoof = vwMerge(buckets.roofs, true);
+        if (mRoof) {
+          const rMesh = new THREE.Mesh(mRoof, vwRoofMat);
+          rMesh.matrixAutoUpdate = false;
+          rMesh.updateMatrix();
+          rMesh.userData = { vwKind: "roof" };
+          group.add(rMesh);
+        }
+        const mNeon = vwMerge(buckets.neons, true);
+        if (mNeon) {
+          const nMesh = new THREE.Mesh(mNeon, vwNeonMat);
+          nMesh.matrixAutoUpdate = false;
+          nMesh.updateMatrix();
+          nMesh.userData = { vwKind: "neon" };
+          group.add(nMesh);
+        }
+        const beaconPts = vwBuildBeacons(buckets.beacons);
+        if (beaconPts) {
+          beaconPts.userData = { vwKind: "beacons" };
+          group.add(beaconPts);
+        }
+        for (let i = 0; i < buckets.signs.length; i++) {
+          const s = buckets.signs[i];
+          const sm = new THREE.Mesh(vwNeonSignGeo, vwNeonSignMats[s.matIdx]);
+          sm.position.set(s.x, s.y, s.z);
+          sm.rotation.y = s.ry;
+          sm.matrixAutoUpdate = false;
+          sm.updateMatrix();
+          sm.raycast = function () {};
+          group.add(sm);
+        }
+      }
+
+      function vwDisposeGroupGeos(group) {
+        if (!group) return;
+        group.traverse((obj) => {
+          if (obj.geometry && obj.userData && obj.userData.vwKind) {
+            obj.geometry.dispose();
+          }
+        });
+      }
+
+      // Check building footprint doesn't overlap roads or lakes
+      function vwCanPlaceBuilding(wx, wz, hw, hd, ry) {
+        if (getRoadValue(wx, wz) < ROAD_CLEARANCE_CENTER || isLake(wx, wz)) return false;
+        const c = Math.cos(ry), s = Math.sin(ry);
+        const corners = [
+          [-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]
+        ];
+        for (let i = 0; i < 4; i++) {
+          const lx = corners[i][0], lz = corners[i][1];
+          const px = wx + lx * c + lz * s;
+          const pz = wz - lx * s + lz * c;
+          if (getRoadValue(px, pz) < ROAD_CLEARANCE_CORNER || isLake(px, pz)) return false;
+        }
+        return true;
+      }
+
+      // ================================================================
+      // G. UNIFIED SEAMLESS WORLD CHUNKS (ZERO INNER/OUTER SWAPPING!)
+      // Every chunk is built ONCE at +/- 900 units with final buildings,
+      // roads, lakes, ground, streetlights, billboards & instanced palms,
+      // and NEVER morphs or swaps as the player drives through it.
+      // ================================================================
+      const vwWorldChunks = new Map();
+      let vwLastSyncCx = 99999, vwLastSyncCz = 99999;
+      const _vwZeroMat = new THREE.Matrix4().makeScale(0, 0, 0);
+
+      const origToppleTree = toppleTree;
+      toppleTree = function (obs, chunk) {
+        if (obs.isFallen) return;
+        if (obs.isInstancedTree && chunk && chunk.treeTrunkMesh && chunk.treeLeavesMesh) {
+          obs.isFallen = true;
+          chunk.treeTrunkMesh.setMatrixAt(obs.instanceIndex, _vwZeroMat);
+          chunk.treeTrunkMesh.instanceMatrix.needsUpdate = true;
+          chunk.treeLeavesMesh.setMatrixAt(obs.instanceIndex, _vwZeroMat);
+          chunk.treeLeavesMesh.instanceMatrix.needsUpdate = true;
+          const tg = new THREE.Group();
+          tg.position.set(obs.x, 0, obs.z);
+          tg.rotation.y = obs.rotY || 0;
+          const sc = obs.scale || 1;
+          tg.scale.set(sc, sc, sc);
+          tg.add(
+            new THREE.Mesh(treeGeometries.trunk, treeTrunkMaterial),
+            new THREE.Mesh(treeGeometries.leaves, treeLeavesMaterial)
+          );
+          scene.add(tg);
+          addFallingObject(tg, obs.height);
+          return;
+        }
+        origToppleTree(obs, chunk);
+      };
+
+      // Lifecycle of chunk meshes is owned strictly by vwSyncWorldChunks()
+      disposeChunk = function () {};
+
+      function vwBuildWorldChunk(cx, cz) {
+        const key = cx + "," + cz;
+        if (vwWorldChunks.has(key)) return vwWorldChunks.get(key);
+
+        const group = new THREE.Group();
+        const wxBase = CHUNK_SZ * cx;
+        const wzBase = CHUNK_SZ * cz;
+        group.position.set(wxBase, 0, wzBase);
+
+        const gMesh = new THREE.Mesh(groundGeometry, groundMaterial);
+        gMesh.rotation.x = -Math.PI * 0.5;
+        gMesh.receiveShadow = true;
+        gMesh.frustumCulled = false;
+        group.add(gMesh);
+
+        const roadMats = [];
+        const lineMats = [];
+        const lakeMats = [];
+        const poleMats = [];
+        const baseMats = [];
+        const bulbMats = [];
+        const spotMats = [];
+        const bollardCyanMats = [];
+        const bollardPinkMats = [];
+        const billMats = [];
+        const postMats = [];
+        const treeMats = [];
+        const obstacles = [];
+        const roads = [];
+        const dummy = new THREE.Object3D();
+
+        for (let lx = -100; lx < 100; lx += 10) {
+          for (let lz = -100; lz < 100; lz += 10) {
+            const wx = wxBase + lx + 5;
+            const wz = wzBase + lz + 5;
+            const raw = getRawRoadValue(wx, wz);
+            const rv = Math.abs(raw);
+            if (rv < 0.25) {
+              dummy.position.set(lx + 5, 0.1, lz + 5);
+              dummy.rotation.set(-Math.PI * 0.5, 0, 0);
+              dummy.scale.set(1, 1, 1);
+              dummy.updateMatrix();
+              roadMats.push(dummy.matrix.clone());
+              roads.push({ x: wx, z: wz, laneDir: raw > 0, spawnable: rv > 0.05 && rv < 0.2 });
+
+              if (rv < 0.03) {
+                dummy.position.set(lx + 5, 0.15, lz + 5);
+                dummy.updateMatrix();
+                lineMats.push(dummy.matrix.clone());
+              }
+            } else if (isLake(wx, wz)) {
+              dummy.position.set(lx + 5, 0.03, lz + 5);
+              dummy.rotation.set(-Math.PI * 0.5, 0, 0);
+              dummy.scale.set(1, 1, 1);
+              dummy.updateMatrix();
+              lakeMats.push(dummy.matrix.clone());
+            } else {
+              const s1 = getRoadValue(wx + 10, wz);
+              const s2 = getRoadValue(wx - 10, wz);
+              const s3 = getRoadValue(wx, wz + 10);
+              const s4 = getRoadValue(wx, wz - 10);
+              const nearRoad = s1 < 0.25 || s2 < 0.25 || s3 < 0.25 || s4 < 0.25;
+              if (nearRoad) {
+                let ry = 0;
+                if (s1 < 0.25) ry = Math.PI * 0.5;
+                else if (s2 < 0.25) ry = -Math.PI * 0.5;
+                else if (s3 < 0.25) ry = 0;
+                else ry = Math.PI;
+
+                const px = lx + 5, pz = lz + 5;
+                if ((Math.abs(wx) + Math.abs(wz)) % 50 < 10) {
+                  dummy.position.set(px, 0, pz);
+                  dummy.rotation.set(0, ry, 0);
+                  dummy.scale.set(1, 1, 1);
+                  dummy.updateMatrix();
+                  poleMats.push(dummy.matrix.clone());
+                  baseMats.push(dummy.matrix.clone());
+
+                  dummy.position.set(px, 12.5, pz);
+                  dummy.rotation.set(0, 0, 0);
+                  dummy.updateMatrix();
+                  bulbMats.push(dummy.matrix.clone());
+
+                  dummy.position.set(px, 0.16, pz);
+                  dummy.rotation.set(-Math.PI * 0.5, 0, 0);
+                  dummy.updateMatrix();
+                  spotMats.push(dummy.matrix.clone());
+
+                  obstacles.push({
+                    x: wxBase + px,
+                    z: wzBase + pz,
+                    radiusSq: 1,
+                    isLightpost: true,
+                    height: 13,
+                    instanceIndex: poleMats.length - 1,
+                    rotY: ry
+                  });
+                } else if ((Math.abs(wx) + Math.abs(wz)) % 20 < 10) {
+                  dummy.position.set(px, 0.05, pz);
+                  dummy.rotation.set(0, ry, 0);
+                  dummy.scale.set(1, 1, 1);
+                  dummy.updateMatrix();
+                  if (((Math.floor(wx / 10) + Math.floor(wz / 10)) & 1) === 0) {
+                    bollardCyanMats.push(dummy.matrix.clone());
+                  } else {
+                    bollardPinkMats.push(dummy.matrix.clone());
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        if (roadMats.length) {
+          const rm = new THREE.InstancedMesh(roadTileGeometry, roadMaterial, roadMats.length);
+          rm.receiveShadow = true;
+          for (let i = 0; i < roadMats.length; i++) rm.setMatrixAt(i, roadMats[i]);
+          group.add(rm);
+        }
+        if (lineMats.length) {
+          const lm = new THREE.InstancedMesh(lineTileGeometry, lineMaterial, lineMats.length);
+          for (let i = 0; i < lineMats.length; i++) lm.setMatrixAt(i, lineMats[i]);
+          group.add(lm);
+        }
+        if (lakeMats.length) {
+          const lkm = new THREE.InstancedMesh(lakeTileGeometry, lakeMaterial, lakeMats.length);
+          for (let i = 0; i < lakeMats.length; i++) lkm.setMatrixAt(i, lakeMats[i]);
+          group.add(lkm);
+        }
+        let poleMesh, bulbMesh, armMesh, spotMesh;
+        if (poleMats.length) {
+          poleMesh = new THREE.InstancedMesh(poleGeometry, poleMaterial, poleMats.length);
+          for (let i = 0; i < poleMats.length; i++) poleMesh.setMatrixAt(i, poleMats[i]);
+          group.add(poleMesh);
+        }
+        if (bulbMats.length) {
+          bulbMesh = new THREE.InstancedMesh(lightBulbGeometry, lightBulbMaterial, bulbMats.length);
+          for (let i = 0; i < bulbMats.length; i++) bulbMesh.setMatrixAt(i, bulbMats[i]);
+          group.add(bulbMesh);
+        }
+        if (baseMats.length) {
+          armMesh = new THREE.InstancedMesh(poleBaseGeometry, poleMaterial, baseMats.length);
+          for (let i = 0; i < baseMats.length; i++) armMesh.setMatrixAt(i, baseMats[i]);
+          group.add(armMesh);
+        }
+        if (spotMats.length) {
+          spotMesh = new THREE.InstancedMesh(lightSpotGeometry, lightSpotMaterial, spotMats.length);
+          for (let i = 0; i < spotMats.length; i++) spotMesh.setMatrixAt(i, spotMats[i]);
+          group.add(spotMesh);
+        }
+        if (bollardCyanMats.length) {
+          const bc = new THREE.InstancedMesh(vwBollardGeo, vwBollardMatCyan, bollardCyanMats.length);
+          for (let i = 0; i < bollardCyanMats.length; i++) bc.setMatrixAt(i, bollardCyanMats[i]);
+          group.add(bc);
+        }
+        if (bollardPinkMats.length) {
+          const bp = new THREE.InstancedMesh(vwBollardGeo, vwBollardMatPink, bollardPinkMats.length);
+          for (let i = 0; i < bollardPinkMats.length; i++) bp.setMatrixAt(i, bollardPinkMats[i]);
+          group.add(bp);
+        }
+
+        // Single deterministic urban highrise layout — identical at every distance!
+        const buckets = vwCreateBuckets();
+        const placedBuildings = [];
+        const gridN = 5;
+        const cell = CHUNK_SZ / gridN;
+        for (let gx = 0; gx < gridN; gx++) {
+          for (let gz = 0; gz < gridN; gz++) {
+            const seed = vwHash(cx * 31 + gx, cz * 31 + gz, 101);
+            if (seed < 0.14) continue;
+            const jx = (vwHash(seed, gx, 1) - 0.5) * cell * 0.4;
+            const jz = (vwHash(seed, gz, 2) - 0.5) * cell * 0.4;
+            const lx = -100 + (gx + 0.5) * cell + jx;
+            const lz = -100 + (gz + 0.5) * cell + jz;
+            const wx = wxBase + lx;
+            const wz = wzBase + lz;
+
+            const w = 15 + vwHash(seed, 3, 5) * 15;
+            const d = 15 + vwHash(seed, 4, 5) * 15;
+            const hRand = vwHash(seed, 5, 5);
+            const h = hRand > 0.78 ? 128 + vwHash(seed, 6, 5) * 115 :
+                      hRand > 0.4 ? 76 + vwHash(seed, 6, 5) * 62 :
+                      42 + vwHash(seed, 6, 5) * 36;
+
+            const tangent = getRoadTangent(wx, wz);
+            const gridRot = vwHash(seed, 7, 5) > 0.55
+              ? Math.atan2(tangent.x, tangent.z)
+              : Math.floor(vwHash(seed, 8, 5) * 4) * (Math.PI * 0.5);
+
+            if (!vwCanPlaceBuilding(wx, wz, w * 0.55, d * 0.55, gridRot)) continue;
+
+            let overlap = false;
+            const minRad = Math.hypot(w, d) * 0.47;
+            for (let k = 0; k < placedBuildings.length; k++) {
+              const ob = placedBuildings[k];
+              const dx = lx - ob.lx, dz = lz - ob.lz;
+              if (dx * dx + dz * dz < (minRad + ob.r) * (minRad + ob.r)) {
+                overlap = true;
+                break;
+              }
+            }
+            if (overlap) continue;
+
+            const archType = Math.floor(vwHash(seed, 11, 5) * 6) % 6;
+            vwAppendHighrise(buckets, lx, lz, gridRot, w, d, h, archType, seed, 2);
+            placedBuildings.push({ lx, lz, r: minRad });
+            obstacles.push({
+              x: wx,
+              z: wz,
+              radiusSq: (Math.max(w, d) * 0.55) ** 2,
+              isBuilding: true,
+              rotation: gridRot,
+              height: h,
+              width: w,
+              depth: d
+            });
+          }
+        }
+        vwAttachBucketsToGroup(group, buckets);
+
+        // Vaporwave billboards flanking boulevards
+        let bSeed = pseudoRandom(cx + 10.5, cz + 20.7);
+        const bCount = bSeed > 0.45 ? 3 : 2;
+        for (let i = 0; i < bCount; i++) {
+          bSeed = pseudoRandom(bSeed, i + 50);
+          const lx = 150 * (pseudoRandom(1.5 * bSeed, i) - 0.5);
+          const lz = 150 * (pseudoRandom(2.5 * bSeed, i) - 0.5);
+          const wx = wxBase + lx, wz = wzBase + lz;
+          const rv = getRoadValue(wx, wz);
+          if (rv > 0.27 && rv < 0.42) {
+            const tan = getRoadTangent(wx, wz);
+            const ry = Math.atan2(tan.x, tan.z) + Math.PI * 0.5;
+            dummy.position.set(lx, 0, lz);
+            dummy.rotation.set(0, ry, 0);
+            dummy.scale.set(1, 1, 1);
+            dummy.updateMatrix();
+            billMats.push(dummy.matrix.clone());
+            const lIdx = billMats.length - 1;
+
+            const pOff = new THREE.Vector3(-3.5, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), ry);
+            dummy.position.set(lx + pOff.x, 0, lz + pOff.z);
+            dummy.updateMatrix();
+            postMats.push(dummy.matrix.clone());
+            const pOff2 = new THREE.Vector3(3.5, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), ry);
+            dummy.position.set(lx + pOff2.x, 0, lz + pOff2.z);
+            dummy.updateMatrix();
+            postMats.push(dummy.matrix.clone());
+
+            obstacles.push({
+              x: wx,
+              z: wz,
+              isBillboard: true,
+              rotation: ry,
+              height: 11,
+              width: 10,
+              depth: 1,
+              instanceIndex: lIdx,
+              postInstanceIndex: postMats.length - 2
+            });
+          }
+        }
+        let billboardMesh, billboardPostMesh;
+        if (billMats.length) {
+          billboardMesh = new THREE.InstancedMesh(billboardGeometry, billboardMaterial, billMats.length);
+          for (let i = 0; i < billMats.length; i++) billboardMesh.setMatrixAt(i, billMats[i]);
+          group.add(billboardMesh);
+          billboardPostMesh = new THREE.InstancedMesh(billboardPostGeometry, billboardPostMaterial, postMats.length);
+          for (let i = 0; i < postMats.length; i++) billboardPostMesh.setMatrixAt(i, postMats[i]);
+          group.add(billboardPostMesh);
+        }
+
+        // Instanced vaporwave palm trees (2 draw calls total per chunk!)
+        let tSeed = pseudoRandom(cx + 42.1, cz + 13.7);
+        const tCount = 12 + Math.floor(14 * tSeed);
+        for (let i = 0; i < tCount; i++) {
+          tSeed = pseudoRandom(tSeed, i + 200);
+          const lx = 186 * (pseudoRandom(1.7 * tSeed, i) - 0.5);
+          const lz = 186 * (pseudoRandom(1.9 * tSeed, i) - 0.5);
+          const wx = wxBase + lx, wz = wzBase + lz;
+          if (getRoadValue(wx, wz) < 0.27 || isLake(wx, wz)) continue;
+          let blocked = false;
+          for (let k = 0; k < obstacles.length; k++) {
+            const ob = obstacles[k];
+            const dx = wx - ob.x, dz = wz - ob.z;
+            const minR = (ob.isBuilding ? Math.sqrt(ob.radiusSq) + 3.5 : 5.5);
+            if (dx * dx + dz * dz < minR * minR) {
+              blocked = true;
+              break;
+            }
+          }
+          if (blocked) continue;
+          const sc = 0.78 + 0.58 * pseudoRandom(5 * tSeed, i);
+          const ry = pseudoRandom(7 * tSeed, i) * Math.PI * 2;
+          dummy.position.set(lx, 0, lz);
+          dummy.rotation.set(0, ry, 0);
+          dummy.scale.set(sc, sc, sc);
+          dummy.updateMatrix();
+          treeMats.push(dummy.matrix.clone());
+          obstacles.push({
+            x: wx,
+            z: wz,
+            radiusSq: 16,
+            isTree: true,
+            isInstancedTree: true,
+            instanceIndex: treeMats.length - 1,
+            rotY: ry,
+            scale: sc,
+            height: 22
+          });
+        }
+        let treeTrunkMesh, treeLeavesMesh;
+        if (treeMats.length) {
+          treeTrunkMesh = new THREE.InstancedMesh(treeGeometries.trunk, treeTrunkMaterial, treeMats.length);
+          treeLeavesMesh = new THREE.InstancedMesh(treeGeometries.leaves, treeLeavesMaterial, treeMats.length);
+          for (let i = 0; i < treeMats.length; i++) {
+            treeTrunkMesh.setMatrixAt(i, treeMats[i]);
+            treeLeavesMesh.setMatrixAt(i, treeMats[i]);
+          }
+          group.add(treeTrunkMesh, treeLeavesMesh);
+        }
+
+        scene.add(group);
+        const chunkObj = {
+          cx, cz,
+          mesh: group,
+          obstacles: obstacles,
+          roads: roads,
+          trafficSpawned: false,
+          poleMesh: poleMesh,
+          bulbMesh: bulbMesh,
+          armMesh: armMesh,
+          spotMesh: spotMesh,
+          billboardMesh: billboardMesh,
+          billboardPostMesh: billboardPostMesh,
+          treeTrunkMesh: treeTrunkMesh,
+          treeLeavesMesh: treeLeavesMesh
+        };
+        vwWorldChunks.set(key, chunkObj);
+        return chunkObj;
+      }
+
+      function vwSpawnTrafficForChunk(chunk) {
+        if (!chunk || chunk.trafficSpawned || !chunk.roads) return;
+        chunk.trafficSpawned = true;
+        for (let i = 0; i < chunk.roads.length && trafficVehicles.length < 28; i++) {
+          const r = chunk.roads[i];
+          if (r.spawnable && Math.random() < 0.008) {
+            spawnTrafficCar(r.x, 0.5, r.z, r.laneDir);
+          }
+        }
+      }
+
+      // Single unified sync function: zero gaps, zero swaps, hysteresis eviction
+      function vwSyncWorldChunks(forceAll) {
+        if (!player) return;
+        const p = getActivePosition();
+        const ccx = Math.floor(p.x / CHUNK_SZ + 0.5);
+        const ccz = Math.floor(p.z / CHUNK_SZ + 0.5);
+        const jumped = Math.abs(ccx - vwLastSyncCx) > 1 || Math.abs(ccz - vwLastSyncCz) > 1;
+        const immediate = !!forceAll || jumped;
+
+        // 1. Evict ONLY chunks well beyond the fog curtain (hysteresis radius WORLD_EVICT_DIST)
+        for (const [key, ch] of vwWorldChunks) {
+          if (Math.abs(ch.cx - ccx) > WORLD_EVICT_DIST || Math.abs(ch.cz - ccz) > WORLD_EVICT_DIST) {
+            vwDisposeGroupGeos(ch.mesh);
+            scene.remove(ch.mesh);
+            vwWorldChunks.delete(key);
+            activeChunks.delete(key);
+          }
+        }
+
+        // 2. Immediately ensure inner 3x3 collision chunks exist & sync activeChunks (0 frame delay!)
+        const activeKeys = new Set();
+        for (let dx = -1; dx <= 1; dx++) {
+          for (let dz = -1; dz <= 1; dz++) {
+            const cx = ccx + dx, cz = ccz + dz;
+            const key = cx + "," + cz;
+            activeKeys.add(key);
+            const ch = vwBuildWorldChunk(cx, cz);
+            if (!activeChunks.has(key)) {
+              activeChunks.set(key, ch);
+              vwSpawnTrafficForChunk(ch);
+            }
+          }
+        }
+        for (const [key] of activeChunks) {
+          if (!activeKeys.has(key)) activeChunks.delete(key);
+        }
+
+        // 3. Build missing chunks out to WORLD_BUILD_DIST (+/- 900 units)
+        // New boundary row enters at 800-1000m away behind fog and is built whole (no partial holes)
+        if (immediate || ccx !== vwLastSyncCx || ccz !== vwLastSyncCz) {
+          for (let dx = -WORLD_BUILD_DIST; dx <= WORLD_BUILD_DIST; dx++) {
+            for (let dz = -WORLD_BUILD_DIST; dz <= WORLD_BUILD_DIST; dz++) {
+              const cx = ccx + dx, cz = ccz + dz;
+              const key = cx + "," + cz;
+              if (!vwWorldChunks.has(key)) {
+                vwBuildWorldChunk(cx, cz);
+              }
+            }
+          }
+          vwLastSyncCx = ccx;
+          vwLastSyncCz = ccz;
+        }
+      }
+
+      createChunk = function (cx, cz) {
+        return vwBuildWorldChunk(cx, cz);
+      };
+      updateChunks = function () {
+        vwSyncWorldChunks(false);
+      };
+
+      // ================================================================
+      // I. COLOSSAL 360-DEGREE PANORAMIC SKYLINE RING & WIREFRAME MOUNTAINS
+      // ================================================================
+      let vwBackdropGroup = null;
+      let vwHorizonSilMat = null;
+      let vwMountainFillMat = null;
+      let vwMountainWireMat = null;
+      let vwMountainWireMatB = null;
+      const vwFloatingRings = [];
+
+      function vwCreatePanoramicBackdrop() {
+        const m = vwMode();
+        const group = new THREE.Group();
+        const silGeos = [];
+        const neonGeos = [];
+        const beacons = [];
+
+        // Ring 1 & 2: 148 titanic landmark supertalls, pyramids, twin spires & sky-arches
+        const total = 148;
+        for (let i = 0; i < total; i++) {
+          const seed = vwHash(i, 9.1, 3.7);
+          const ang = (i / total) * Math.PI * 2 + (seed - 0.5) * 0.03;
+          const layer = i % 2;
+          const rad = (layer === 0 ? 1180 : 1420) + vwHash(seed, 1, 2) * 160;
+          const x = Math.cos(ang) * rad;
+          const z = Math.sin(ang) * rad;
+          const ry = -ang + Math.PI * 0.5;
+          const w = (layer === 0 ? 36 : 52) + vwHash(seed, 2, 2) * 44;
+          const d = (layer === 0 ? 34 : 44) + vwHash(seed, 3, 2) * 38;
+          // Carve dramatic canyon right in front of sun so sun disc beams through skyscrapers!
+          const sunAlign = Math.abs(Math.atan2(Math.sin(ang - Math.atan2(VW_SUN_DIR.z, VW_SUN_DIR.x)), Math.cos(ang - Math.atan2(VW_SUN_DIR.z, VW_SUN_DIR.x))));
+          const canyonFactor = sunAlign < 0.14 ? 0.58 : (sunAlign < 0.28 ? 1.15 : 1.0);
+          const h = ((layer === 0 ? 175 : 230) + vwHash(seed, 4, 2) * 245) * canyonFactor;
+
+          const neonA = NEON_PALETTE[i % NEON_PALETTE.length];
+          const neonB = NEON_PALETTE[(i + 3) % NEON_PALETTE.length];
+          const style = i % 5;
+
+          const bLocal = [];
+          const nLocal = [];
+          if (style === 0) {
+            // Giant pyramid monolith
+            const pyr = vwMakeCyl(1.0, w * 0.85, h * 0.86, 4, 0, h * 0.43, 0, Math.PI * 0.25, null, null, 0xffffff);
+            bLocal.push(pyr);
+            nLocal.push(vwMakeRing(w * 0.42, 1.5, 4, 16, 0, h * 0.34, 0, Math.PI * 0.5, 0, neonA));
+            nLocal.push(vwMakeRing(w * 0.25, 1.3, 4, 16, 0, h * 0.58, 0, Math.PI * 0.5, 0, neonB));
+            beacons.push({ x, y: h * 0.88, z, color: neonA });
+          } else if (style === 1) {
+            // Twin colossal spires + glowing arch bridge
+            bLocal.push(vwMakeSolidBox(w * 0.36, h, d * 0.72, -w * 0.3, h * 0.5, 0, 0, 0xffffff));
+            bLocal.push(vwMakeSolidBox(w * 0.36, h * 0.88, d * 0.72, w * 0.3, h * 0.44, 0, 0, 0xffffff));
+            bLocal.push(vwMakeSolidBox(w * 0.7, 14, d * 0.5, 0, h * 0.65, 0, 0, 0xffffff));
+            nLocal.push(vwMakeSolidBox(w * 0.72, 2.5, d * 0.56, 0, h * 0.65 + 7, 0, 0, neonA));
+            nLocal.push(vwMakeSolidBox(2.2, h, 2.2, -w * 0.3, h * 0.5, d * 0.37, 0, neonB));
+            nLocal.push(vwMakeSolidBox(2.2, h * 0.88, 2.2, w * 0.3, h * 0.44, d * 0.37, 0, neonA));
+            beacons.push({ x, y: h + 8, z, color: 0xff2e97 });
+          } else if (style === 2) {
+            // Triple setback art-deco titan + giant mast
+            bLocal.push(vwMakeSolidBox(w, h * 0.45, d, 0, h * 0.225, 0, 0, 0xffffff));
+            bLocal.push(vwMakeSolidBox(w * 0.72, h * 0.34, d * 0.72, 0, h * 0.62, 0, 0, 0xffffff));
+            bLocal.push(vwMakeSolidBox(w * 0.4, h * 0.21, d * 0.4, 0, h * 0.895, 0, 0, 0xffffff));
+            bLocal.push(vwMakeCyl(0.6, 2.2, 65, 5, 0, h + 32, 0, 0, null, null, 0xffffff));
+            vwPushEdgeBoxNeon(nLocal, w * 0.74, 2.4, d * 0.74, 0, h * 0.45, 0, 0, neonB, 2.0);
+            vwPushEdgeBoxNeon(nLocal, w * 0.42, 2.4, d * 0.42, 0, h * 0.79, 0, 0, neonA, 2.0);
+            vwPushEdgeBoxNeon(nLocal, w * 0.42, 2.8, d * 0.42, 0, h, 0, 0, neonB, 2.2);
+            beacons.push({ x, y: h + 66, z, color: 0x00f5ff });
+          } else {
+            // Slanted monolithic cyber tower with bright window bands
+            bLocal.push(vwMakeSolidBox(w, h * 0.88, d, 0, h * 0.44, 0, 0, 0xffffff));
+            const topW = w * 0.84;
+            bLocal.push(vwMakeSolidBox(topW, h * 0.14, d * 0.8, 0, h * 0.94, 0, 0, 0xffffff));
+            const bands = 4;
+            for (let b = 1; b <= bands; b++) {
+              const by = h * (0.18 + b * 0.17);
+              nLocal.push(vwMakeSolidBox(w + 1.5, 2.2, d + 1.5, 0, by, 0, 0, b % 2 === 0 ? neonA : neonB));
+            }
+            nLocal.push(vwMakeSolidBox(2.2, h * 0.85, 2.2, -w * 0.5, h * 0.425, d * 0.5, 0, neonA));
+            nLocal.push(vwMakeSolidBox(2.2, h * 0.85, 2.2, w * 0.5, h * 0.425, d * 0.5, 0, neonB));
+            beacons.push({ x, y: h * 1.03, z, color: neonB });
+          }
+
+          const mg = vwMerge(bLocal, true);
+          if (mg) { mg.rotateY(ry); mg.translate(x, 0, z); silGeos.push(mg); }
+          const ng = vwMerge(nLocal, true);
+          if (ng) { ng.rotateY(ry); ng.translate(x, 0, z); neonGeos.push(ng); }
+        }
+
+        vwHorizonSilMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(m.horizonSilhouette),
+          fog: true
+        });
+        const silMerged = vwMerge(silGeos, true);
+        if (silMerged) {
+          const silMesh = new THREE.Mesh(silMerged, vwHorizonSilMat);
+          silMesh.raycast = function () {};
+          group.add(silMesh);
+        }
+        const neonMerged = vwMerge(neonGeos, true);
+        if (neonMerged) {
+          const nMesh = new THREE.Mesh(neonMerged, new THREE.MeshBasicMaterial({ vertexColors: true, fog: true }));
+          nMesh.raycast = function () {};
+          group.add(nMesh);
+        }
+        const farBeacons = vwBuildBeacons(beacons);
+        if (farBeacons) group.add(farBeacons);
+
+        // Faceted low-poly Synthwave Wireframe Mountain Range at r = 1380..1950
+        const mRingSegs = 84;
+        const mRadRings = 4;
+        const mPos = [];
+        const mIdx = [];
+        for (let r = 0; r < mRadRings; r++) {
+          const t = r / (mRadRings - 1);
+          const rad = 1620 + t * 560;
+          for (let s = 0; s < mRingSegs; s++) {
+            const ang = (s / mRingSegs) * Math.PI * 2;
+            const sunAlign = Math.abs(Math.atan2(Math.sin(ang - Math.atan2(VW_SUN_DIR.z, VW_SUN_DIR.x)), Math.cos(ang - Math.atan2(VW_SUN_DIR.z, VW_SUN_DIR.x))));
+            const ridgeProfile = r === 0 || r === mRadRings - 1 ? 0.08 : (r === 1 ? 0.72 : 1.0);
+            const sunValley = sunAlign < 0.16 ? 0.25 : 1.0;
+            const n1 = Math.sin(ang * 9.0) * 0.5 + 0.5;
+            const n2 = vwHash(s * 1.7, r * 3.1, 55);
+            const height = r === 0 ? -4 : (75 + (n1 * 185 + n2 * 220) * ridgeProfile) * sunValley;
+            mPos.push(Math.cos(ang) * rad, height, Math.sin(ang) * rad);
+          }
+        }
+        for (let r = 0; r < mRadRings - 1; r++) {
+          for (let s = 0; s < mRingSegs; s++) {
+            const sn = (s + 1) % mRingSegs;
+            const a = r * mRingSegs + s;
+            const b = r * mRingSegs + sn;
+            const c = (r + 1) * mRingSegs + s;
+            const d = (r + 1) * mRingSegs + sn;
+            mIdx.push(a, c, b, b, c, d);
+          }
+        }
+        const mGeo = new THREE.BufferGeometry();
+        mGeo.setAttribute("position", new THREE.Float32BufferAttribute(mPos, 3));
+        mGeo.setIndex(mIdx);
+        mGeo.computeVertexNormals();
+
+        vwMountainFillMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(m.mountainFill),
+          side: THREE.DoubleSide,
+          fog: true
+        });
+        const mFill = new THREE.Mesh(mGeo, vwMountainFillMat);
+        mFill.raycast = function () {};
+        group.add(mFill);
+
+        vwMountainWireMat = new THREE.LineBasicMaterial({
+          color: new THREE.Color(m.mountainWire),
+          transparent: true,
+          opacity: 0.65,
+          fog: true
+        });
+        const mWire = new THREE.LineSegments(new THREE.WireframeGeometry(mGeo), vwMountainWireMat);
+        mWire.position.y = 1.2;
+        mWire.raycast = function () {};
+        group.add(mWire);
+
+        // Surreal floating neon vaporwave halos above distant megacity
+        const ringSpecs = [
+          { x: -480, y: 290, z: -1180, r: 84, col: 0x00f5ff, tilt: 0.3 },
+          { x: 540, y: 330, z: -1120, r: 68, col: 0xff2e97, tilt: -0.35 },
+          { x: 0, y: 250, z: 1240, r: 92, col: 0xb967ff, tilt: 0.25 }
+        ];
+        vwMountainWireMatB = new THREE.MeshBasicMaterial({ color: new THREE.Color(m.mountainWireB), transparent: true, opacity: 0.85, fog: true });
+        ringSpecs.forEach((sp, idx) => {
+          const rGeo = new THREE.TorusGeometry(sp.r, 1.8, 8, 48);
+          const rm = new THREE.Mesh(rGeo, idx === 1 ? vwMountainWireMatB : new THREE.MeshBasicMaterial({ color: sp.col, transparent: true, opacity: 0.85, fog: true }));
+          rm.position.set(sp.x, sp.y, sp.z);
+          rm.rotation.x = Math.PI * 0.5 + sp.tilt;
+          rm.userData = { baseY: sp.y, speed: 0.5 + idx * 0.25, phase: idx * 2.1 };
+          rm.raycast = function () {};
+          group.add(rm);
+          vwFloatingRings.push(rm);
+        });
+
+        scene.add(group);
+        vwBackdropGroup = group;
+        return group;
+      }
+
+      // ================================================================
+      // J. PLAYER UNDERGLOW & TRAFFIC VAPORWAVE POLISH
+      // ================================================================
+      let vwUnderglowMesh = null;
+      function vwEnsurePlayerUnderglow() {
+        if (!player) return;
+        if (!vwUnderglowMesh) {
+          const uGeo = new THREE.PlaneGeometry(7.2, 11.4);
+          uGeo.rotateX(-Math.PI * 0.5);
+          const uMat = new THREE.MeshBasicMaterial({
+            map: vwMakeUnderglowTex(),
+            color: new THREE.Color(vwMode().underglowColor),
+            transparent: true,
+            opacity: vwMode().underglowOpacity,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+          vwUnderglowMesh = new THREE.Mesh(uGeo, uMat);
+          vwUnderglowMesh.position.set(0, 0.14, 0);
+          vwUnderglowMesh.raycast = function () {};
+          player.add(vwUnderglowMesh);
+        }
+      }
+
+      // Give newly loaded player car sleeker glossy paint reflection & brighter tail/headlights
+      const origLoadCarModel = loadCarModel;
+      loadCarModel = function (type) {
+        origLoadCarModel(type);
+        if (currentCarMesh) {
+          currentCarMesh.traverse((obj) => {
+            if (obj.isMesh && obj.material && obj.material.isMeshStandardMaterial) {
+              if (obj.material.emissive && obj.material.emissiveIntensity > 0) {
+                obj.material.emissiveIntensity = Math.max(obj.material.emissiveIntensity, isNightMode ? 3.2 : 2.2);
+              } else if (obj.userData && obj.userData.partGroup === "body") {
+                obj.material.roughness = 0.22;
+                obj.material.metalness = 0.45;
+              }
+            }
+          });
+        }
+        vwEnsurePlayerUnderglow();
+      };
+
+      const origSpawnTrafficCar = spawnTrafficCar;
+      spawnTrafficCar = function (x, y, z, dir) {
+        if (trafficVehicles.length >= 28) return;
+        origSpawnTrafficCar(x, y, z, dir);
+        const last = trafficVehicles[trafficVehicles.length - 1];
+        if (last && last.mesh) {
+          const vCol = TRAFFIC_VAPOR_COLORS[Math.floor(Math.random() * TRAFFIC_VAPOR_COLORS.length)];
+          last.color = vCol;
+          last.mesh.traverse((o) => {
+            if (!o.isMesh) return;
+            if (o.userData.partGroup === "body" || o.userData.partGroup === "spoiler") {
+              o.material.color.setHex(vCol);
+            }
+            if (o.material && o.material.emissive && o.material.emissiveIntensity > 0) {
+              o.material.emissiveIntensity = Math.max(o.material.emissiveIntensity, 2.2);
+            }
+          });
+        }
+      };
+
+      // ================================================================
+      // K. PURE THREE.JS R128 GPU BLOOM & VAPORWAVE POST-PROCESSING
+      // ================================================================
+      const rawRender = renderer.render.bind(renderer);
+      let vwPost = null;
+
+      function vwCreatePostPipeline() {
+        try {
+          const buf = new THREE.Vector2();
+          renderer.getDrawingBufferSize(buf);
+          const w = Math.max(64, Math.floor(buf.x));
+          const h = Math.max(64, Math.floor(buf.y));
+          const bw = Math.max(32, Math.floor(w * 0.5));
+          const bh = Math.max(32, Math.floor(h * 0.5));
+          const qw = Math.max(16, Math.floor(w * 0.25));
+          const qh = Math.max(16, Math.floor(h * 0.25));
+
+          const rtOpts = {
+            minFilter: THREE.LinearFilter,
+            magFilter: THREE.LinearFilter,
+            format: THREE.RGBAFormat,
+            type: THREE.UnsignedByteType,
+            depthBuffer: true,
+            stencilBuffer: false
+          };
+          const blurOpts = {
+            minFilter: THREE.LinearFilter,
+            magFilter: THREE.LinearFilter,
+            format: THREE.RGBAFormat,
+            type: THREE.UnsignedByteType,
+            depthBuffer: false,
+            stencilBuffer: false
+          };
+
+          const rtScene = new THREE.WebGLRenderTarget(w, h, rtOpts);
+          const rtBlurA = new THREE.WebGLRenderTarget(bw, bh, blurOpts);
+          const rtBlurB = new THREE.WebGLRenderTarget(bw, bh, blurOpts);
+          const rtWideA = new THREE.WebGLRenderTarget(qw, qh, blurOpts);
+          const rtWideB = new THREE.WebGLRenderTarget(qw, qh, blurOpts);
+
+          const quadGeo = new THREE.PlaneGeometry(2, 2);
+          const orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+          const m = vwMode();
+
+          const brightMat = new THREE.ShaderMaterial({
+            depthTest: false,
+            depthWrite: false,
+            uniforms: {
+              tDiffuse: { value: rtScene.texture },
+              uThreshold: { value: m.bloomThreshold }
+            },
+            vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+            fragmentShader: [
+              "uniform sampler2D tDiffuse;",
+              "uniform float uThreshold;",
+              "varying vec2 vUv;",
+              "void main() {",
+              "  vec3 col = texture2D(tDiffuse, vUv).rgb;",
+              "  float luma = dot(col, vec3(0.299, 0.587, 0.114));",
+              "  float peak = max(col.r, max(col.g, col.b));",
+              "  float val = max(luma, peak * 0.85);",
+              "  float k = smoothstep(uThreshold, uThreshold + 0.36, val);",
+              "  // Subtle neon boost on cyan & magenta highlights",
+              "  vec3 tint = col * k * 1.15;",
+              "  gl_FragColor = vec4(tint, 1.0);",
+              "}"
+            ].join("\n")
+          });
+
+          const blurMat = new THREE.ShaderMaterial({
+            depthTest: false,
+            depthWrite: false,
+            uniforms: {
+              tDiffuse: { value: null },
+              uDir: { value: new THREE.Vector2(1 / bw, 0) }
+            },
+            vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+            fragmentShader: [
+              "uniform sampler2D tDiffuse;",
+              "uniform vec2 uDir;",
+              "varying vec2 vUv;",
+              "void main() {",
+              "  vec3 sum = texture2D(tDiffuse, vUv).rgb * 0.227027;",
+              "  sum += texture2D(tDiffuse, vUv + uDir * 1.384615).rgb * 0.316216;",
+              "  sum += texture2D(tDiffuse, vUv - uDir * 1.384615).rgb * 0.316216;",
+              "  sum += texture2D(tDiffuse, vUv + uDir * 3.230769).rgb * 0.070270;",
+              "  sum += texture2D(tDiffuse, vUv - uDir * 3.230769).rgb * 0.070270;",
+              "  gl_FragColor = vec4(sum, 1.0);",
+              "}"
+            ].join("\n")
+          });
+
+          const compMat = new THREE.ShaderMaterial({
+            depthTest: false,
+            depthWrite: false,
+            uniforms: {
+              tScene: { value: rtScene.texture },
+              tBloom: { value: rtBlurB.texture },
+              tWide: { value: rtWideB.texture },
+              uBloomStrength: { value: m.bloomStrength },
+              uExposure: { value: m.exposure },
+              uScanline: { value: m.scanlineAlpha },
+              uCA: { value: m.caAmount },
+              uVignette: { value: m.vignetteStrength },
+              uResolution: { value: new THREE.Vector2(w, h) }
+            },
+            vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+            fragmentShader: [
+              "uniform sampler2D tScene;",
+              "uniform sampler2D tBloom;",
+              "uniform sampler2D tWide;",
+              "uniform float uBloomStrength;",
+              "uniform float uExposure;",
+              "uniform float uScanline;",
+              "uniform float uCA;",
+              "uniform float uVignette;",
+              "uniform vec2 uResolution;",
+              "varying vec2 vUv;",
+
+              "vec3 aces(vec3 x) {",
+              "  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);",
+              "}",
+
+              "void main() {",
+              "  vec2 centered = vUv - 0.5;",
+              "  float r2 = dot(centered, centered);",
+              "  vec2 caOff = centered * uCA * (0.5 + 2.2 * r2);",
+
+              "  vec3 base;",
+              "  base.r = texture2D(tScene, clamp(vUv + caOff, 0.0, 1.0)).r;",
+              "  base.g = texture2D(tScene, vUv).g;",
+              "  base.b = texture2D(tScene, clamp(vUv - caOff, 0.0, 1.0)).b;",
+
+              "  vec3 bloom = texture2D(tBloom, vUv).rgb;",
+              "  vec3 wide = texture2D(tWide, vUv).rgb;",
+              "  vec3 col = base + (bloom * 0.78 + wide * 0.92) * uBloomStrength;",
+
+              "  // Subtle dreamy vaporwave shadow-purple / highlight-peach lift",
+              "  col = mix(col, col * vec3(1.03, 0.97, 1.06), 0.28);",
+              "  col = aces(col * uExposure);",
+
+              "  // Whisper-subtle synth CRT horizontal micro-scanlines",
+              "  float scan = sin(vUv.y * uResolution.y * 1.45) * 0.5 + 0.5;",
+              "  col *= 1.0 - uScanline * scan;",
+
+              "  // Soft radial vignette drawing eye toward car & neon horizon",
+              "  float vig = smoothstep(0.95, 0.25, length(centered * vec2(1.18, 1.05)));",
+              "  col *= mix(1.0 - uVignette, 1.0, vig);",
+
+              "  gl_FragColor = vec4(col, 1.0);",
+              "}"
+            ].join("\n")
+          });
+
+          const brightScene = new THREE.Scene();
+          brightScene.add(new THREE.Mesh(quadGeo, brightMat));
+          const blurScene = new THREE.Scene();
+          blurScene.add(new THREE.Mesh(quadGeo, blurMat));
+          const compScene = new THREE.Scene();
+          compScene.add(new THREE.Mesh(quadGeo, compMat));
+
+          return {
+            enabled: true,
+            w, h, bw, bh, qw, qh,
+            rtScene, rtBlurA, rtBlurB, rtWideA, rtWideB,
+            brightScene, blurScene, compScene, orthoCam,
+            brightMat, blurMat, compMat,
+            resize(nw, nh) {
+              if (nw === this.w && nh === this.h) return;
+              this.w = Math.max(64, nw);
+              this.h = Math.max(64, nh);
+              this.bw = Math.max(32, Math.floor(this.w * 0.5));
+              this.bh = Math.max(32, Math.floor(this.h * 0.5));
+              this.qw = Math.max(16, Math.floor(this.w * 0.25));
+              this.qh = Math.max(16, Math.floor(this.h * 0.25));
+              this.rtScene.setSize(this.w, this.h);
+              this.rtBlurA.setSize(this.bw, this.bh);
+              this.rtBlurB.setSize(this.bw, this.bh);
+              this.rtWideA.setSize(this.qw, this.qh);
+              this.rtWideB.setSize(this.qw, this.qh);
+              this.compMat.uniforms.uResolution.value.set(this.w, this.h);
+            }
+          };
+        } catch (err) {
+          console.warn("Vaporwave post-processing disabled:", err);
+          return null;
+        }
+      }
+
+      // ================================================================
+      // L. SCENE SETUP, MODE SWITCHING, HERO CAMERA & RENDER HOOK
+      // ================================================================
+      // Replace global world materials with vaporwave versions
+      const vwHemiLight = new THREE.HemisphereLight(
+        VW_MODES.sunset.hemiSky,
+        VW_MODES.sunset.hemiGround,
+        VW_MODES.sunset.hemiInt
+      );
+      scene.add(vwHemiLight);
+
+      const vwSkyDome = vwCreateSkyDome();
+      const vwInfiniteGrid = vwCreateInfiniteGrid();
+      const vwSearchlightGroup = vwCreateSearchlights();
+      vwCreatePanoramicBackdrop();
+
+      dayGroundTexture = vwGroundTex.sunset;
+      nightGroundTexture = vwGroundTex.night;
+      groundMaterial = new THREE.MeshStandardMaterial({
+        map: vwGroundTex.sunset,
+        roughness: 0.42,
+        metalness: 0.35
+      });
+
+      roadMaterial = new THREE.MeshStandardMaterial({
+        map: vwRoadTex.sunset,
+        color: new THREE.Color(VW_MODES.sunset.roadColor),
+        roughness: VW_MODES.sunset.roadRough,
+        metalness: VW_MODES.sunset.roadMetal
+      });
+
+      lineMaterial = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(VW_MODES.sunset.lineColor)
+      });
+
+      lakeMaterial = vwCreateLakeMaterial();
+
+      poleMaterial = new THREE.MeshStandardMaterial({
+        color: 0x1a1230,
+        roughness: 0.28,
+        metalness: 0.82
+      });
+
+      lightBulbMaterial = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(VW_MODES.sunset.bulbColor),
+        emissive: new THREE.Color(VW_MODES.sunset.bulbEmissive),
+        emissiveIntensity: VW_MODES.sunset.bulbInt,
+        roughness: 0.1
+      });
+
+      lightSpotTexture = vwMakeLightSpotTex();
+      lightSpotMaterial = new THREE.MeshBasicMaterial({
+        map: lightSpotTexture,
+        transparent: true,
+        opacity: VW_MODES.sunset.spotOpacity,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide
+      });
+
+      billboardTexture = vwMakeBillboardTex();
+      billboardMaterial = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        map: billboardTexture,
+        emissive: new THREE.Color(0xffffff),
+        emissiveMap: billboardTexture,
+        emissiveIntensity: VW_MODES.sunset.billboardInt,
+        roughness: 0.32,
+        metalness: 0.25
+      });
+      billboardPostMaterial = new THREE.MeshStandardMaterial({
+        color: 0x241744,
+        roughness: 0.45,
+        metalness: 0.72
+      });
+
+      // Upgrade trees into stylized vaporwave palm trees
+      const vwPalm = vwCreatePalmTreeGeometries();
+      treeGeometries.trunk = vwPalm.trunk;
+      treeGeometries.leaves = vwPalm.leaves;
+      treeTrunkMaterial = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.75,
+        metalness: 0.15
+      });
+      treeLeavesMaterial = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        emissive: new THREE.Color(0x132b38),
+        emissiveIntensity: 0.45,
+        roughness: 0.55,
+        metalness: 0.2
+      });
+
+      // Subtle vaporwave glow tint on bullet & score materials (mutated, not reassigned)
+      if (typeof bulletMat !== "undefined" && bulletMat) {
+        bulletMat.color.setHex(0xff2e97);
+      }
+      if (typeof voxelScoreMaterial !== "undefined" && voxelScoreMaterial) {
+        voxelScoreMaterial.color.setHex(0x00f5ff);
+      }
+
+      // Upgrade atmospheric embers
+      vwUpgradeSnow();
+
+      // Increase camera far plane, improve near-plane depth precision & heroic FOV
+      camera.near = 0.35;
+      camera.fov = 64;
+      camera.far = 3800;
+      camera.updateProjectionMatrix();
+
+      // Apply vaporwave mode colors & uniforms
+      function vwApplyMode(night) {
+        const m = night ? VW_MODES.night : VW_MODES.sunset;
+        scene.background = new THREE.Color(m.bg);
+        scene.fog = new THREE.FogExp2(m.fogColor, m.fogDensity);
+
+        ambientLight.color.setHex(m.ambientColor);
+        ambientLight.intensity = m.ambientInt;
+        sunLight.color.setHex(m.sunColor);
+        sunLight.intensity = m.sunInt;
+        vwHemiLight.color.setHex(m.hemiSky);
+        vwHemiLight.groundColor.setHex(m.hemiGround);
+        vwHemiLight.intensity = m.hemiInt;
+
+        groundMaterial.map = night ? vwGroundTex.night : vwGroundTex.sunset;
+        groundMaterial.needsUpdate = true;
+        roadMaterial.map = night ? vwRoadTex.night : vwRoadTex.sunset;
+        roadMaterial.color.setHex(m.roadColor);
+        roadMaterial.roughness = m.roadRough;
+        roadMaterial.metalness = m.roadMetal;
+        roadMaterial.needsUpdate = true;
+        lineMaterial.color.setHex(m.lineColor);
+        if (grassMaterial) grassMaterial.color.setHex(m.grassColor);
+        lightBulbMaterial.color.setHex(m.bulbColor);
+        lightBulbMaterial.emissive.setHex(m.bulbEmissive);
+        lightBulbMaterial.emissiveIntensity = m.bulbInt;
+        lightSpotMaterial.opacity = m.spotOpacity;
+        billboardMaterial.emissiveIntensity = m.billboardInt;
+        vwRoofMat.color.setHex(m.roofColor);
+        vwRoofMat.emissive.setHex(m.roofEmissive);
+
+        const sets = night ? vwFacadeSets.night : vwFacadeSets.sunset;
+        for (let i = 0; i < 6; i++) {
+          vwFacadeMats[i].map = sets[i].map;
+          vwFacadeMats[i].emissiveMap = sets[i].emap;
+          vwFacadeMats[i].emissiveIntensity = m.facadeEmissiveInt;
+          vwFacadeMats[i].color.setHex(m.facadeTint);
+          vwFacadeMats[i].needsUpdate = true;
+        }
+
+        // Sky dome uniforms
+        const su = vwSkyDome.material.uniforms;
+        su.uTop.value.setHex(m.skyTop);
+        su.uUpper.value.setHex(m.skyUpper);
+        su.uMid.value.setHex(m.skyMid);
+        su.uHorizon.value.setHex(m.skyHorizon);
+        su.uGlow.value.setHex(m.skyGlow);
+        su.uSunTop.value.setHex(m.sunTop);
+        su.uSunMid.value.setHex(m.sunMid);
+        su.uSunBot.value.setHex(m.sunBot);
+        su.uCloudLit.value.setHex(m.cloudLit);
+        su.uCloudRim.value.setHex(m.cloudRim);
+        su.uStarVis.value = m.starVis;
+
+        // Grid uniforms
+        const gu = vwInfiniteGrid.material.uniforms;
+        gu.uColorA.value.setHex(m.gridColorA);
+        gu.uColorB.value.setHex(m.gridColorB);
+        gu.uBg.value.setHex(m.gridBg);
+        gu.uFogColor.value.setHex(m.fogColor);
+        gu.uFogDensity.value = m.fogDensity;
+        gu.uOpacity.value = m.gridOpacity;
+
+        // Lake uniforms
+        const lu = lakeMaterial.uniforms;
+        lu.uDeep.value.setHex(m.waterDeep);
+        lu.uMid.value.setHex(m.waterMid);
+        lu.uReflect.value.setHex(m.waterReflect);
+        lu.uHighlight.value.setHex(m.waterHighlight);
+        lu.uFogColor.value.setHex(m.fogColor);
+        lu.uFogDensity.value = m.fogDensity;
+
+        // Beacons fog
+        vwBeaconMat.uniforms.fogColor.value.setHex(m.fogColor);
+        vwBeaconMat.uniforms.fogDensity.value = m.fogDensity;
+
+        // Backdrop materials
+        if (vwHorizonSilMat) vwHorizonSilMat.color.setHex(m.horizonSilhouette);
+        if (vwMountainFillMat) vwMountainFillMat.color.setHex(m.mountainFill);
+        if (vwMountainWireMat) vwMountainWireMat.color.setHex(m.mountainWire);
+        if (vwMountainWireMatB) vwMountainWireMatB.color.setHex(m.mountainWireB);
+        for (let i = 0; i < vwSearchlights.length; i++) {
+          vwSearchlights[i].material.uniforms.uOpacity.value = m.searchlightOpacity;
+        }
+        if (vwUnderglowMesh) {
+          vwUnderglowMesh.material.color.setHex(m.underglowColor);
+          vwUnderglowMesh.material.opacity = m.underglowOpacity;
+        }
+        if (vwPost) {
+          vwPost.brightMat.uniforms.uThreshold.value = m.bloomThreshold;
+          vwPost.compMat.uniforms.uBloomStrength.value = m.bloomStrength;
+          vwPost.compMat.uniforms.uExposure.value = m.exposure;
+          vwPost.compMat.uniforms.uScanline.value = m.scanlineAlpha;
+          vwPost.compMat.uniforms.uCA.value = m.caAmount;
+          vwPost.compMat.uniforms.uVignette.value = m.vignetteStrength;
+        }
+        if (typeof timeBtn !== "undefined" && timeBtn) {
+          timeBtn.innerText = night ? "☀️" : "🌙";
+        }
+      }
+
+      // Override toggleDayNight so Settings button switches between Sunset Vaporwave & Midnight Outrun
+      toggleDayNight = function () {
+        isNightMode = !isNightMode;
+        vwApplyMode(isNightMode);
+        trafficVehicles.forEach((tv) => {
+          tv.mesh.traverse((o) => {
+            if (o.isLight) o.visible = isNightMode;
+          });
+        });
+        loadCarModel(carType);
+      };
+
+      // Heroic lower-third driving camera framing so skyline + giant striped sun shine right away
+      cameraVerticalAngle = 0.21;
+      const vwLookTarget = new THREE.Vector3();
+      const vwDesiredCam = new THREE.Vector3();
+
+      updateCamera = function () {
+        let targetObj = player;
+        if (controlMode === "pedestrian" && userPedestrian) targetObj = userPedestrian;
+        if (isManualCamera) {
+          manualCamTimer--;
+          if (manualCamTimer <= 0) isManualCamera = false;
+        } else if (controlMode === "vehicle" && velocity.length() > 0.1) {
+          const e = player.rotation.y + Math.PI;
+          const t = shortestAngleDist(cameraAngle, e);
+          cameraAngle += 0.055 * t;
+          cameraVerticalAngle += 0.025 * (0.21 - cameraVerticalAngle);
+        } else if (controlMode === "pedestrian" && userPedestrian) {
+          if (moveInput.y <= 0.2) {
+            const e = userPedestrian.rotation + Math.PI;
+            const t = shortestAngleDist(cameraAngle, e);
+            cameraAngle += 0.1 * t;
+          }
+          cameraVerticalAngle += 0.025 * (0.23 - cameraVerticalAngle);
+        }
+        const dist = 25.5;
+        const horiz = dist * Math.cos(cameraVerticalAngle);
+        const dy = Math.max(2.6, dist * Math.sin(cameraVerticalAngle));
+        vwDesiredCam.set(
+          targetObj.position.x + horiz * Math.sin(cameraAngle),
+          targetObj.position.y + dy,
+          targetObj.position.z + horiz * Math.cos(cameraAngle)
+        );
+        camera.position.lerp(vwDesiredCam, 0.12);
+        vwLookTarget.set(targetObj.position.x, targetObj.position.y + 4.4, targetObj.position.z);
+        camera.lookAt(vwLookTarget);
+      };
+
+      // Remove the old script.js plain-box chunks and build unified 9x9 vaporwave city immediately
+      for (const [k, ch] of activeChunks) {
+        if (ch && ch.mesh) scene.remove(ch.mesh);
+      }
+      activeChunks.clear();
+      lastChunkUpdatePos.set(99999, 99999, 99999);
+
+      vwApplyMode(isNightMode);
+      vwEnsurePlayerUnderglow();
+      // Give initial player car the glossy material upgrade
+      loadCarModel(carType);
+      vwSyncWorldChunks(true);
+
+      // Snap camera on frame 1 so the hero skyline + giant striped sun are framed immediately
+      if (player) {
+        const dist = 25.5;
+        camera.position.set(
+          player.position.x + dist * Math.cos(cameraVerticalAngle) * Math.sin(cameraAngle),
+          player.position.y + dist * Math.sin(cameraVerticalAngle),
+          player.position.z + dist * Math.cos(cameraVerticalAngle) * Math.cos(cameraAngle)
+        );
+        camera.lookAt(player.position.x, player.position.y + 4.4, player.position.z);
+      }
+
+      // Per-frame animated elements
+      const _bufSize = new THREE.Vector2();
+      function vwTick(nowSec) {
+        const p = player ? getActivePosition() : camera.position;
+        vwSkyDome.position.set(p.x, 0, p.z);
+        vwSkyDome.material.uniforms.uTime.value = nowSec;
+
+        vwInfiniteGrid.position.set(p.x, -0.35, p.z);
+        vwInfiniteGrid.material.uniforms.uTime.value = nowSec;
+        vwInfiniteGrid.material.uniforms.uCamPos.value.copy(p);
+
+        lakeMaterial.uniforms.uTime.value = nowSec;
+        vwBeaconMat.uniforms.uTime.value = nowSec;
+
+        if (vwBackdropGroup) {
+          vwBackdropGroup.position.set(p.x, 0, p.z);
+        }
+        if (vwSearchlightGroup) {
+          vwSearchlightGroup.position.set(p.x, 0, p.z);
+          for (let i = 0; i < vwSearchlights.length; i++) {
+            const b = vwSearchlights[i];
+            b.rotation.z = Math.sin(nowSec * b.userData.speed + b.userData.phase) * 0.36;
+            b.rotation.x = Math.cos(nowSec * b.userData.speed * 0.72 + b.userData.phase) * 0.28;
+          }
+        }
+        for (let i = 0; i < vwFloatingRings.length; i++) {
+          const r = vwFloatingRings[i];
+          r.rotation.z += 0.0022 * (i % 2 === 0 ? 1 : -1);
+          r.position.y = r.userData.baseY + Math.sin(nowSec * r.userData.speed + r.userData.phase) * 14;
+        }
+        if (vwUnderglowMesh) {
+          vwUnderglowMesh.material.opacity = vwMode().underglowOpacity * (0.86 + 0.14 * Math.sin(nowSec * 3.8));
+        }
+
+        // Keep unified city chunks synced immediately on every frame (zero delay/holes/swaps)
+        vwSyncWorldChunks(false);
+      }
+
+      // Initialize GPU bloom + vaporwave composite pipeline
+      vwPost = vwCreatePostPipeline();
+      let vwFrameError = false;
+
+      renderer.render = function (targetScene, targetCam) {
+        if (targetScene === scene && targetCam === camera) {
+          vwTick(performance.now() * 0.001);
+          if (vwPost && vwPost.enabled && !vwFrameError) {
+            try {
+              renderer.getDrawingBufferSize(_bufSize);
+              vwPost.resize(_bufSize.x, _bufSize.y);
+
+              // 1. Render full 3D vaporwave city into offscreen buffer
+              renderer.setRenderTarget(vwPost.rtScene);
+              renderer.clear(true, true, true);
+              rawRender(scene, camera);
+
+              // 2. Bright-pass extract neon/emissive/sun highlights
+              renderer.setRenderTarget(vwPost.rtBlurA);
+              rawRender(vwPost.brightScene, vwPost.orthoCam);
+
+              // 3. Separable Gaussian blur pass 1 (half-res symmetric crisp glow)
+              vwPost.blurMat.uniforms.tDiffuse.value = vwPost.rtBlurA.texture;
+              vwPost.blurMat.uniforms.uDir.value.set(1.6 / vwPost.bw, 0);
+              renderer.setRenderTarget(vwPost.rtBlurB);
+              rawRender(vwPost.blurScene, vwPost.orthoCam);
+
+              vwPost.blurMat.uniforms.tDiffuse.value = vwPost.rtBlurB.texture;
+              vwPost.blurMat.uniforms.uDir.value.set(0, 1.6 / vwPost.bh);
+              renderer.setRenderTarget(vwPost.rtBlurA);
+              rawRender(vwPost.blurScene, vwPost.orthoCam);
+
+              // Extra subtle horizontal anamorphic synthwave sheen into rtBlurB
+              vwPost.blurMat.uniforms.tDiffuse.value = vwPost.rtBlurA.texture;
+              vwPost.blurMat.uniforms.uDir.value.set(2.4 / vwPost.bw, 0);
+              renderer.setRenderTarget(vwPost.rtBlurB);
+              rawRender(vwPost.blurScene, vwPost.orthoCam);
+
+              // 4. Wide dreamy bloom pass (quarter-res soft halo)
+              vwPost.blurMat.uniforms.tDiffuse.value = vwPost.rtBlurB.texture;
+              vwPost.blurMat.uniforms.uDir.value.set(2.6 / vwPost.qw, 0);
+              renderer.setRenderTarget(vwPost.rtWideA);
+              rawRender(vwPost.blurScene, vwPost.orthoCam);
+
+              vwPost.blurMat.uniforms.tDiffuse.value = vwPost.rtWideA.texture;
+              vwPost.blurMat.uniforms.uDir.value.set(0, 2.6 / vwPost.qh);
+              renderer.setRenderTarget(vwPost.rtWideB);
+              rawRender(vwPost.blurScene, vwPost.orthoCam);
+
+              // 5. Final vaporwave composite pass to screen
+              renderer.setRenderTarget(null);
+              renderer.clear(true, true, true);
+              rawRender(vwPost.compScene, vwPost.orthoCam);
+              return;
+            } catch (err) {
+              console.warn("Vaporwave composite fallback:", err);
+              vwFrameError = true;
+              renderer.setRenderTarget(null);
+            }
+          }
+        }
+        return rawRender(targetScene, targetCam);
+      };
+
+      // Expose clean inspection hook
+      window.__VW = {
+        get mode() { return isNightMode ? "night" : "sunset"; },
+        setMode(night) { isNightMode = !!night; vwApplyMode(isNightMode); loadCarModel(carType); },
+        get innerChunkCount() { return activeChunks.size; },
+        get outerChunkCount() { return Math.max(0, vwWorldChunks.size - activeChunks.size); },
+        get worldChunkCount() { return vwWorldChunks.size; },
+        get bloomEnabled() { return !!(vwPost && vwPost.enabled && !vwFrameError); },
+        setBloom(flag) { if (vwPost) vwPost.enabled = !!flag; },
+        setCameraAngles(h, v) { cameraAngle = h; cameraVerticalAngle = v; isManualCamera = true; manualCamTimer = 99999; },
+        resetCamera() { isManualCamera = false; cameraAngle = 0; cameraVerticalAngle = 0.21; }
+      };
+    })();
+  </script>
 </body>
 
 </html>

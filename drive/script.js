@@ -121,9 +121,9 @@ const scoreElement = document.getElementById("score-board"),
   smokeBaseGeometry = new THREE.BoxGeometry(1, 1, 1),
   debrisMaterialCache = new Map();
 let isMobile =
-    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-      navigator.userAgent,
-    ) || window.innerWidth < 768;
+  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent,
+  ) || window.innerWidth < 768;
 const PEDESTRIAN_UPDATE_INTERVAL = 1,
   TRAFFIC_UPDATE_INTERVAL = 1,
   COLLISION_CHECK_INTERVAL = 1,
@@ -374,9 +374,9 @@ function init() {
     (snapFallbackLink.href =
       "https://www.snapchat.com/compose?attachmentUrl=" +
       encodeURIComponent(t)),
-      (scene = new THREE.Scene()));
-      targetCrosshair = createCrosshair();
-      ((scene.background = new THREE.Color(8900331)),    (scene.fog = new THREE.Fog(10541295, 50, 240)),
+    (scene = new THREE.Scene()));
+  targetCrosshair = createCrosshair();
+  ((scene.background = new THREE.Color(8900331)), (scene.fog = new THREE.Fog(10541295, 50, 240)),
     (camera = new THREE.PerspectiveCamera(
       60,
       window.innerWidth / window.innerHeight,
@@ -523,7 +523,7 @@ function init() {
     createPlayer(),
     updateMiniatureModels(),
     createSnow());
-  for (let e = 0; e < 80; e++) createPedestrianData();
+  for (let e = 0; e < 8; e++) createPedestrianData();
   (window.addEventListener("resize", onWindowResize),
     document.addEventListener("keydown", (e) => {
       if (null !== moveTouchId) return;
@@ -692,7 +692,7 @@ function init() {
     window.addEventListener("mouseup", () => {
       isFiringMobile = !1;
     }),
-    settingsModalClose.addEventListener("click", closeSettingsModal),    settingsModal.addEventListener("click", (e) => {
+    settingsModalClose.addEventListener("click", closeSettingsModal), settingsModal.addEventListener("click", (e) => {
       e.target === settingsModal && closeSettingsModal();
     }),
     settingsModalClose.addEventListener(
@@ -840,11 +840,11 @@ function init() {
     initPedestrianModal(),
     initPedestrianColorPalette(),
     initSocket());
-  setTimeout(() => {
-    if (socket && !socket.connected) {
-      openMultiplayerModal();
-    }
-  }, 1000);
+  // setTimeout(() => {
+  //   if (socket && !socket.connected) {
+  //     openMultiplayerModal();
+  //   }
+  // }, 1000);
 }
 function initColorPalette() {
   const e = document.getElementById("color-palette");
@@ -2914,7 +2914,7 @@ function onTouchStart(e) {
     handleDoubleTap(t[0].clientX, t[0].clientY);
   }
   (lastTapTime = r);
-    for (let e = 0; e < t.length; e++) {
+  for (let e = 0; e < t.length; e++) {
     const a = t[e];
     if (checkVehicleTap(a.clientX, a.clientY)) {
       handleVehicleTap();
@@ -3303,8 +3303,8 @@ function resetGame() {
       scene.remove(userPedestrian.mesh),
       (userPedestrian = null),
       (controlMode = "vehicle")),
-      updateUIForControlMode(),
-      (player.visible = !0),    player.position.set(initialSpawnX, 0.05, initialSpawnZ),
+    updateUIForControlMode(),
+    (player.visible = !0), player.position.set(initialSpawnX, 0.05, initialSpawnZ),
     player.rotation.set(0, 0, 0),
     velocity.set(0, 0, 0),
     (moveInput = { x: 0, y: 0 }),
@@ -3936,7 +3936,7 @@ function shoot() {
     return;
   }
 
-  direction.y = 0; 
+  direction.y = 0;
   direction.normalize();
 
   createBullet(worldMuzzlePos, direction, socket ? socket.id : null, inheritedVel);
