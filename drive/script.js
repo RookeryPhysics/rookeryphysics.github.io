@@ -643,212 +643,212 @@ function init() {
           Math.min(window.devicePixelRatio || 1, isMobile ? Math.min(t, 1) : t),
         ),
         sunLight && sunLight.shadow && sunLight.castShadow)
-  ) {
-    const e = Math.round(1024 * t);
-    ((sunLight.shadow.mapSize.width = e),
-      (sunLight.shadow.mapSize.height = e),
-      sunLight.shadow.map &&
-      (sunLight.shadow.map.dispose(), (sunLight.shadow.map = null)));
-  }
-}),
-M.addEventListener("mousedown", (e) => e.stopPropagation()),
-  M.addEventListener("touchstart", (e) => e.stopPropagation(), {
-    passive: !1,
-  }));
-const E = document.getElementById("toggle-fps-btn");
-if (E) {
-  const e = () => {
-    const e = document.getElementById("fps-counter");
-    "none" === window.getComputedStyle(e).display
-      ? ((e.style.display = "block"),
-        (E.innerText = "Hide FPS"),
-        (E.style.background = "rgba(255,255,255,0.3)"))
-      : ((e.style.display = "none"),
-        (E.innerText = "Show FPS"),
-        (E.style.background = "rgba(255,255,255,0.1)"));
-  };
-  (E.addEventListener("click", (t) => {
-    (t.stopPropagation(), e());
+    ) {
+      const e = Math.round(1024 * t);
+      ((sunLight.shadow.mapSize.width = e),
+        (sunLight.shadow.mapSize.height = e),
+        sunLight.shadow.map &&
+        (sunLight.shadow.map.dispose(), (sunLight.shadow.map = null)));
+    }
   }),
-    E.addEventListener(
+    M.addEventListener("mousedown", (e) => e.stopPropagation()),
+    M.addEventListener("touchstart", (e) => e.stopPropagation(), {
+      passive: !1,
+    }));
+  const E = document.getElementById("toggle-fps-btn");
+  if (E) {
+    const e = () => {
+      const e = document.getElementById("fps-counter");
+      "none" === window.getComputedStyle(e).display
+        ? ((e.style.display = "block"),
+          (E.innerText = "Hide FPS"),
+          (E.style.background = "rgba(255,255,255,0.3)"))
+        : ((e.style.display = "none"),
+          (E.innerText = "Show FPS"),
+          (E.style.background = "rgba(255,255,255,0.1)"));
+    };
+    (E.addEventListener("click", (t) => {
+      (t.stopPropagation(), e());
+    }),
+      E.addEventListener(
+        "touchstart",
+        (t) => {
+          (t.preventDefault(), t.stopPropagation(), e());
+        },
+        { passive: !1 },
+      ));
+  }
+  (collapseBtn.addEventListener("mousedown", (e) => {
+    (e.stopPropagation(), toggleHUD());
+  }),
+    collapseBtn.addEventListener(
       "touchstart",
-      (t) => {
-        (t.preventDefault(), t.stopPropagation(), e());
+      (e) => {
+        (e.preventDefault(), e.stopPropagation(), toggleHUD());
+      },
+      { passive: !1 },
+    ),
+    settingsBtn.addEventListener("mousedown", (e) => {
+      (e.stopPropagation(), openSettingsModal());
+    }),
+    settingsBtn.addEventListener(
+      "touchstart",
+      (e) => {
+        (e.preventDefault(), e.stopPropagation(), openSettingsModal());
+      },
+      { passive: !1 },
+    ),
+    window.addEventListener("mouseup", () => {
+      isFiringMobile = !1;
+    }),
+    settingsModalClose.addEventListener("click", closeSettingsModal), settingsModal.addEventListener("click", (e) => {
+      e.target === settingsModal && closeSettingsModal();
+    }),
+    settingsModalClose.addEventListener(
+      "touchstart",
+      (e) => {
+        (e.preventDefault(), e.stopPropagation(), closeSettingsModal());
+      },
+      { passive: !1 },
+    ),
+    settingsModal.addEventListener(
+      "touchstart",
+      (e) => {
+        e.target === settingsModal &&
+          (e.preventDefault(), e.stopPropagation(), closeSettingsModal());
+      },
+      { passive: !1 },
+    ),
+
+    multiplayerModalClose.addEventListener("click", closeMultiplayerModal),
+    multiplayerModal.addEventListener("click", (e) => {
+      e.target === multiplayerModal && closeMultiplayerModal();
+    }),
+    multiplayerModalClose.addEventListener(
+      "touchstart",
+      (e) => {
+        (e.preventDefault(), e.stopPropagation(), closeMultiplayerModal());
+      },
+      { passive: !1 },
+    ),
+    multiplayerModal.addEventListener(
+      "touchstart",
+      (e) => {
+        e.target === multiplayerModal &&
+          (e.preventDefault(), e.stopPropagation(), closeMultiplayerModal());
+      },
+      { passive: !1 },
+    ),
+    connectBtn.addEventListener("click", () => {
+      window.location.href = "http://67.225.82.83:3000";
+    }),
+    connectBtn.addEventListener(
+      "touchstart",
+      (e) => {
+        (e.preventDefault(), e.stopPropagation(), window.location.href = "http://67.225.82.83:3000");
+      },
+      { passive: !1 },
+    ),
+    shareBtn.addEventListener("mousedown", (e) => {
+      (e.stopPropagation(), openShareModal());
+    }),
+    shareBtn.addEventListener(
+      "touchstart",
+      (e) => {
+        (e.preventDefault(), e.stopPropagation(), openShareModal());
+      },
+      { passive: !1 },
+    ),
+    shareModalClose.addEventListener("click", closeShareModal),
+    shareModal.addEventListener("click", (e) => {
+      e.target === shareModal && closeShareModal();
+    }),
+    copyLinkBtn.addEventListener("click", copyShareLink),
+    shareModalClose.addEventListener(
+      "touchstart",
+      (e) => {
+        (e.preventDefault(), e.stopPropagation(), closeShareModal());
+      },
+      { passive: !1 },
+    ),
+    shareModal.addEventListener(
+      "touchstart",
+      (e) => {
+        e.target === shareModal &&
+          (e.preventDefault(), e.stopPropagation(), closeShareModal());
+      },
+      { passive: !1 },
+    ),
+    copyLinkBtn.addEventListener(
+      "touchstart",
+      (e) => {
+        (e.preventDefault(), e.stopPropagation(), copyShareLink());
       },
       { passive: !1 },
     ));
-}
-(collapseBtn.addEventListener("mousedown", (e) => {
-  (e.stopPropagation(), toggleHUD());
-}),
-  collapseBtn.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation(), toggleHUD());
-    },
-    { passive: !1 },
-  ),
-  settingsBtn.addEventListener("mousedown", (e) => {
-    (e.stopPropagation(), openSettingsModal());
+  const v = document.getElementById("modal-canvas");
+  (v.addEventListener("mousedown", onModalMouseDown, !1),
+    v.addEventListener("mousemove", onModalMouseMove, !1),
+    v.addEventListener("mouseup", onModalMouseUp, !1),
+    v.addEventListener("mouseleave", onModalMouseUp, !1),
+    v.addEventListener("touchstart", onModalTouchStart, { passive: !1 }),
+    v.addEventListener("touchmove", onModalTouchMove, { passive: !1 }),
+    v.addEventListener("touchend", onModalTouchEnd, { passive: !1 }),
+    vehicleModalClose.addEventListener("click", closeVehicleModal),
+    vehicleModalClose.addEventListener(
+      "touchstart",
+      (e) => {
+        (e.preventDefault(), e.stopPropagation(), closeVehicleModal());
+      },
+      { passive: !1 },
+    ));
+  const w = document.getElementById("vehicle-reset-btn");
+  (w.addEventListener("mousedown", (e) => {
+    (e.stopPropagation(), resetVehicleDefaults());
   }),
-  settingsBtn.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation(), openSettingsModal());
-    },
-    { passive: !1 },
-  ),
-  window.addEventListener("mouseup", () => {
-    isFiringMobile = !1;
+    w.addEventListener(
+      "touchstart",
+      (e) => {
+        (e.preventDefault(), e.stopPropagation(), resetVehicleDefaults());
+      },
+      { passive: !1 },
+    ));
+  const f = document.getElementById("pedestrian-reset-btn");
+  (f.addEventListener("mousedown", (e) => {
+    e.stopPropagation();
+    const t = document.getElementById("player-username");
+    (t && t.blur(), resetPedestrianDefaults());
   }),
-  settingsModalClose.addEventListener("click", closeSettingsModal), settingsModal.addEventListener("click", (e) => {
-    e.target === settingsModal && closeSettingsModal();
-  }),
-  settingsModalClose.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation(), closeSettingsModal());
-    },
-    { passive: !1 },
-  ),
-  settingsModal.addEventListener(
-    "touchstart",
-    (e) => {
-      e.target === settingsModal &&
-        (e.preventDefault(), e.stopPropagation(), closeSettingsModal());
-    },
-    { passive: !1 },
-  ),
-
-  multiplayerModalClose.addEventListener("click", closeMultiplayerModal),
-  multiplayerModal.addEventListener("click", (e) => {
-    e.target === multiplayerModal && closeMultiplayerModal();
-  }),
-  multiplayerModalClose.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation(), closeMultiplayerModal());
-    },
-    { passive: !1 },
-  ),
-  multiplayerModal.addEventListener(
-    "touchstart",
-    (e) => {
-      e.target === multiplayerModal &&
-        (e.preventDefault(), e.stopPropagation(), closeMultiplayerModal());
-    },
-    { passive: !1 },
-  ),
-  connectBtn.addEventListener("click", () => {
-    window.location.href = "http://67.225.82.83:3000";
-  }),
-  connectBtn.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation(), window.location.href = "http://67.225.82.83:3000");
-    },
-    { passive: !1 },
-  ),
-  shareBtn.addEventListener("mousedown", (e) => {
-    (e.stopPropagation(), openShareModal());
-  }),
-  shareBtn.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation(), openShareModal());
-    },
-    { passive: !1 },
-  ),
-  shareModalClose.addEventListener("click", closeShareModal),
-  shareModal.addEventListener("click", (e) => {
-    e.target === shareModal && closeShareModal();
-  }),
-  copyLinkBtn.addEventListener("click", copyShareLink),
-  shareModalClose.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation(), closeShareModal());
-    },
-    { passive: !1 },
-  ),
-  shareModal.addEventListener(
-    "touchstart",
-    (e) => {
-      e.target === shareModal &&
-        (e.preventDefault(), e.stopPropagation(), closeShareModal());
-    },
-    { passive: !1 },
-  ),
-  copyLinkBtn.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation(), copyShareLink());
-    },
-    { passive: !1 },
-  ));
-const v = document.getElementById("modal-canvas");
-(v.addEventListener("mousedown", onModalMouseDown, !1),
-  v.addEventListener("mousemove", onModalMouseMove, !1),
-  v.addEventListener("mouseup", onModalMouseUp, !1),
-  v.addEventListener("mouseleave", onModalMouseUp, !1),
-  v.addEventListener("touchstart", onModalTouchStart, { passive: !1 }),
-  v.addEventListener("touchmove", onModalTouchMove, { passive: !1 }),
-  v.addEventListener("touchend", onModalTouchEnd, { passive: !1 }),
-  vehicleModalClose.addEventListener("click", closeVehicleModal),
-  vehicleModalClose.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation(), closeVehicleModal());
-    },
-    { passive: !1 },
-  ));
-const w = document.getElementById("vehicle-reset-btn");
-(w.addEventListener("mousedown", (e) => {
-  (e.stopPropagation(), resetVehicleDefaults());
-}),
-  w.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation(), resetVehicleDefaults());
-    },
-    { passive: !1 },
-  ));
-const f = document.getElementById("pedestrian-reset-btn");
-(f.addEventListener("mousedown", (e) => {
-  e.stopPropagation();
-  const t = document.getElementById("player-username");
-  (t && t.blur(), resetPedestrianDefaults());
-}),
-  f.addEventListener(
-    "touchstart",
-    (e) => {
-      (e.preventDefault(), e.stopPropagation());
-      const t = document.getElementById("player-username");
-      (t && t.blur(), resetPedestrianDefaults());
-    },
-    { passive: !1 },
-  ));
-const T = document.getElementById("player-username");
-if (T) {
-  const e = localStorage.getItem("playerUsername");
-  (e && (T.value = e),
-    T.addEventListener("input", (e) => {
-      localStorage.setItem("playerUsername", e.target.value);
-    }),
-    T.addEventListener("mousedown", (e) => e.stopPropagation()),
-    T.addEventListener("touchstart", (e) => e.stopPropagation(), {
-      passive: !1,
-    }),
-    T.addEventListener("touchend", (e) => e.stopPropagation(), {
-      passive: !1,
-    }),
-    T.addEventListener("keydown", (e) => e.stopPropagation()));
-}
-(initVehicleModal(),
-  initColorPalette(),
-  initPedestrianModal(),
-  initPedestrianColorPalette(),
-  initSocket());
+    f.addEventListener(
+      "touchstart",
+      (e) => {
+        (e.preventDefault(), e.stopPropagation());
+        const t = document.getElementById("player-username");
+        (t && t.blur(), resetPedestrianDefaults());
+      },
+      { passive: !1 },
+    ));
+  const T = document.getElementById("player-username");
+  if (T) {
+    const e = localStorage.getItem("playerUsername");
+    (e && (T.value = e),
+      T.addEventListener("input", (e) => {
+        localStorage.setItem("playerUsername", e.target.value);
+      }),
+      T.addEventListener("mousedown", (e) => e.stopPropagation()),
+      T.addEventListener("touchstart", (e) => e.stopPropagation(), {
+        passive: !1,
+      }),
+      T.addEventListener("touchend", (e) => e.stopPropagation(), {
+        passive: !1,
+      }),
+      T.addEventListener("keydown", (e) => e.stopPropagation()));
+  }
+  (initVehicleModal(),
+    initColorPalette(),
+    initPedestrianModal(),
+    initPedestrianColorPalette(),
+    initSocket());
   // setTimeout(() => {
   //   if (socket && !socket.connected) {
   //     openMultiplayerModal();
@@ -1002,7 +1002,6 @@ function initVehicleModal() {
   });
   const t = document.getElementById("res-slider"),
     a = t ? parseFloat(t.value) : 1;
-  (modalRenderer.setPixelRatio(a), modalRenderer.setClearColor(0, 0));
   (modalRenderer.setPixelRatio(
     Math.min(window.devicePixelRatio || 1, isMobile ? Math.min(a, 1) : a),
   ),
@@ -1163,7 +1162,6 @@ function initPedestrianModal() {
   });
   const t = document.getElementById("res-slider"),
     a = t ? parseFloat(t.value) : 1;
-  (pedModalRenderer.setPixelRatio(a), pedModalRenderer.setClearColor(0, 0));
   (pedModalRenderer.setPixelRatio(
     Math.min(window.devicePixelRatio || 1, isMobile ? Math.min(a, 1) : a),
   ),
@@ -2805,11 +2803,6 @@ function updateTraffic(e) {
       o.pushedVelocity &&
       (r.position.add(o.pushedVelocity),
         o.pushedVelocity.multiplyScalar(0.92)));
-    const p = new THREE.Vector3()
-      .copy(o.velocity)
-      .add(o.pushedVelocity || new THREE.Vector3());
-    if (p.lengthSq() > 0.001) {
-      const e = Math.atan2(p.x, p.z);
       _trafficTmpVec.copy(o.velocity);
       if (o.pushedVelocity) _trafficTmpVec.add(o.pushedVelocity);
       if (_trafficTmpVec.lengthSq() > 0.001) {
@@ -3625,8 +3618,7 @@ function updateTraffic(e) {
   function createSnow() {
     const e = [],
       t = [];
-    for (let a = 0; a < 500; a++)
-      const _snowParticles = isMobile ? 200 : 500;
+    const _snowParticles = isMobile ? 200 : 500;
     for (let a = 0; a < _snowParticles; a++)
       (e.push(
         320 * (Math.random() - 0.5),
